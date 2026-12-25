@@ -6,6 +6,8 @@ export interface EvaluateExpectedOptions {
   octaveFlexible?: boolean;
   consecutiveHits: Map<number, number>;
   requiredFrames?: number;
+  rmsLevel?: number;
+  minRms?: number;
 }
 
 export interface EvaluateExpectedResult {
@@ -16,6 +18,7 @@ export interface EvaluateExpectedResult {
 
 export interface AcousticSample {
   rmsLevel: number;
+  gateOpen: boolean;
   scoresDb: Float32Array;
   heardMidis: number[];
 }
@@ -28,16 +31,18 @@ function medianOfArray(values: number[]): number {
 }
 
 /**
- * Computes a harmonic SNR score (in dB above local spectral neighborhood / ambient floor)
- * for every MIDI note 21..108 from an FFT dB magnitude spectrum (as returned by AnalyserNode.getFloatFrequencyData).
- * Designed so missing upper harmonics never dilute strong fundamentals on acoustic pianos,
- * and bass notes remain strongly detectable even on phone microphones with <130 Hz rolloff.
+ * Computes a harmonic SNR score (in dB above local floor, calibrated ambient floor,
+ * AND a hard absolute loudness gate `noiseGateDb`) for every MIDI note 21..108.
+ *
+ * The hard `noiseGateDb` floor prevents inaudible microphone self-noise (e.g. -105 dB
+ * peaks sitting beside -145 dB digital silence bins) from producing giant fake SNR spikes.
  */
 export function analyzeSpectrumForPiano(
   freqData: Float32Array,
   sampleRate: number,
   fftSize: number,
-  ambientFloorDb: Float32Array | null = null
+  ambientFloorDb: Float32Array | null = null,
+  noiseGateDb = -68
 ): Float32Array {
   const scores = new Float32Array(128);
   scores.fill(-60);
@@ -84,11 +89,11 @@ export function analyzeSpectrumForPiano(
       }
 
       const localFloor = medianOfArray(neighborBuf);
-      let refFloor = localFloor;
+      let refFloor = Math.max(localFloor, noiseGateDb);
       if (ambientFloorDb && peakBin < ambientFloorDb.length) {
         const amb = ambientFloorDb[peakBin];
         if (Number.isFinite(amb)) {
-          refFloor = Math.max(localFloor, amb);
+          refFloor = Math.max(refFloor, amb);
         }
       }
 
@@ -129,33 +134,28 @@ export function analyzeSpectrumForPiano(
 }
 
 /**
- * Decays the wait-mode baseline downward toward current levels (and toward 0 dB at 10 dB/s)
- * so lingering previous notes don't immediately auto-skip while repeated notes never deadlock.
+ * Pure downward envelope tracking for the Wait-Mode baseline.
+ * Never decays unconditionally on a timer, so a steady hum or sustained ringing note
+ * can NEVER self-trigger a step — yet a note that genuinely fades out pulls the baseline
+ * down immediately so re-striking always unlocks cleanly.
  */
-export function decayWaitBaseline(
-  baseline: Float32Array,
-  scoresDb: Float32Array,
-  dtSec: number
-): void {
-  const safeDt = Math.max(0, Math.min(0.25, dtSec));
-  const decayStep = 10 * safeDt;
+export function updateDownwardBaseline(baseline: Float32Array, scoresDb: Float32Array): void {
   for (let m = 21; m <= 108; m++) {
     const current = Number.isFinite(scoresDb[m]) ? scoresDb[m] : -20;
-    let b = Number.isFinite(baseline[m]) ? baseline[m] : 0;
-    if (current < b) {
-      b = current;
+    const prev = Number.isFinite(baseline[m]) ? baseline[m] : 0;
+    if (current < prev) {
+      baseline[m] = Math.max(-20, current);
     }
-    if (b > 0) {
-      b = Math.max(0, b - decayStep);
-    }
-    baseline[m] = Math.max(-20, b);
   }
 }
 
 /**
  * Evaluates whether the expected MIDI note(s) for the current Wait-Mode step
- * have been freshly struck on an acoustic piano. Latches already-matched notes
- * to support naturally rolled/arpeggiated chords.
+ * have been freshly struck on an acoustic piano. Includes:
+ * - RMS loudness gate (blocks quiet room silence/hum)
+ * - Spectral dominance check (rejects weak overtone ghosts from wrong/previous loud notes)
+ * - True fresh onset check against downward-tracking pause baseline
+ * - 3-frame debounce (~50 ms) to reject percussive knocks
  */
 export function evaluateExpectedNotes(
   scoresDb: Float32Array,
@@ -169,7 +169,9 @@ export function evaluateExpectedNotes(
     toleranceMode,
     octaveFlexible = false,
     consecutiveHits,
-    requiredFrames = 2,
+    requiredFrames = 3,
+    rmsLevel,
+    minRms,
   } = options;
 
   const uniqueExpected = Array.from(new Set(expectedMidis));
@@ -179,14 +181,37 @@ export function evaluateExpectedNotes(
     return { newlyMatched, allMatched: true, progress: 1 };
   }
 
+  // Hard RMS volume gate: never advance during room silence.
+  if (rmsLevel !== undefined && minRms !== undefined && rmsLevel < minRms) {
+    for (const midi of uniqueExpected) {
+      consecutiveHits.set(midi, 0);
+    }
+    let matchedCount = 0;
+    for (const midi of uniqueExpected) {
+      if (newlyMatched.has(midi)) matchedCount++;
+    }
+    return {
+      newlyMatched,
+      allMatched: matchedCount === uniqueExpected.length,
+      progress: matchedCount / uniqueExpected.length,
+    };
+  }
+
+  // Compute global dominant peak to suppress faint overtone ghosts of a much louder wrong/bass note.
+  let maxScore = -60;
+  for (let m = 21; m <= 108; m++) {
+    const s = scoresDb[m] ?? -60;
+    if (s > maxScore) maxScore = s;
+  }
+
+  const dominanceMargin = uniqueExpected.length === 1 ? 8 : 14;
   const chordBonus =
     toleranceMode === 'balanced' && uniqueExpected.length >= 3 ? -2 : 0;
-  const effectiveThreshold = Math.max(4, sensitivityDb + chordBonus);
+  const effectiveThreshold = Math.max(5, sensitivityDb + chordBonus);
 
   for (const midi of uniqueExpected) {
     if (newlyMatched.has(midi)) continue;
 
-    // Candidate MIDI values to test (supports optional octave-flexible mode for small phone mics).
     const candidates = octaveFlexible
       ? [midi, midi - 12, midi + 12].filter((c) => c >= 21 && c <= 108)
       : [midi];
@@ -202,9 +227,9 @@ export function evaluateExpectedNotes(
     }
 
     const onsetDelta = bestScore - bestBaseline;
-    const hasFreshOnset = onsetDelta >= 2.5 || bestBaseline < effectiveThreshold * 0.85;
+    const hasFreshOnset = onsetDelta >= 4.5 || bestBaseline <= 2.5;
+    const isDominant = bestScore >= maxScore - dominanceMargin;
 
-    // In strict mode, suppress possible octave-harmonic bleed when a note 12 semitones below is far louder.
     let suppressedByLowerOctave = false;
     if (toleranceMode === 'strict' && !octaveFlexible && midi >= 33) {
       const lowerScore = scoresDb[midi - 12] ?? -60;
@@ -214,7 +239,12 @@ export function evaluateExpectedNotes(
       }
     }
 
-    const hitNow = bestScore >= effectiveThreshold && hasFreshOnset && !suppressedByLowerOctave;
+    const hitNow =
+      bestScore >= effectiveThreshold &&
+      hasFreshOnset &&
+      isDominant &&
+      !suppressedByLowerOctave;
+
     if (hitNow) {
       const count = (consecutiveHits.get(midi) ?? 0) + 1;
       consecutiveHits.set(midi, count);
@@ -246,6 +276,7 @@ export class AcousticPianoDetector {
   private freqBuffer: Float32Array<ArrayBuffer> | null = null;
   private timeBuffer: Float32Array<ArrayBuffer> | null = null;
   private ambientFloorDb: Float32Array | null = null;
+  private ambientRms = 0;
   private pauseBaselineDb: Float32Array | null = null;
   private consecutiveHits = new Map<number, number>();
   private running = false;
@@ -258,6 +289,10 @@ export class AcousticPianoDetector {
     return this.ambientFloorDb !== null;
   }
 
+  getMinRmsThreshold(): number {
+    return Math.max(0.008, this.ambientRms * 2.2);
+  }
+
   getPauseBaseline(): Float32Array | null {
     return this.pauseBaselineDb;
   }
@@ -266,7 +301,7 @@ export class AcousticPianoDetector {
     return this.consecutiveHits;
   }
 
-  async start(): Promise<void> {
+  async start(autoCalibrate = true): Promise<void> {
     if (this.running) {
       if (this.audioCtx?.state === 'suspended') {
         await this.audioCtx.resume();
@@ -291,7 +326,8 @@ export class AcousticPianoDetector {
     // Create & resume AudioContext synchronously inside the click/tap gesture BEFORE awaiting getUserMedia
     // so Android Chrome never leaves the AudioContext permanently suspended.
     const audioCtx = new AudioCtxCtor();
-    const resumePromise = audioCtx.state === 'suspended' ? audioCtx.resume().catch(() => undefined) : Promise.resolve();
+    const resumePromise =
+      audioCtx.state === 'suspended' ? audioCtx.resume().catch(() => undefined) : Promise.resolve();
 
     let stream: MediaStream;
     try {
@@ -344,23 +380,42 @@ export class AcousticPianoDetector {
     this.freqBuffer = new Float32Array(new ArrayBuffer(analyser.frequencyBinCount * 4));
     this.timeBuffer = new Float32Array(new ArrayBuffer(analyser.fftSize * 4));
     this.running = true;
+
+    if (autoCalibrate) {
+      await this.calibrateNoiseFloor(450).catch(() => undefined);
+    }
   }
 
   async calibrateNoiseFloor(durationMs = 800): Promise<void> {
-    if (!this.running || !this.analyser || !this.freqBuffer) {
+    if (!this.running || !this.analyser || !this.freqBuffer || !this.timeBuffer) {
       throw new Error('Bitte zuerst das Mikrofon starten.');
     }
 
     const acc = new Float64Array(this.freqBuffer.length);
+    let rmsSum = 0;
     let frames = 0;
     const endAt = performance.now() + durationMs;
 
-    while (performance.now() < endAt && this.running && this.analyser && this.freqBuffer) {
+    while (
+      performance.now() < endAt &&
+      this.running &&
+      this.analyser &&
+      this.freqBuffer &&
+      this.timeBuffer
+    ) {
       this.analyser.getFloatFrequencyData(this.freqBuffer);
+      this.analyser.getFloatTimeDomainData(this.timeBuffer);
       for (let i = 0; i < this.freqBuffer.length; i++) {
         const val = Number.isFinite(this.freqBuffer[i]) ? this.freqBuffer[i] : -120;
         acc[i] += val;
       }
+
+      let sumSq = 0;
+      for (let i = 0; i < this.timeBuffer.length; i++) {
+        const v = this.timeBuffer[i];
+        sumSq += v * v;
+      }
+      rmsSum += Math.min(1, Math.sqrt(sumSq / this.timeBuffer.length) * 14);
       frames++;
       await new Promise((r) => window.setTimeout(r, 40));
     }
@@ -368,20 +423,22 @@ export class AcousticPianoDetector {
     if (frames > 0) {
       const floor = new Float32Array(acc.length);
       for (let i = 0; i < acc.length; i++) {
-        // Add tiny +1.5 dB safety margin above ambient average.
-        floor[i] = acc[i] / frames + 1.5;
+        // Add +2.5 dB safety margin above ambient average.
+        floor[i] = acc[i] / frames + 2.5;
       }
       this.ambientFloorDb = floor;
+      this.ambientRms = rmsSum / frames;
     }
   }
 
   clearNoiseCalibration(): void {
     this.ambientFloorDb = null;
+    this.ambientRms = 0;
   }
 
-  markWaitStart(): void {
+  markWaitStart(noiseGateDb = -68): void {
     if (this.running) {
-      const current = this.sample(9);
+      const current = this.sample(12, noiseGateDb);
       this.pauseBaselineDb = current.scoresDb.slice();
     } else {
       this.pauseBaselineDb = null;
@@ -389,17 +446,17 @@ export class AcousticPianoDetector {
     this.consecutiveHits.clear();
   }
 
-  updateWaitBaseline(scoresDb: Float32Array, dtSec: number): void {
+  updateWaitBaseline(scoresDb: Float32Array): void {
     if (!this.pauseBaselineDb) return;
-    decayWaitBaseline(this.pauseBaselineDb, scoresDb, dtSec);
+    updateDownwardBaseline(this.pauseBaselineDb, scoresDb);
   }
 
-  sample(displayThresholdDb = 9): AcousticSample {
+  sample(displayThresholdDb = 12, noiseGateDb = -68): AcousticSample {
     const emptyScores = new Float32Array(128);
     emptyScores.fill(-60);
 
     if (!this.running || !this.analyser || !this.audioCtx || !this.freqBuffer || !this.timeBuffer) {
-      return { rmsLevel: 0, scoresDb: emptyScores, heardMidis: [] };
+      return { rmsLevel: 0, gateOpen: false, scoresDb: emptyScores, heardMidis: [] };
     }
 
     if (this.audioCtx.state === 'suspended') {
@@ -416,26 +473,35 @@ export class AcousticPianoDetector {
     }
     const rms = Math.sqrt(sumSq / this.timeBuffer.length);
     const rmsLevel = Math.min(1, rms * 14);
+    const gateOpen = rmsLevel >= this.getMinRmsThreshold();
 
     const scoresDb = analyzeSpectrumForPiano(
       this.freqBuffer,
       this.audioCtx.sampleRate,
       this.analyser.fftSize,
-      this.ambientFloorDb
+      this.ambientFloorDb,
+      noiseGateDb
     );
 
-    const candidates: Array<{ midi: number; score: number }> = [];
-    for (let midi = 21; midi <= 108; midi++) {
-      if (scoresDb[midi] >= displayThresholdDb) {
-        candidates.push({ midi, score: scoresDb[midi] });
+    const heardMidis: number[] = [];
+    if (gateOpen) {
+      const candidates: Array<{ midi: number; score: number }> = [];
+      for (let midi = 21; midi <= 108; midi++) {
+        if (scoresDb[midi] >= displayThresholdDb) {
+          candidates.push({ midi, score: scoresDb[midi] });
+        }
+      }
+      candidates.sort((a, b) => b.score - a.score);
+      for (let i = 0; i < Math.min(6, candidates.length); i++) {
+        heardMidis.push(candidates[i].midi);
       }
     }
-    candidates.sort((a, b) => b.score - a.score);
 
     return {
       rmsLevel,
+      gateOpen,
       scoresDb,
-      heardMidis: candidates.slice(0, 6).map((c) => c.midi),
+      heardMidis,
     };
   }
 

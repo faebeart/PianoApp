@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   analyzeSpectrumForPiano,
-  decayWaitBaseline,
   evaluateExpectedNotes,
+  updateDownwardBaseline,
 } from '../audioDetector';
 import { midiToFreq } from '../music';
 
@@ -36,167 +36,233 @@ function makeSyntheticSpectrum(
 }
 
 describe('acoustic piano audioDetector', () => {
-  it('scores a detuned (-25 cents) mid-range note with weak upper harmonics strongly above 9 dB', () => {
-    // Only strong fundamental (-52 dB) + weak 2nd harmonic (-78 dB), no 3rd/4th
-    const spec = makeSyntheticSpectrum([
-      { midi: 64, harmonicAmpsDb: [-52, -78], detuneCents: -25 },
-    ]);
-    const scores = analyzeSpectrumForPiano(spec, 48000, 8192, null);
+  it('blocks inaudible silence and mic self-noise spurs via absolute noiseGateDb', () => {
+    // Faint -105 dB electrical spur sitting next to -145 dB digital silence bins (fake +40 dB relative SNR!)
+    const silenceSpec = makeSyntheticSpectrum(
+      [{ midi: 60, harmonicAmpsDb: [-105, -108, -110] }],
+      48000,
+      8192,
+      -145
+    );
+    const scores = analyzeSpectrumForPiano(silenceSpec, 48000, 8192, null, -68);
+    expect(scores[60]).toBeLessThanOrEqual(0);
 
-    expect(scores[64]).toBeGreaterThan(20);
-    expect(scores[64]).toBeGreaterThan(9);
+    const hits = new Map<number, number>();
+    const baseline = new Float32Array(128).fill(0);
+    for (let i = 0; i < 5; i++) {
+      const res = evaluateExpectedNotes(scores, baseline, [60], new Set(), {
+        sensitivityDb: 6,
+        toleranceMode: 'balanced',
+        consecutiveHits: hits,
+        requiredFrames: 3,
+        rmsLevel: 0.2,
+        minRms: 0.01,
+      });
+      expect(res.allMatched).toBe(false);
+    }
+  });
+
+  it('blocks triggers when RMS volume gate is closed (quiet room)', () => {
+    const spec = makeSyntheticSpectrum([{ midi: 60, harmonicAmpsDb: [-50, -56, -64] }]);
+    const scores = analyzeSpectrumForPiano(spec, 48000, 8192, null, -68);
+    const hits = new Map<number, number>();
+    const baseline = new Float32Array(128).fill(0);
+
+    for (let i = 0; i < 5; i++) {
+      const res = evaluateExpectedNotes(scores, baseline, [60], new Set(), {
+        sensitivityDb: 12,
+        toleranceMode: 'balanced',
+        consecutiveHits: hits,
+        requiredFrames: 3,
+        rmsLevel: 0.004,
+        minRms: 0.012,
+      });
+      expect(res.allMatched).toBe(false);
+    }
+  });
+
+  it('never self-triggers on a steady sustained tone or room hum', () => {
+    const humSpec = makeSyntheticSpectrum([{ midi: 67, harmonicAmpsDb: [-50, -56, -62] }]);
+    const scores = analyzeSpectrumForPiano(humSpec, 48000, 8192, null, -68);
+    const baseline = scores.slice();
+    const hits = new Map<number, number>();
+
+    // Simulate 50 frames (~1 second) of unchanged sustained tone
+    for (let i = 0; i < 50; i++) {
+      updateDownwardBaseline(baseline, scores);
+      const res = evaluateExpectedNotes(scores, baseline, [67], new Set(), {
+        sensitivityDb: 12,
+        toleranceMode: 'balanced',
+        consecutiveHits: hits,
+        requiredFrames: 3,
+        rmsLevel: 0.15,
+        minRms: 0.01,
+      });
+      expect(res.allMatched).toBe(false);
+    }
+  });
+
+  it('rejects faint overtone ghost of a much louder wrong note (dominance check)', () => {
+    // Loud C3 (-32 dB) with weak ghost at E4 (-54 dB) -> expecting E4 (64) must NOT trigger
+    const spec = makeSyntheticSpectrum([
+      { midi: 48, harmonicAmpsDb: [-32, -36, -40, -46] },
+      { midi: 64, harmonicAmpsDb: [-54, -62] },
+    ]);
+    const scores = analyzeSpectrumForPiano(spec, 48000, 8192, null, -68);
+    expect(scores[48]).toBeGreaterThan(scores[64] + 12);
+
+    const hits = new Map<number, number>();
+    const baseline = new Float32Array(128).fill(0);
+    for (let i = 0; i < 5; i++) {
+      const res = evaluateExpectedNotes(scores, baseline, [64], new Set(), {
+        sensitivityDb: 12,
+        toleranceMode: 'balanced',
+        consecutiveHits: hits,
+        requiredFrames: 3,
+        rmsLevel: 0.25,
+        minRms: 0.01,
+      });
+      expect(res.allMatched).toBe(false);
+    }
+  });
+
+  it('scores a detuned (-25 cents) mid-range note with weak upper harmonics strongly', () => {
+    const spec = makeSyntheticSpectrum([
+      { midi: 64, harmonicAmpsDb: [-50, -76], detuneCents: -25 },
+    ]);
+    const scores = analyzeSpectrumForPiano(spec, 48000, 8192, null, -68);
+
+    expect(scores[64]).toBeGreaterThan(14);
     expect(scores[62]).toBeLessThan(6);
   });
 
-  it('scores bass G2 (43) above 15 dB even with completely attenuated fundamental (Android mic)', () => {
-    // Fundamental attenuated to noise floor (-88 dB), strong 2nd & 3rd harmonics
-    const spec = makeSyntheticSpectrum([{ midi: 43, harmonicAmpsDb: [-88, -54, -58, -72] }]);
-    const scores = analyzeSpectrumForPiano(spec, 48000, 8192, null);
+  it('scores bass G2 (43) above 12 dB even with completely attenuated fundamental (Android mic)', () => {
+    const spec = makeSyntheticSpectrum([{ midi: 43, harmonicAmpsDb: [-88, -50, -54, -68] }]);
+    const scores = analyzeSpectrumForPiano(spec, 48000, 8192, null, -68);
 
-    expect(scores[43]).toBeGreaterThan(15);
+    expect(scores[43]).toBeGreaterThan(12);
     expect(scores[43]).toBeGreaterThan(scores[45] + 10);
   });
 
-  it('detects a 3-note chord (C4 + E4 + G4) with latching and rejects flat un-restruck tones', () => {
-    const chordSpec = makeSyntheticSpectrum([
-      { midi: 60, harmonicAmpsDb: [-50, -56, -64, -72] },
-      { midi: 64, harmonicAmpsDb: [-50, -56, -64, -72] },
-      { midi: 67, harmonicAmpsDb: [-50, -56, -64, -72] },
-    ]);
-    const scores = analyzeSpectrumForPiano(chordSpec, 48000, 8192, null);
-
-    expect(scores[60]).toBeGreaterThan(18);
-    expect(scores[64]).toBeGreaterThan(18);
-    expect(scores[67]).toBeGreaterThan(18);
-    expect(scores[62]).toBeLessThan(8);
-
-    // Partial roll: first strike C4+E4 for 2 frames -> latched
+  it('detects a 3-note rolled chord (C4 + E4 + G4) with 3-frame debounce and latching', () => {
     const partialSpec = makeSyntheticSpectrum([
-      { midi: 60, harmonicAmpsDb: [-50, -56, -64, -72] },
-      { midi: 64, harmonicAmpsDb: [-50, -56, -64, -72] },
+      { midi: 60, harmonicAmpsDb: [-48, -54, -62, -70] },
+      { midi: 64, harmonicAmpsDb: [-48, -54, -62, -70] },
     ]);
-    const partialScores = analyzeSpectrumForPiano(partialSpec, 48000, 8192, null);
+    const partialScores = analyzeSpectrumForPiano(partialSpec, 48000, 8192, null, -68);
     const hits = new Map<number, number>();
     const baseline = new Float32Array(128).fill(0);
+    let matched = new Set<number>();
 
-    const f1 = evaluateExpectedNotes(partialScores, baseline, [60, 64, 67], new Set(), {
-      sensitivityDb: 9,
+    // First 2 frames: debounced, not yet latched
+    for (let i = 0; i < 2; i++) {
+      const res = evaluateExpectedNotes(partialScores, baseline, [60, 64, 67], matched, {
+        sensitivityDb: 12,
+        toleranceMode: 'balanced',
+        consecutiveHits: hits,
+        requiredFrames: 3,
+        rmsLevel: 0.2,
+        minRms: 0.01,
+      });
+      matched = res.newlyMatched;
+      expect(matched.size).toBe(0);
+    }
+
+    // 3rd frame latches C4 + E4
+    const f3 = evaluateExpectedNotes(partialScores, baseline, [60, 64, 67], matched, {
+      sensitivityDb: 12,
       toleranceMode: 'balanced',
       consecutiveHits: hits,
-      requiredFrames: 2,
+      requiredFrames: 3,
+      rmsLevel: 0.2,
+      minRms: 0.01,
     });
-    expect(f1.allMatched).toBe(false);
-    expect(f1.newlyMatched.size).toBe(0);
+    expect(f3.newlyMatched.has(60)).toBe(true);
+    expect(f3.newlyMatched.has(64)).toBe(true);
+    expect(f3.allMatched).toBe(false);
 
-    const f2 = evaluateExpectedNotes(partialScores, baseline, [60, 64, 67], f1.newlyMatched, {
-      sensitivityDb: 9,
-      toleranceMode: 'balanced',
-      consecutiveHits: hits,
-      requiredFrames: 2,
-    });
-    expect(f2.newlyMatched.has(60)).toBe(true);
-    expect(f2.newlyMatched.has(64)).toBe(true);
-    expect(f2.allMatched).toBe(false);
-
-    // Finish roll with G4
-    const gSpec = makeSyntheticSpectrum([{ midi: 67, harmonicAmpsDb: [-50, -56, -64, -72] }]);
-    const gScores = analyzeSpectrumForPiano(gSpec, 48000, 8192, null);
-    evaluateExpectedNotes(gScores, baseline, [60, 64, 67], f2.newlyMatched, {
-      sensitivityDb: 9,
-      toleranceMode: 'balanced',
-      consecutiveHits: hits,
-      requiredFrames: 2,
-    });
-    const f4 = evaluateExpectedNotes(gScores, baseline, [60, 64, 67], f2.newlyMatched, {
-      sensitivityDb: 9,
-      toleranceMode: 'balanced',
-      consecutiveHits: hits,
-      requiredFrames: 2,
-    });
-    expect(f4.allMatched).toBe(true);
-
-    // Immediately at pause start, flat un-restruck sustained tone must NOT re-trigger
-    const staleBaseline = gScores.slice();
-    const staleHits = new Map<number, number>();
-    evaluateExpectedNotes(gScores, staleBaseline, [67], new Set(), {
-      sensitivityDb: 9,
-      toleranceMode: 'balanced',
-      consecutiveHits: staleHits,
-      requiredFrames: 2,
-    });
-    const staleResult = evaluateExpectedNotes(gScores, staleBaseline, [67], new Set(), {
-      sensitivityDb: 9,
-      toleranceMode: 'balanced',
-      consecutiveHits: staleHits,
-      requiredFrames: 2,
-    });
-    expect(staleResult.allMatched).toBe(false);
+    // Finish roll with G4 for 3 frames
+    const gSpec = makeSyntheticSpectrum([{ midi: 67, harmonicAmpsDb: [-48, -54, -62, -70] }]);
+    const gScores = analyzeSpectrumForPiano(gSpec, 48000, 8192, null, -68);
+    matched = f3.newlyMatched;
+    let done = false;
+    for (let i = 0; i < 3; i++) {
+      const res = evaluateExpectedNotes(gScores, baseline, [60, 64, 67], matched, {
+        sensitivityDb: 12,
+        toleranceMode: 'balanced',
+        consecutiveHits: hits,
+        requiredFrames: 3,
+        rmsLevel: 0.2,
+        minRms: 0.01,
+      });
+      matched = res.newlyMatched;
+      done = res.allMatched;
+    }
+    expect(done).toBe(true);
   });
 
-  it('decays baseline so a re-struck repeated note unlocks cleanly without deadlocking', () => {
-    const gSpec = makeSyntheticSpectrum([{ midi: 67, harmonicAmpsDb: [-52, -60, -70] }]);
-    const gScores = analyzeSpectrumForPiano(gSpec, 48000, 8192, null);
+  it('unlocks a repeated note after genuine decay using downward-only baseline', () => {
+    const gSpec = makeSyntheticSpectrum([{ midi: 67, harmonicAmpsDb: [-48, -56, -64] }]);
+    const gScores = analyzeSpectrumForPiano(gSpec, 48000, 8192, null, -68);
     const quietScores = new Float32Array(128).fill(0);
     const baseline = gScores.slice();
 
-    // Note briefly decays down toward silence -> baseline drops immediately
-    decayWaitBaseline(baseline, quietScores, 0.1);
-    expect(baseline[67]).toBeLessThan(2);
+    // Note genuinely fades out -> downward baseline drops immediately
+    updateDownwardBaseline(baseline, quietScores);
+    expect(baseline[67]).toBe(0);
 
-    // User re-strikes G4 -> matches cleanly!
+    // User re-strikes G4 for 3 frames -> matches cleanly!
     const hits = new Map<number, number>();
-    evaluateExpectedNotes(gScores, baseline, [67], new Set(), {
-      sensitivityDb: 9,
-      toleranceMode: 'balanced',
-      consecutiveHits: hits,
-      requiredFrames: 2,
-    });
-    const matched = evaluateExpectedNotes(gScores, baseline, [67], new Set(), {
-      sensitivityDb: 9,
-      toleranceMode: 'balanced',
-      consecutiveHits: hits,
-      requiredFrames: 2,
-    });
-    expect(matched.allMatched).toBe(true);
+    let matched = new Set<number>();
+    let done = false;
+    for (let i = 0; i < 3; i++) {
+      const res = evaluateExpectedNotes(gScores, baseline, [67], matched, {
+        sensitivityDb: 12,
+        toleranceMode: 'balanced',
+        consecutiveHits: hits,
+        requiredFrames: 3,
+        rmsLevel: 0.2,
+        minRms: 0.01,
+      });
+      matched = res.newlyMatched;
+      done = res.allMatched;
+    }
+    expect(done).toBe(true);
   });
 
-  it('matches G3 (55) when expecting G2 (43) if octaveFlexible is enabled', () => {
-    const g3Spec = makeSyntheticSpectrum([{ midi: 55, harmonicAmpsDb: [-52, -58, -68] }]);
-    const scores = analyzeSpectrumForPiano(g3Spec, 48000, 8192, null);
+  it('matches G3 (55) when expecting G2 (43) only when octaveFlexible is enabled', () => {
+    const g3Spec = makeSyntheticSpectrum([{ midi: 55, harmonicAmpsDb: [-48, -54, -64] }]);
+    const scores = analyzeSpectrumForPiano(g3Spec, 48000, 8192, null, -68);
     const baseline = new Float32Array(128).fill(0);
 
     const strictHits = new Map<number, number>();
-    evaluateExpectedNotes(scores, baseline, [43], new Set(), {
-      sensitivityDb: 9,
-      toleranceMode: 'balanced',
-      octaveFlexible: false,
-      consecutiveHits: strictHits,
-      requiredFrames: 2,
-    });
-    const strictRes = evaluateExpectedNotes(scores, baseline, [43], new Set(), {
-      sensitivityDb: 9,
-      toleranceMode: 'balanced',
-      octaveFlexible: false,
-      consecutiveHits: strictHits,
-      requiredFrames: 2,
-    });
-    expect(strictRes.allMatched).toBe(false);
+    let strictDone = false;
+    for (let i = 0; i < 3; i++) {
+      strictDone = evaluateExpectedNotes(scores, baseline, [43], new Set(), {
+        sensitivityDb: 12,
+        toleranceMode: 'balanced',
+        octaveFlexible: false,
+        consecutiveHits: strictHits,
+        requiredFrames: 3,
+        rmsLevel: 0.2,
+        minRms: 0.01,
+      }).allMatched;
+    }
+    expect(strictDone).toBe(false);
 
     const flexHits = new Map<number, number>();
-    evaluateExpectedNotes(scores, baseline, [43], new Set(), {
-      sensitivityDb: 9,
-      toleranceMode: 'balanced',
-      octaveFlexible: true,
-      consecutiveHits: flexHits,
-      requiredFrames: 2,
-    });
-    const flexRes = evaluateExpectedNotes(scores, baseline, [43], new Set(), {
-      sensitivityDb: 9,
-      toleranceMode: 'balanced',
-      octaveFlexible: true,
-      consecutiveHits: flexHits,
-      requiredFrames: 2,
-    });
-    expect(flexRes.allMatched).toBe(true);
+    let flexDone = false;
+    for (let i = 0; i < 3; i++) {
+      flexDone = evaluateExpectedNotes(scores, baseline, [43], new Set(), {
+        sensitivityDb: 12,
+        toleranceMode: 'balanced',
+        octaveFlexible: true,
+        consecutiveHits: flexHits,
+        requiredFrames: 3,
+        rmsLevel: 0.2,
+        minRms: 0.01,
+      }).allMatched;
+    }
+    expect(flexDone).toBe(true);
   });
 });

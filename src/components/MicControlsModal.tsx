@@ -105,15 +105,37 @@ export const MicControlsModal: React.FC<MicControlsModalProps> = ({
           <input
             id="sens-slider"
             type="range"
-            min={4}
-            max={22}
+            min={6}
+            max={26}
             step={1}
             value={settings.sensitivityDb}
             onChange={(e) => onUpdateSettings({ sensitivityDb: Number(e.target.value) })}
             style={{ accentColor: 'var(--cyan)' }}
           />
           <div className="setting-hint">
-            Standard: 9 dB. Reagiert nicht? Wert senken (z.&nbsp;B. 6–8 dB). Springt von selbst weiter? Wert erhöhen.
+            Standard: 12 dB. Reagiert nicht? Wert senken (z.&nbsp;B. 8–10 dB). Springt zu leicht weiter? Wert erhöhen.
+          </div>
+        </div>
+
+        <div className="setting-row">
+          <label className="setting-row-inline" htmlFor="gate-slider">
+            <span className="setting-label">Lautstärke-Filter (Noise Gate)</span>
+            <span style={{ color: 'var(--cyan)', fontWeight: 700, fontSize: '0.86rem' }}>
+              {settings.noiseGateDb} dB
+            </span>
+          </label>
+          <input
+            id="gate-slider"
+            type="range"
+            min={-78}
+            max={-48}
+            step={1}
+            value={settings.noiseGateDb}
+            onChange={(e) => onUpdateSettings({ noiseGateDb: Number(e.target.value) })}
+            style={{ accentColor: 'var(--cyan)' }}
+          />
+          <div className="setting-hint">
+            Ignoriert leises Raumrauschen. Höher (z.&nbsp;B. -58 dB) = strenger gegen Hintergrundgeräusche.
           </div>
         </div>
 
