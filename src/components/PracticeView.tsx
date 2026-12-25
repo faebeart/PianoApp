@@ -167,6 +167,10 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     setPreferOsmd(Boolean(song.musicXml));
   }, [song.fingerprint, song.musicXml]);
 
+  const handleOsmdFallback = useCallback(() => {
+    setPreferOsmd(false);
+  }, []);
+
   // Apply playbackRate and mute whenever they change
   useEffect(() => {
     const h = getHandle();
@@ -823,7 +827,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             <OsmdSheetStrip
               musicXml={song.musicXml}
               currentIndex={currentIndex}
-              onFallback={() => setPreferOsmd(false)}
+              onFallback={handleOsmdFallback}
             />
           ) : (
             <SheetMusicStrip
