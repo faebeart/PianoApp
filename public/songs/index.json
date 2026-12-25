@@ -1,7 +1,16 @@
 {
   "version": 1,
-  "generatedAt": 1798230056971,
+  "generatedAt": 1798231498498,
   "songs": [
+    {
+      "file": "debussy-claude-clair-lune.midi",
+      "title": "debussy claude clair lune",
+      "format": "midi",
+      "duration": 0,
+      "eventCount": 0,
+      "noteCount": 0,
+      "createdAt": 1798231340312
+    },
     {
       "file": "Dreamland_-_Robert_Gromotka_Piano_Synthesia_Tutorial_.pianowait.json",
       "title": "Dreamland - Robert Gromotka (Piano Synthesia Tutorial)",
