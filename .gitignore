@@ -7,3 +7,10 @@ Thumbs.db
 coverage
 *.log
 *.tsbuildinfo
+
+# Local tutorial videos should not be pushed to GitHub
+*.mp4
+*.webm
+*.mov
+*.m4v
+*.mkv

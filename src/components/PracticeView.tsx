@@ -660,6 +660,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             song={song}
             expectedMidis={isWaiting ? expectedMidisSet : new Set()}
             matchedMidis={matchedMidis}
+            handFilter={settings.handFilter}
           />
         )}
 

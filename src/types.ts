@@ -78,6 +78,15 @@ export interface ScanProgress {
   detectedNotes: number;
 }
 
+export interface LibrarySongEntry {
+  file: string;
+  title: string;
+  duration: number;
+  eventCount: number;
+  noteCount: number;
+  createdAt: number;
+}
+
 export interface MediaPlaybackHandle {
   getCurrentTime: () => number;
   getDuration: () => number;

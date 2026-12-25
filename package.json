@@ -5,11 +5,13 @@
   "type": "module",
   "description": "Interaktive Offline-PWA zum Klavierüben mit lokalen Synthesia-Videos und Wait-Mode für akustische Klaviere",
   "scripts": {
+    "predev": "node scripts/build-song-index.mjs",
     "dev": "vite --host",
-    "build": "tsc -b && vite build",
+    "build": "node scripts/build-song-index.mjs && tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "icons": "node scripts/generate-icons.mjs"
+    "icons": "node scripts/generate-icons.mjs",
+    "songs:index": "node scripts/build-song-index.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.511.0",

@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "fingerprint": "github::fuer-elise-anfang::v1",
+  "title": "Für Elise (Anfang – Demo)",
+  "duration": 20.5,
+  "calibration": {
+    "rect": { "x": 0, "y": 0.72, "width": 1, "height": 0.28 },
+    "startMidi": 40,
+    "endMidi": 88,
+    "scanMode": "keys",
+    "whiteSampleYRatio": 0.8,
+    "blackSampleYRatio": 0.34,
+    "aboveOffsetRatio": 0.12,
+    "colorThreshold": 46,
+    "stepMs": 40,
+    "startTime": 0,
+    "endTime": 20.5
+  },
+  "events": [
+    { "id": 0, "time": 1.2, "notes": [{ "midi": 76, "time": 1.2, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    { "id": 1, "time": 1.6, "notes": [{ "midi": 75, "time": 1.6, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    { "id": 2, "time": 2.0, "notes": [{ "midi": 76, "time": 2.0, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    { "id": 3, "time": 2.4, "notes": [{ "midi": 75, "time": 2.4, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    { "id": 4, "time": 2.8, "notes": [{ "midi": 76, "time": 2.8, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    { "id": 5, "time": 3.2, "notes": [{ "midi": 71, "time": 3.2, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    { "id": 6, "time": 3.6, "notes": [{ "midi": 74, "time": 3.6, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    { "id": 7, "time": 4.0, "notes": [{ "midi": 72, "time": 4.0, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    {
+      "id": 8,
+      "time": 4.4,
+      "notes": [
+        { "midi": 45, "time": 4.4, "duration": 1.1, "hand": "left", "color": "#a78bfa" },
+        { "midi": 69, "time": 4.4, "duration": 0.75, "hand": "right", "color": "#38bdf8" }
+      ]
+    },
+    { "id": 9, "time": 4.8, "notes": [{ "midi": 52, "time": 4.8, "duration": 0.7, "hand": "left", "color": "#a78bfa" }] },
+    { "id": 10, "time": 5.2, "notes": [{ "midi": 57, "time": 5.2, "duration": 0.45, "hand": "left", "color": "#a78bfa" }] },
+    { "id": 11, "time": 5.6, "notes": [{ "midi": 60, "time": 5.6, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    { "id": 12, "time": 6.0, "notes": [{ "midi": 64, "time": 6.0, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    { "id": 13, "time": 6.4, "notes": [{ "midi": 69, "time": 6.4, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    {
+      "id": 14,
+      "time": 6.8,
+      "notes": [
+        { "midi": 40, "time": 6.8, "duration": 1.1, "hand": "left", "color": "#a78bfa" },
+        { "midi": 71, "time": 6.8, "duration": 0.75, "hand": "right", "color": "#38bdf8" }
+      ]
+    },
+    { "id": 15, "time": 7.2, "notes": [{ "midi": 52, "time": 7.2, "duration": 0.7, "hand": "left", "color": "#a78bfa" }] },
+    { "id": 16, "time": 7.6, "notes": [{ "midi": 56, "time": 7.6, "duration": 0.45, "hand": "left", "color": "#a78bfa" }] },
+    { "id": 17, "time": 8.0, "notes": [{ "midi": 64, "time": 8.0, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    { "id": 18, "time": 8.4, "notes": [{ "midi": 68, "time": 8.4, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    { "id": 19, "time": 8.8, "notes": [{ "midi": 71, "time": 8.8, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    {
+      "id": 20,
+      "time": 9.2,
+      "notes": [
+        { "midi": 45, "time": 9.2, "duration": 1.1, "hand": "left", "color": "#a78bfa" },
+        { "midi": 72, "time": 9.2, "duration": 0.75, "hand": "right", "color": "#38bdf8" }
+      ]
+    },
+    { "id": 21, "time": 9.6, "notes": [{ "midi": 52, "time": 9.6, "duration": 0.7, "hand": "left", "color": "#a78bfa" }] },
+    { "id": 22, "time": 10.0, "notes": [{ "midi": 57, "time": 10.0, "duration": 0.45, "hand": "left", "color": "#a78bfa" }] },
+    { "id": 23, "time": 10.4, "notes": [{ "midi": 64, "time": 10.4, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    { "id": 24, "time": 10.8, "notes": [{ "midi": 76, "time": 10.8, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    { "id": 25, "time": 11.2, "notes": [{ "midi": 75, "time": 11.2, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    { "id": 26, "time": 11.6, "notes": [{ "midi": 76, "time": 11.6, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    { "id": 27, "time": 12.0, "notes": [{ "midi": 75, "time": 12.0, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    { "id": 28, "time": 12.4, "notes": [{ "midi": 76, "time": 12.4, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    { "id": 29, "time": 12.8, "notes": [{ "midi": 71, "time": 12.8, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    { "id": 30, "time": 13.2, "notes": [{ "midi": 74, "time": 13.2, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    { "id": 31, "time": 13.6, "notes": [{ "midi": 72, "time": 13.6, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    {
+      "id": 32,
+      "time": 14.0,
+      "notes": [
+        { "midi": 45, "time": 14.0, "duration": 1.1, "hand": "left", "color": "#a78bfa" },
+        { "midi": 69, "time": 14.0, "duration": 0.75, "hand": "right", "color": "#38bdf8" }
+      ]
+    },
+    { "id": 33, "time": 14.4, "notes": [{ "midi": 52, "time": 14.4, "duration": 0.7, "hand": "left", "color": "#a78bfa" }] },
+    { "id": 34, "time": 14.8, "notes": [{ "midi": 57, "time": 14.8, "duration": 0.45, "hand": "left", "color": "#a78bfa" }] },
+    { "id": 35, "time": 15.2, "notes": [{ "midi": 60, "time": 15.2, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    { "id": 36, "time": 15.6, "notes": [{ "midi": 64, "time": 15.6, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    { "id": 37, "time": 16.0, "notes": [{ "midi": 71, "time": 16.0, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    {
+      "id": 38,
+      "time": 16.4,
+      "notes": [
+        { "midi": 40, "time": 16.4, "duration": 1.1, "hand": "left", "color": "#a78bfa" },
+        { "midi": 72, "time": 16.4, "duration": 0.75, "hand": "right", "color": "#38bdf8" }
+      ]
+    },
+    { "id": 39, "time": 16.8, "notes": [{ "midi": 52, "time": 16.8, "duration": 0.7, "hand": "left", "color": "#a78bfa" }] },
+    { "id": 40, "time": 17.2, "notes": [{ "midi": 56, "time": 17.2, "duration": 0.45, "hand": "left", "color": "#a78bfa" }] },
+    { "id": 41, "time": 17.6, "notes": [{ "midi": 71, "time": 17.6, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    { "id": 42, "time": 18.0, "notes": [{ "midi": 72, "time": 18.0, "duration": 0.35, "hand": "right", "color": "#38bdf8" }] },
+    {
+      "id": 43,
+      "time": 18.4,
+      "notes": [
+        { "midi": 45, "time": 18.4, "duration": 1.8, "hand": "left", "color": "#a78bfa" },
+        { "midi": 52, "time": 18.4, "duration": 1.8, "hand": "left", "color": "#a78bfa" },
+        { "midi": 57, "time": 18.4, "duration": 1.8, "hand": "left", "color": "#a78bfa" },
+        { "midi": 69, "time": 18.4, "duration": 1.8, "hand": "right", "color": "#38bdf8" }
+      ]
+    }
+  ],
+  "createdAt": 1798215000000
+}

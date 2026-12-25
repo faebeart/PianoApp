@@ -1,43 +1,58 @@
 import React, { useRef, useState } from 'react';
 import {
+  Cloud,
   Download,
   FileJson,
   Info,
   Music,
   Play,
+  RefreshCw,
   Sparkles,
   Trash2,
   Upload,
   Video,
 } from 'lucide-react';
-import type { SongData } from '../types';
+import type { LibrarySongEntry, SongData } from '../types';
 import { formatTime } from '../core/music';
 import { exportSongJson } from '../core/storage';
 
 interface HomeViewProps {
+  librarySongs: LibrarySongEntry[];
+  libraryLoading: boolean;
   savedSongs: SongData[];
   errorMessage: string | null;
+  onRefreshLibrary: () => void;
+  onPlayLibrarySong: (entry: LibrarySongEntry, videoFile?: File) => void;
   onSelectVideo: (file: File) => void;
   onStartDemo: () => void;
   onImportJson: (file: File) => void;
+  onPlaySavedSong: (song: SongData) => void;
   onDeleteSong: (fingerprint: string) => void;
   onPromptVideoForSong: (song: SongData, file: File) => void;
 }
 
 export const HomeView: React.FC<HomeViewProps> = ({
+  librarySongs,
+  libraryLoading,
   savedSongs,
   errorMessage,
+  onRefreshLibrary,
+  onPlayLibrarySong,
   onSelectVideo,
   onStartDemo,
   onImportJson,
+  onPlaySavedSong,
   onDeleteSong,
   onPromptVideoForSong,
 }) => {
   const videoInputRef = useRef<HTMLInputElement>(null);
   const jsonInputRef = useRef<HTMLInputElement>(null);
   const relinkInputRef = useRef<HTMLInputElement>(null);
+  const libraryVideoInputRef = useRef<HTMLInputElement>(null);
+
   const [dragging, setDragging] = useState(false);
   const [pendingRelinkSong, setPendingRelinkSong] = useState<SongData | null>(null);
+  const [pendingLibraryEntry, setPendingLibraryEntry] = useState<LibrarySongEntry | null>(null);
 
   const handleVideoFile = (file: File | undefined) => {
     if (!file) return;
@@ -56,6 +71,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const triggerRelink = (song: SongData) => {
     setPendingRelinkSong(song);
     relinkInputRef.current?.click();
+  };
+
+  const triggerLibraryWithVideo = (entry: LibrarySongEntry) => {
+    setPendingLibraryEntry(entry);
+    libraryVideoInputRef.current?.click();
   };
 
   return (
@@ -105,10 +125,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
           <div className="dropzone-icon">
             <Upload size={26} />
           </div>
-          <h2>Eigenes Piano-Video laden</h2>
+          <h2>Eigenes Piano-Video scannen</h2>
           <p>
-            Wähle eine lokale <code>.mp4</code> oder <code>.webm</code> Datei. Alles bleibt 100&nbsp;%
-            offline auf deinem Gerät – kein Upload nötig.
+            Wähle eine lokale <code>.mp4</code> oder <code>.webm</code> Datei. Am PC scannen, als{' '}
+            <code>.json</code> speichern &amp; per GitHub aufs Handy synchronisieren.
           </p>
           <button
             className="btn btn-primary"
@@ -142,12 +162,72 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
+      <section className="card-section">
+        <div className="section-header">
+          <h3>
+            <Cloud size={17} style={{ color: 'var(--cyan)' }} />
+            Song-Bibliothek (GitHub)
+            {librarySongs.length > 0 ? ` (${librarySongs.length})` : ''}
+          </h3>
+          <button
+            className="btn btn-sm btn-ghost"
+            onClick={onRefreshLibrary}
+            disabled={libraryLoading}
+            title="Song-Bibliothek neu laden"
+          >
+            <RefreshCw size={15} />
+            Aktualisieren
+          </button>
+        </div>
+
+        {libraryLoading && librarySongs.length === 0 ? (
+          <div className="song-sub">Lade Song-Bibliothek…</div>
+        ) : librarySongs.length === 0 ? (
+          <div className="song-sub">
+            Noch keine Songs in <code>public/songs/</code>. Scanne ein Video am PC, speichere die{' '}
+            <code>.json</code> dort ab und pushe sie auf GitHub.
+          </div>
+        ) : (
+          <div className="song-list">
+            {librarySongs.map((entry) => (
+              <div className="song-row" key={entry.file}>
+                <div className="song-meta">
+                  <div className="song-title">{entry.title}</div>
+                  <div className="song-sub">
+                    {entry.eventCount} Schritte · {entry.noteCount} Noten ·{' '}
+                    {formatTime(entry.duration)} · 1-Tap Synthesia
+                  </div>
+                </div>
+                <div className="song-actions">
+                  <button
+                    className="btn btn-sm btn-emerald"
+                    onClick={() => onPlayLibrarySong(entry)}
+                    title="Direkt als Synthesia-Animation spielen (ohne Video-Datei)"
+                  >
+                    <Play size={15} />
+                    Spielen
+                  </button>
+                  <button
+                    className="btn btn-sm"
+                    onClick={() => triggerLibraryWithVideo(entry)}
+                    title="Optional mit lokaler Video-Datei abspielen"
+                  >
+                    <Video size={15} />
+                    + Video
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+
       {savedSongs.length > 0 && (
         <section className="card-section">
           <div className="section-header">
             <h3>
               <Music size={17} />
-              Gespeicherte Timelines ({savedSongs.length})
+              Gespeicherte Timelines (dieses Gerät) ({savedSongs.length})
             </h3>
           </div>
           <div className="song-list">
@@ -165,17 +245,25 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   </div>
                   <div className="song-actions">
                     <button
-                      className="btn btn-sm btn-primary"
-                      onClick={() => triggerRelink(song)}
-                      title="Passende Video-Datei öffnen und sofort weiterüben"
+                      className="btn btn-sm btn-emerald"
+                      onClick={() => onPlaySavedSong(song)}
+                      title="Direkt als Synthesia-Animation spielen (ohne Video-Datei)"
                     >
                       <Play size={15} />
-                      Video öffnen
+                      Spielen
+                    </button>
+                    <button
+                      className="btn btn-sm btn-primary"
+                      onClick={() => triggerRelink(song)}
+                      title="Passende Video-Datei öffnen und zusammen abspielen"
+                    >
+                      <Video size={15} />
+                      + Video
                     </button>
                     <button
                       className="btn btn-sm btn-icon"
                       onClick={() => exportSongJson(song)}
-                      title="Timeline als JSON exportieren"
+                      title="Timeline als JSON exportieren (für public/songs/)"
                       aria-label="Exportieren"
                     >
                       <Download size={15} />
@@ -199,11 +287,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
       <div className="info-banner">
         <Info size={18} style={{ flexShrink: 0, marginTop: 2 }} />
         <div>
-          <strong>Tipp für Android &amp; akustisches Klavier:</strong> Stelle das Handy im Querformat
-          aufs Notenpult und tippe im Chrome-Menü auf <em>„Zum Startbildschirm hinzufügen“</em>. Für
-          den Mikrofonzugriff benötigt Android eine sichere <strong>HTTPS</strong>-Seite (z.&nbsp;B.
-          kostenlos über GitHub Pages) oder <code>localhost</code>. Im Wait-Mode wird der Video-Ton
-          automatisch stummgeschaltet, damit das Mikrofon nur dein Klavier hört.
+          <strong>PC-Scan → Handy-App:</strong> Scanne Videos bequem am PC, klicke auf{' '}
+          <em>Export</em> (Download-Symbol), lege die <code>.json</code> in{' '}
+          <code>public/songs/</code> und führe <code>git push</code> aus. Danach erscheint der Song
+          automatisch oben in deiner <strong>Song-Bibliothek</strong> und startet auf Android mit
+          einem Tap – komplett ohne große <code>.mp4</code>-Dateien.
         </div>
       </div>
 
@@ -240,6 +328,20 @@ export const HomeView: React.FC<HomeViewProps> = ({
             onPromptVideoForSong(pendingRelinkSong, f);
           }
           setPendingRelinkSong(null);
+          e.target.value = '';
+        }}
+      />
+      <input
+        ref={libraryVideoInputRef}
+        type="file"
+        accept="video/*"
+        hidden
+        onChange={(e) => {
+          const f = e.target.files?.[0];
+          if (f && pendingLibraryEntry) {
+            onPlayLibrarySong(pendingLibraryEntry, f);
+          }
+          setPendingLibraryEntry(null);
           e.target.value = '';
         }}
       />

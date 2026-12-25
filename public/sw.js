@@ -1,5 +1,12 @@
-const CACHE_NAME = 'pianowait-shell-v1';
-const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const CACHE_NAME = 'pianowait-shell-v2';
+const APP_SHELL = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icon-192.png',
+  './icon-512.png',
+  './songs/index.json',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

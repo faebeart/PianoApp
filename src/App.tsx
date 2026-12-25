@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import type { PracticeSettings, SongData } from './types';
+import type { LibrarySongEntry, PracticeSettings, SongData } from './types';
 import { createDemoSong } from './core/demoSong';
+import { fetchLibraryIndex, fetchLibrarySong } from './core/songLibrary';
 import {
   buildFileFingerprint,
   deleteSong,
@@ -20,6 +21,8 @@ type AppScreen = 'home' | 'calibrate' | 'practice';
 
 export const App: React.FC = () => {
   const [screen, setScreen] = useState<AppScreen>('home');
+  const [librarySongs, setLibrarySongs] = useState<LibrarySongEntry[]>([]);
+  const [libraryLoading, setLibraryLoading] = useState(false);
   const [savedSongs, setSavedSongs] = useState<SongData[]>([]);
   const [settings, setSettings] = useState<PracticeSettings>(() => loadSettings());
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -41,9 +44,20 @@ export const App: React.FC = () => {
     setSavedSongs(songs);
   }, []);
 
+  const refreshLibrary = useCallback(async () => {
+    setLibraryLoading(true);
+    try {
+      const entries = await fetchLibraryIndex();
+      setLibrarySongs(entries);
+    } finally {
+      setLibraryLoading(false);
+    }
+  }, []);
+
   useEffect(() => {
     refreshSavedSongs();
-  }, [refreshSavedSongs]);
+    refreshLibrary();
+  }, [refreshSavedSongs, refreshLibrary]);
 
   useEffect(() => {
     return () => {
@@ -78,6 +92,33 @@ export const App: React.FC = () => {
       setActiveSong(existing);
       setScreen('calibrate');
     }
+  };
+
+  const handlePlayLibrarySong = async (entry: LibrarySongEntry, videoFile?: File) => {
+    setErrorMessage(null);
+    try {
+      const song = await fetchLibrarySong(entry);
+      revokeActiveUrl();
+      if (videoFile) {
+        const objectUrl = URL.createObjectURL(videoFile);
+        setActiveVideoUrl(objectUrl);
+      }
+      setActiveVideoTitle(song.title);
+      setActiveFingerprint(song.fingerprint);
+      setActiveSong(song);
+      setScreen('practice');
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : 'Song konnte nicht geladen werden.');
+    }
+  };
+
+  const handlePlaySavedSong = (song: SongData) => {
+    setErrorMessage(null);
+    revokeActiveUrl();
+    setActiveVideoTitle(song.title);
+    setActiveFingerprint(song.fingerprint);
+    setActiveSong(song);
+    setScreen('practice');
   };
 
   const handlePromptVideoForSong = (song: SongData, file: File) => {
@@ -171,11 +212,16 @@ export const App: React.FC = () => {
 
   return (
     <HomeView
+      librarySongs={librarySongs}
+      libraryLoading={libraryLoading}
       savedSongs={savedSongs}
       errorMessage={errorMessage}
+      onRefreshLibrary={refreshLibrary}
+      onPlayLibrarySong={handlePlayLibrarySong}
       onSelectVideo={handleSelectVideo}
       onStartDemo={handleStartDemo}
       onImportJson={handleImportJson}
+      onPlaySavedSong={handlePlaySavedSong}
       onDeleteSong={handleDeleteSong}
       onPromptVideoForSong={handlePromptVideoForSong}
     />

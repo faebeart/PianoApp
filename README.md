@@ -20,6 +20,20 @@ Alles läuft **100 % lokal im Browser** (PC, Mac & Android). Deine Videos werden
 - **Offline-Speicherung & JSON-Export**: Einmal gescannte Timelines werden lokal in IndexedDB gespeichert und lassen sich als `.json` sichern oder teilen.
 - **Optionales Web MIDI**: Wenn du doch mal ein USB/Bluetooth-Keyboard anschließt, erkennt die App es automatisch zusätzlich.
 
+## Videos am PC scannen & per GitHub aufs Handy bringen
+
+Statt riesige `.mp4`-Dateien aufs Handy zu kopieren oder auf GitHub hochzuladen, genügt die winzige gescannte `.json`-Timeline (ca. 20–100 KB). Das Smartphone spielt sie direkt als flüssige Synthesia-Animation mit fallenden farbigen Balken ab!
+
+1. **Am PC scannen:** Video in PianoWait laden, Tastatur kalibrieren, scannen und auf **Export** (Download-Symbol) klicken.
+2. **In den Ordner legen:** Die heruntergeladene `.json`-Datei nach `public/songs/` kopieren.
+3. **Pushen:**
+   ```bash
+   git add .
+   git commit -m "Neuer Song"
+   git push
+   ```
+   GitHub Actions baut automatisch `public/songs/index.json` neu und veröffentlicht die App. Nach ca. 1 Minute erscheint der Song auf deinem Android-Handy in der **Song-Bibliothek** und startet mit **1 Tap**.
+
 ## Lokal starten
 
 ```bash

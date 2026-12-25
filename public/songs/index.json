@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "generatedAt": 1798215278314,
+  "songs": [
+    {
+      "file": "fuer-elise-anfang.pianowait.json",
+      "title": "Für Elise (Anfang – Demo)",
+      "duration": 20.5,
+      "eventCount": 44,
+      "noteCount": 52,
+      "createdAt": 1798215000000
+    }
+  ]
+}

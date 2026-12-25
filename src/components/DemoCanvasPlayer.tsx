@@ -1,19 +1,58 @@
 import React, { useEffect, useImperativeHandle, useRef } from 'react';
-import type { MediaPlaybackHandle, SongData } from '../types';
+import type { HandFilter, MediaPlaybackHandle, SongData } from '../types';
 import { isBlackKey, midiToNoteName } from '../core/music';
 
 interface DemoCanvasPlayerProps {
   song: SongData;
   expectedMidis: Set<number>;
   matchedMidis: Set<number>;
+  handFilter?: HandFilter;
+}
+
+function computeAutoFitRange(song: SongData): { startMidi: number; endMidi: number } {
+  const allNotes = song.events.flatMap((ev) => ev.notes);
+  if (allNotes.length === 0) {
+    return {
+      startMidi: song.calibration.startMidi,
+      endMidi: song.calibration.endMidi,
+    };
+  }
+
+  let minMidi = 127;
+  let maxMidi = 0;
+  for (const n of allNotes) {
+    if (n.midi < minMidi) minMidi = n.midi;
+    if (n.midi > maxMidi) maxMidi = n.midi;
+  }
+
+  let start = Math.max(21, minMidi - 5);
+  let end = Math.min(108, maxMidi + 5);
+
+  // Ensure a comfortable minimum span of ~36 semitones (3 octaves) so keys stay well-proportioned.
+  const minSpan = 36;
+  if (end - start < minSpan) {
+    const pad = Math.ceil((minSpan - (end - start)) / 2);
+    start = Math.max(21, start - pad);
+    end = Math.min(108, Math.max(end + pad, start + minSpan));
+    if (end - start < minSpan) {
+      start = Math.max(21, end - minSpan);
+    }
+  }
+
+  // Align to clean white-key boundaries.
+  if (isBlackKey(start) && start > 21) start -= 1;
+  if (isBlackKey(end) && end < 108) end += 1;
+
+  return { startMidi: start, endMidi: end };
 }
 
 /**
- * Renders a smooth 60fps Synthesia-style falling-note waterfall for the built-in
- * demo song, exposing the exact same MediaPlaybackHandle interface as <video>.
+ * Renders a smooth 60fps Synthesia-style falling-note waterfall for both the built-in
+ * demo song and any scanned `.json` timeline (e.g. from `public/songs/`), exposing the
+ * exact same MediaPlaybackHandle interface as <video>.
  */
 export const DemoCanvasPlayer = React.forwardRef<MediaPlaybackHandle, DemoCanvasPlayerProps>(
-  ({ song, expectedMidis, matchedMidis }, ref) => {
+  ({ song, expectedMidis, matchedMidis, handFilter = 'both' }, ref) => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const stateRef = useRef({
       currentTime: 0,
@@ -22,8 +61,8 @@ export const DemoCanvasPlayer = React.forwardRef<MediaPlaybackHandle, DemoCanvas
       muted: true,
       lastFrameMs: performance.now(),
     });
-    const highlightRef = useRef({ expectedMidis, matchedMidis });
-    highlightRef.current = { expectedMidis, matchedMidis };
+    const highlightRef = useRef({ expectedMidis, matchedMidis, handFilter });
+    highlightRef.current = { expectedMidis, matchedMidis, handFilter };
 
     useImperativeHandle(ref, () => ({
       getCurrentTime: () => stateRef.current.currentTime,
@@ -48,9 +87,15 @@ export const DemoCanvasPlayer = React.forwardRef<MediaPlaybackHandle, DemoCanvas
       },
     }));
 
+    // Cleanly reset playback cursor when switching to a different song
     useEffect(() => {
-      const startMidi = song.calibration.startMidi;
-      const endMidi = song.calibration.endMidi;
+      stateRef.current.currentTime = 0;
+      stateRef.current.paused = false;
+      stateRef.current.lastFrameMs = performance.now();
+    }, [song.fingerprint]);
+
+    useEffect(() => {
+      const { startMidi, endMidi } = computeAutoFitRange(song);
       const allNotes = song.events.flatMap((ev) => ev.notes);
 
       const whiteMidis: number[] = [];
@@ -126,7 +171,11 @@ export const DemoCanvasPlayer = React.forwardRef<MediaPlaybackHandle, DemoCanvas
             }
 
             // Draw falling bars
-            const { expectedMidis: expSet, matchedMidis: matchSet } = highlightRef.current;
+            const {
+              expectedMidis: expSet,
+              matchedMidis: matchSet,
+              handFilter: activeHand,
+            } = highlightRef.current;
             const activeOnKeyboard = new Map<number, string>();
 
             for (const note of allNotes) {
@@ -134,6 +183,7 @@ export const DemoCanvasPlayer = React.forwardRef<MediaPlaybackHandle, DemoCanvas
               const dtEnd = note.time + note.duration - st.currentTime;
               if (dtStart > visibleSec || dtEnd < -0.1) continue;
 
+              const isDimmed = activeHand !== 'both' && note.hand !== activeHand;
               const kr = getKeyRect(note.midi);
               const yBottom = fallBottom - dtStart * pxPerSec;
               const yTop = fallBottom - dtEnd * pxPerSec;
@@ -142,19 +192,22 @@ export const DemoCanvasPlayer = React.forwardRef<MediaPlaybackHandle, DemoCanvas
               const pad = kr.black ? 1 : 2;
 
               const isNow = dtStart <= 0.04 && dtEnd >= 0;
-              const isMatchedNow = isNow && matchSet.has(note.midi);
-              const isExpectedNow = isNow && expSet.has(note.midi) && !isMatchedNow;
+              const isMatchedNow = !isDimmed && isNow && matchSet.has(note.midi);
+              const isExpectedNow = !isDimmed && isNow && expSet.has(note.midi) && !isMatchedNow;
 
               let fill = note.color;
               if (isMatchedNow) fill = '#34d399';
               else if (isExpectedNow) fill = '#fbbf24';
 
-              if (isNow) {
+              if (isNow && !isDimmed) {
                 activeOnKeyboard.set(note.midi, fill);
               }
 
               ctx.save();
-              if (isNow) {
+              if (isDimmed) {
+                ctx.globalAlpha = 0.2;
+              }
+              if (isNow && !isDimmed) {
                 ctx.shadowColor = fill;
                 ctx.shadowBlur = 16;
               }
@@ -165,7 +218,7 @@ export const DemoCanvasPlayer = React.forwardRef<MediaPlaybackHandle, DemoCanvas
               ctx.fill();
 
               // Crisp note label inside wider bars
-              if (h >= 18 && kr.w >= 16) {
+              if (!isDimmed && h >= 18 && kr.w >= 16) {
                 ctx.shadowBlur = 0;
                 ctx.fillStyle = '#071018';
                 ctx.font = 'bold 10px sans-serif';
@@ -216,7 +269,7 @@ export const DemoCanvasPlayer = React.forwardRef<MediaPlaybackHandle, DemoCanvas
       return () => cancelAnimationFrame(rafId);
     }, [song]);
 
-    return <canvas ref={canvasRef} aria-label="Demo Synthesia Vorschau" />;
+    return <canvas ref={canvasRef} aria-label="Synthesia Noten-Vorschau" />;
   }
 );
 
