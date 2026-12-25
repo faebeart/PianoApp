@@ -216,4 +216,73 @@ describe('MIDI & MusicXML sheet music import', () => {
     expect(song.title).toBe('Test Prelude');
     expect(song.events[0].notes.map((n) => n.midi)).toEqual([55, 62, 70]);
   });
+
+  it('unrolls simple |: ... :| repeat barlines, preserves measure/beat metadata, and clears ties across backward jumps', () => {
+    const repeatXml = `<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise version="3.1">
+  <part-list><score-part id="P1"><part-name>Piano</part-name></score-part></part-list>
+  <part id="P1">
+    <measure number="1">
+      <attributes><divisions>1</divisions></attributes>
+      <direction><sound tempo="120"/></direction>
+      <note><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration><staff>1</staff></note>
+    </measure>
+    <measure number="2">
+      <barline location="left"><repeat direction="forward"/></barline>
+      <note><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><staff>1</staff></note>
+    </measure>
+    <measure number="3">
+      <note><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><tie type="start"/><staff>1</staff></note>
+      <barline location="right"><repeat direction="backward"/></barline>
+    </measure>
+    <measure number="4">
+      <note><pitch><step>F</step><octave>4</octave></pitch><duration>4</duration><staff>1</staff></note>
+    </measure>
+  </part>
+</score-partwise>`;
+
+    const song = parseMusicXml(repeatXml, 'Repeat Test');
+    // Order: m0(C4), m1(D4), m2(E4), m1(D4), m2(E4), m3(F4)
+    expect(song.events.map((e) => e.notes[0].midi)).toEqual([60, 62, 64, 62, 64, 65]);
+    expect(song.events.map((e) => e.scoreMeasureIndex)).toEqual([0, 1, 2, 1, 2, 3]);
+    expect(song.events.map((e) => e.scoreInMeasureWholeNotes)).toEqual([0, 0, 0, 0, 0, 0]);
+    expect(song.events.map((e) => e.scoreWholeNotes)).toEqual([0, 1, 2, 3, 4, 5]);
+    // Tie started at end of m2 must NOT swallow D4 or anything across the repeat jump
+    expect(song.events[2].notes[0].duration).toBeCloseTo(2.0, 2);
+    expect(song.events[4].notes[0].duration).toBeCloseTo(2.0, 2);
+  });
+
+  it('unrolls 1st and 2nd volta endings properly', () => {
+    const voltaXml = `<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise version="3.1">
+  <part-list><score-part id="P1"><part-name>Piano</part-name></score-part></part-list>
+  <part id="P1">
+    <measure number="1">
+      <attributes><divisions>1</divisions></attributes>
+      <direction><sound tempo="120"/></direction>
+      <barline location="left"><repeat direction="forward"/></barline>
+      <note><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration><staff>1</staff></note>
+    </measure>
+    <measure number="2">
+      <barline location="left"><ending number="1" type="start"/></barline>
+      <note><pitch><step>D</step><octave>4</octave></pitch><duration>4</duration><staff>1</staff></note>
+      <barline location="right"><ending number="1" type="stop"/><repeat direction="backward"/></barline>
+    </measure>
+    <measure number="3">
+      <barline location="left"><ending number="2" type="start"/></barline>
+      <note><pitch><step>E</step><octave>4</octave></pitch><duration>4</duration><staff>1</staff></note>
+      <barline location="right"><ending number="2" type="discontinue"/></barline>
+    </measure>
+    <measure number="4">
+      <note><pitch><step>G</step><octave>4</octave></pitch><duration>4</duration><staff>1</staff></note>
+    </measure>
+  </part>
+</score-partwise>`;
+
+    const song = parseMusicXml(voltaXml, 'Volta Test');
+    // Pass 1: m0(C4), m1(D4); Pass 2: m0(C4), m2(E4), m3(G4)
+    expect(song.events.map((e) => e.notes[0].midi)).toEqual([60, 62, 60, 64, 67]);
+    expect(song.events.map((e) => e.scoreMeasureIndex)).toEqual([0, 1, 0, 2, 3]);
+    expect(song.events.map((e) => e.scoreWholeNotes)).toEqual([0, 1, 2, 3, 4]);
+  });
 });

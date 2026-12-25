@@ -35,6 +35,12 @@ export interface PracticeEvent {
   id: number;
   time: number;
   notes: DetectedNote[];
+  /** Optional 0-based MusicXML source measure index for exact OSMD cursor sync. */
+  scoreMeasureIndex?: number;
+  /** Optional whole-note offset inside the measure (matches OSMD CurrentRelativeInMeasureTimestamp.RealValue). */
+  scoreInMeasureWholeNotes?: number;
+  /** Optional cumulative enrolled whole-note position across unrolled repeats. */
+  scoreWholeNotes?: number;
 }
 
 export interface SongData {

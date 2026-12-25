@@ -931,6 +931,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               musicXml={song.musicXml}
               currentIndex={fullEventIndex}
               handFilter={settings.handFilter}
+              events={song.events}
               onFallback={handleOsmdFallback}
               onSelectFullEvent={handleJumpToFullEvent}
             />

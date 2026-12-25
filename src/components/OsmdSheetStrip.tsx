@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
-import type { HandFilter } from '../types';
+import type { HandFilter, PracticeEvent } from '../types';
 
 interface OsmdSheetStripProps {
   musicXml: string;
   currentIndex: number;
   handFilter?: HandFilter;
+  events?: PracticeEvent[];
   onFallback?: () => void;
   onSelectFullEvent?: (fullIndex: number) => void;
 }
@@ -13,6 +14,9 @@ interface CursorPos {
   x: number;
   y: number;
   height: number;
+  measureIndex: number | null;
+  relWholeNotes: number | null;
+  enrolledWholeNotes: number | null;
 }
 
 interface OsmdCursorLike {
@@ -21,7 +25,12 @@ interface OsmdCursorLike {
   reset: () => void;
   next: () => void;
   cursorElement?: HTMLElement | null;
-  Iterator?: { EndReached?: boolean };
+  Iterator?: {
+    EndReached?: boolean;
+    CurrentMeasureIndex?: number;
+    CurrentRelativeInMeasureTimestamp?: { RealValue?: number };
+    CurrentEnrolledTimestamp?: { RealValue?: number };
+  };
   NotesUnderCursor?: () => Array<{ isRest?: () => boolean }>;
 }
 
@@ -56,12 +65,14 @@ function getRenderedSvg(container: HTMLElement): SVGSVGElement | null {
  *   GPU-accelerated overlay cursor (`translate3d`) in O(1) time with zero layout thrashing.
  */
 export const OsmdSheetStrip: React.FC<OsmdSheetStripProps> = React.memo(
-  ({ musicXml, currentIndex, handFilter = 'both', onFallback, onSelectFullEvent }) => {
+  ({ musicXml, currentIndex, handFilter = 'both', events, onFallback, onSelectFullEvent }) => {
     const scrollRef = useRef<HTMLDivElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
     const fastCursorRef = useRef<HTMLDivElement>(null);
     const positionsRef = useRef<CursorPos[]>([]);
     const pointerDownRef = useRef<{ x: number; y: number } | null>(null);
+    const eventsRef = useRef(events);
+    eventsRef.current = events;
     const onFallbackRef = useRef(onFallback);
     onFallbackRef.current = onFallback;
     const onSelectFullEventRef = useRef(onSelectFullEvent);
@@ -184,10 +195,29 @@ export const OsmdSheetStrip: React.FC<OsmdSheetStripProps> = React.memo(
 
             const el = osmd.cursor.cursorElement;
             if (!isRestOnly && el) {
+              const iter = osmd.cursor.Iterator;
+              const measureIndex =
+                typeof iter?.CurrentMeasureIndex === 'number' && Number.isFinite(iter.CurrentMeasureIndex)
+                  ? iter.CurrentMeasureIndex
+                  : null;
+              const relWholeNotes =
+                typeof iter?.CurrentRelativeInMeasureTimestamp?.RealValue === 'number' &&
+                Number.isFinite(iter.CurrentRelativeInMeasureTimestamp.RealValue)
+                  ? iter.CurrentRelativeInMeasureTimestamp.RealValue
+                  : null;
+              const enrolledWholeNotes =
+                typeof iter?.CurrentEnrolledTimestamp?.RealValue === 'number' &&
+                Number.isFinite(iter.CurrentEnrolledTimestamp.RealValue)
+                  ? iter.CurrentEnrolledTimestamp.RealValue
+                  : null;
+
               positions.push({
                 x: el.offsetLeft,
                 y: Math.max(0, el.offsetTop - topTrimPx),
                 height: Math.max(36, el.offsetHeight),
+                measureIndex,
+                relWholeNotes,
+                enrolledWholeNotes,
               });
             }
 
@@ -226,7 +256,35 @@ export const OsmdSheetStrip: React.FC<OsmdSheetStripProps> = React.memo(
       }
 
       const clampedIdx = Math.max(0, Math.min(positions.length - 1, currentIndex));
-      const pos = positions[clampedIdx];
+      let pos = positions[clampedIdx];
+
+      // Match exact (measureIndex, inMeasureWholeNotes) when metadata is present so repeats stay locked in sync.
+      const ev = eventsRef.current?.[currentIndex];
+      if (ev?.scoreMeasureIndex !== undefined && ev?.scoreInMeasureWholeNotes !== undefined) {
+        let bestPos: CursorPos | null = null;
+        let bestRelDiff = Infinity;
+        let bestEnrolledDiff = Infinity;
+        for (let i = 0; i < positions.length; i++) {
+          const candidate = positions[i];
+          if (candidate.measureIndex !== ev.scoreMeasureIndex) continue;
+          const relDiff = Math.abs((candidate.relWholeNotes ?? 0) - ev.scoreInMeasureWholeNotes);
+          const enrolledDiff =
+            ev.scoreWholeNotes !== undefined && candidate.enrolledWholeNotes !== null
+              ? Math.abs(candidate.enrolledWholeNotes - ev.scoreWholeNotes)
+              : Math.abs(i - currentIndex);
+          if (
+            relDiff < bestRelDiff - 1e-4 ||
+            (Math.abs(relDiff - bestRelDiff) <= 1e-4 && enrolledDiff < bestEnrolledDiff)
+          ) {
+            bestRelDiff = relDiff;
+            bestEnrolledDiff = enrolledDiff;
+            bestPos = candidate;
+          }
+        }
+        if (bestPos) {
+          pos = bestPos;
+        }
+      }
 
       let cursorY = pos.y;
       let cursorH = pos.height;
@@ -288,6 +346,33 @@ export const OsmdSheetStrip: React.FC<OsmdSheetStripProps> = React.memo(
           bestIdx = i;
         }
       }
+
+      const bestPos = positions[bestIdx];
+      const allEvents = eventsRef.current;
+      if (allEvents && allEvents.length > 0 && bestPos?.measureIndex !== null && bestPos?.relWholeNotes !== null) {
+        const matches: Array<{ idx: number; relDiff: number }> = [];
+        let minRelDiff = Infinity;
+        for (let i = 0; i < allEvents.length; i++) {
+          const ev = allEvents[i];
+          if (ev.scoreMeasureIndex !== bestPos.measureIndex || ev.scoreInMeasureWholeNotes === undefined) {
+            continue;
+          }
+          const relDiff = Math.abs(ev.scoreInMeasureWholeNotes - bestPos.relWholeNotes);
+          if (relDiff < minRelDiff) minRelDiff = relDiff;
+          if (relDiff <= 0.02) {
+            matches.push({ idx: i, relDiff });
+          }
+        }
+
+        if (matches.length > 0) {
+          // On a repeated measure, prefer a pass within 60 events of the current playback position; else pick pass 1.
+          const tightMatches = matches.filter((m) => m.relDiff <= minRelDiff + 0.005);
+          const nearby = tightMatches.find((m) => Math.abs(m.idx - currentIndexRef.current) <= 60);
+          onSelectFullEventRef.current((nearby ?? tightMatches[0]).idx);
+          return;
+        }
+      }
+
       onSelectFullEventRef.current(bestIdx);
     };
 
