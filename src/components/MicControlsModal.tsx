@@ -105,16 +105,31 @@ export const MicControlsModal: React.FC<MicControlsModalProps> = ({
           <input
             id="sens-slider"
             type="range"
-            min={6}
-            max={24}
+            min={4}
+            max={22}
             step={1}
             value={settings.sensitivityDb}
             onChange={(e) => onUpdateSettings({ sensitivityDb: Number(e.target.value) })}
             style={{ accentColor: 'var(--cyan)' }}
           />
           <div className="setting-hint">
-            Reagiert nicht? Wert senken (z.&nbsp;B. 9–11 dB). Springt von selbst weiter? Wert erhöhen.
+            Standard: 9 dB. Reagiert nicht? Wert senken (z.&nbsp;B. 6–8 dB). Springt von selbst weiter? Wert erhöhen.
           </div>
+        </div>
+
+        <div className="setting-row-inline">
+          <div>
+            <div className="setting-label">Oktav-Toleranz (flexibel)</div>
+            <div className="setting-hint">
+              Erkennt den richtigen Ton auch eine Oktave höher/tiefer (hilfreich bei kleinen Handy-Mikrofonen im Bass).
+            </div>
+          </div>
+          <button
+            className={`btn btn-sm ${settings.octaveFlexible ? 'pill-active' : ''}`}
+            onClick={() => onUpdateSettings({ octaveFlexible: !settings.octaveFlexible })}
+          >
+            {settings.octaveFlexible ? 'An' : 'Aus'}
+          </button>
         </div>
 
         <div className="setting-row">

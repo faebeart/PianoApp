@@ -7,7 +7,6 @@ import {
   Music,
   Play,
   RefreshCw,
-  Sparkles,
   Trash2,
   Upload,
   Video,
@@ -24,7 +23,6 @@ interface HomeViewProps {
   onRefreshLibrary: () => void;
   onPlayLibrarySong: (entry: LibrarySongEntry, videoFile?: File) => void;
   onSelectVideo: (file: File) => void;
-  onStartDemo: () => void;
   onImportJson: (file: File) => void;
   onPlaySavedSong: (song: SongData) => void;
   onDeleteSong: (fingerprint: string) => void;
@@ -39,7 +37,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onRefreshLibrary,
   onPlayLibrarySong,
   onSelectVideo,
-  onStartDemo,
   onImportJson,
   onPlaySavedSong,
   onDeleteSong,
@@ -103,65 +100,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       )}
 
-      <section className="home-grid">
-        <div
-          className={`dropzone-card${dragging ? ' dragging' : ''}`}
-          role="button"
-          tabIndex={0}
-          onClick={() => videoInputRef.current?.click()}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              videoInputRef.current?.click();
-            }
-          }}
-          onDragOver={(e) => {
-            e.preventDefault();
-            setDragging(true);
-          }}
-          onDragLeave={() => setDragging(false)}
-          onDrop={handleDrop}
-        >
-          <div className="dropzone-icon">
-            <Upload size={26} />
-          </div>
-          <h2>Eigenes Piano-Video scannen</h2>
-          <p>
-            Wähle eine lokale <code>.mp4</code> oder <code>.webm</code> Datei. Am PC scannen, als{' '}
-            <code>.json</code> speichern &amp; per GitHub aufs Handy synchronisieren.
-          </p>
-          <button
-            className="btn btn-primary"
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              videoInputRef.current?.click();
-            }}
-          >
-            <Video size={18} />
-            Video auswählen
-          </button>
-        </div>
-
-        <div className="demo-card">
-          <div>
-            <span className="demo-badge">
-              <Sparkles size={14} />
-              Sofort startklar
-            </span>
-            <h2>Demo-Song testen</h2>
-            <p>
-              Probiere den akustischen Mikrofon-<strong>Wait-Mode</strong>, „10 Schritte zurück“
-              und A-B-Loops sofort mit <strong>Ode an die Freude</strong> aus.
-            </p>
-          </div>
-          <button className="btn btn-emerald" onClick={onStartDemo}>
-            <Play size={18} />
-            Demo starten
-          </button>
-        </div>
-      </section>
-
       <section className="card-section">
         <div className="section-header">
           <h3>
@@ -220,6 +158,45 @@ export const HomeView: React.FC<HomeViewProps> = ({
             ))}
           </div>
         )}
+      </section>
+
+      <section
+        className={`dropzone-card${dragging ? ' dragging' : ''}`}
+        role="button"
+        tabIndex={0}
+        onClick={() => videoInputRef.current?.click()}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            videoInputRef.current?.click();
+          }
+        }}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragging(true);
+        }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={handleDrop}
+      >
+        <div className="dropzone-icon">
+          <Upload size={26} />
+        </div>
+        <h2>Eigenes Piano-Video scannen</h2>
+        <p>
+          Wähle eine lokale <code>.mp4</code> oder <code>.webm</code> Datei. Am PC scannen, als{' '}
+          <code>.json</code> speichern &amp; per GitHub aufs Handy synchronisieren.
+        </p>
+        <button
+          className="btn btn-primary"
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            videoInputRef.current?.click();
+          }}
+        >
+          <Video size={18} />
+          Video auswählen
+        </button>
       </section>
 
       {savedSongs.length > 0 && (

@@ -3,11 +3,12 @@ import type { PracticeSettings, SongData } from '../types';
 const DB_NAME = 'pianowait-db';
 const DB_VERSION = 1;
 const STORE_SONGS = 'songs';
-const SETTINGS_KEY = 'pianowait_settings_v1';
+const SETTINGS_KEY = 'pianowait_settings_v2';
 
 export const DEFAULT_PRACTICE_SETTINGS: PracticeSettings = {
-  sensitivityDb: 13,
+  sensitivityDb: 9,
   toleranceMode: 'balanced',
+  octaveFlexible: false,
   muteVideoInWaitMode: true,
   stepBackCount: 10,
   playbackRate: 1.0,

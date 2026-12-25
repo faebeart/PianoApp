@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import type { LibrarySongEntry, PracticeSettings, SongData } from './types';
-import { createDemoSong } from './core/demoSong';
 import { fetchLibraryIndex, fetchLibrarySong } from './core/songLibrary';
 import {
   buildFileFingerprint,
@@ -132,16 +131,6 @@ export const App: React.FC = () => {
     setScreen('practice');
   };
 
-  const handleStartDemo = () => {
-    setErrorMessage(null);
-    revokeActiveUrl();
-    const demo = createDemoSong();
-    setActiveSong(demo);
-    setActiveVideoTitle(demo.title);
-    setActiveFingerprint(demo.fingerprint);
-    setScreen('practice');
-  };
-
   const handleImportJson = async (file: File) => {
     setErrorMessage(null);
     try {
@@ -219,7 +208,6 @@ export const App: React.FC = () => {
       onRefreshLibrary={refreshLibrary}
       onPlayLibrarySong={handlePlayLibrarySong}
       onSelectVideo={handleSelectVideo}
-      onStartDemo={handleStartDemo}
       onImportJson={handleImportJson}
       onPlaySavedSong={handlePlaySavedSong}
       onDeleteSong={handleDeleteSong}

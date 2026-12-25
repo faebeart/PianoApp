@@ -82,6 +82,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const eventIndexRef = useRef(0);
   const waitingRef = useRef(false);
   const matchedSetRef = useRef<Set<number>>(new Set());
+  const preStrikeEventIdRef = useRef<number | null>(null);
   const loopRef = useRef<{ aIndex: number | null; bIndex: number | null; active: boolean }>({
     aIndex: null,
     bIndex: null,
@@ -191,6 +192,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     const lp = loopRef.current;
     waitingRef.current = false;
     matchedSetRef.current = new Set();
+    preStrikeEventIdRef.current = null;
+    detectorRef.current?.getConsecutiveHits().clear();
     setIsWaiting(false);
     setMatchedMidis(new Set());
 
@@ -293,8 +296,12 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   useEffect(() => {
     let rafId = 0;
     let lastUiSync = 0;
+    let lastTickMs = performance.now();
 
     const tick = (nowMs: number) => {
+      const dtSec = Math.min(0.25, Math.max(0, (nowMs - lastTickMs) / 1000));
+      lastTickMs = nowMs;
+
       const h = getHandle();
       const events = eventsRef.current;
       const st = settingsRef.current;
@@ -314,11 +321,17 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             h.pause();
             h.seek(targetEv.time);
             waitingRef.current = true;
-            matchedSetRef.current = new Set();
-            det?.markWaitStart();
+            // Preserve any notes already matched during the pre-strike window for this exact event.
+            if (preStrikeEventIdRef.current !== targetEv.id) {
+              matchedSetRef.current = new Set();
+              setMatchedMidis(new Set());
+              det?.markWaitStart();
+            } else if (det) {
+              det.markWaitStart();
+            }
+            preStrikeEventIdRef.current = targetEv.id;
             setIsWaiting(true);
             setIsPlaying(false);
-            setMatchedMidis(new Set());
           } else if (
             loopRef.current.active &&
             loopRef.current.aIndex !== null &&
@@ -328,6 +341,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             if (bEv && time > bEv.time + 0.65) {
               const targetIdx = loopRef.current.aIndex;
               eventIndexRef.current = targetIdx;
+              preStrikeEventIdRef.current = null;
               setCurrentIndex(targetIdx);
               h.seek(Math.max(0, (events[targetIdx]?.time ?? 0) - 0.55));
             }
@@ -336,6 +350,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           const nextIdx = findEventIndexForTime(events, time);
           if (nextIdx !== eventIndexRef.current) {
             eventIndexRef.current = Math.min(nextIdx, Math.max(0, events.length - 1));
+            preStrikeEventIdRef.current = null;
             setCurrentIndex(eventIndexRef.current);
           }
         }
@@ -343,37 +358,74 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
       // Acoustic microphone sampling (~30-60fps)
       if (det && det.isRunning) {
-        const sample = det.sample(Math.max(8, st.sensitivityDb - 2));
+        const sample = det.sample(Math.max(6, st.sensitivityDb - 2));
         if (nowMs - lastUiSync > 55) {
           setMicLevel(sample.rmsLevel);
           setHeardMidis(new Set(sample.heardMidis));
         }
 
-        if (waitingRef.current) {
-          const targetEv = events[eventIndexRef.current];
-          if (targetEv) {
-            const expected = targetEv.notes.map((n) => n.midi);
-            const result = evaluateExpectedNotes(
-              sample.scoresDb,
-              det.getPauseBaseline(),
-              expected,
-              matchedSetRef.current,
-              {
-                sensitivityDb: st.sensitivityDb,
-                toleranceMode: st.toleranceMode,
-                consecutiveHits: det.getConsecutiveHits(),
-                requiredFrames: 2,
-              }
-            );
-
-            if (result.newlyMatched.size !== matchedSetRef.current.size) {
-              matchedSetRef.current = result.newlyMatched;
-              setMatchedMidis(new Set(result.newlyMatched));
+        const targetEv = events[eventIndexRef.current];
+        if (waitingRef.current && targetEv) {
+          // Decay baseline smoothly so lingering previous notes don't auto-skip while repeated notes never deadlock.
+          det.updateWaitBaseline(sample.scoresDb, dtSec);
+          const expected = targetEv.notes.map((n) => n.midi);
+          const result = evaluateExpectedNotes(
+            sample.scoresDb,
+            det.getPauseBaseline(),
+            expected,
+            matchedSetRef.current,
+            {
+              sensitivityDb: st.sensitivityDb,
+              toleranceMode: st.toleranceMode,
+              octaveFlexible: st.octaveFlexible,
+              consecutiveHits: det.getConsecutiveHits(),
+              requiredFrames: 2,
             }
+          );
 
-            if (result.allMatched) {
-              advancePastCurrentEvent();
+          if (result.newlyMatched.size !== matchedSetRef.current.size) {
+            matchedSetRef.current = result.newlyMatched;
+            setMatchedMidis(new Set(result.newlyMatched));
+          }
+
+          if (result.allMatched) {
+            advancePastCurrentEvent();
+          }
+        } else if (
+          !paused &&
+          st.waitModeEnabled &&
+          targetEv &&
+          targetEv.time - time <= 0.16 &&
+          targetEv.time - time >= -0.05
+        ) {
+          // Pre-strike rhythm window: playing right on beat skips pausing entirely for seamless flow!
+          if (preStrikeEventIdRef.current !== targetEv.id) {
+            preStrikeEventIdRef.current = targetEv.id;
+            matchedSetRef.current = new Set();
+            det.getConsecutiveHits().clear();
+          }
+          const expected = targetEv.notes.map((n) => n.midi);
+          const result = evaluateExpectedNotes(
+            sample.scoresDb,
+            null,
+            expected,
+            matchedSetRef.current,
+            {
+              sensitivityDb: st.sensitivityDb,
+              toleranceMode: st.toleranceMode,
+              octaveFlexible: st.octaveFlexible,
+              consecutiveHits: det.getConsecutiveHits(),
+              requiredFrames: 2,
             }
+          );
+
+          if (result.newlyMatched.size !== matchedSetRef.current.size) {
+            matchedSetRef.current = result.newlyMatched;
+            setMatchedMidis(new Set(result.newlyMatched));
+          }
+
+          if (result.allMatched) {
+            advancePastCurrentEvent();
           }
         }
       }
@@ -589,6 +641,16 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               ))}
             </div>
           )}
+
+          {micActive && heardMidis.size > 0 && (
+            <span className="heard-pill" title="Vom Mikrofon aktuell erkannte Töne">
+              Höre:{' '}
+              {Array.from(heardMidis)
+                .slice(0, 2)
+                .map((m) => midiToNoteName(m))
+                .join(' ')}
+            </span>
+          )}
         </div>
 
         <div className="topbar-right">
@@ -636,6 +698,23 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           </button>
         </div>
       </header>
+
+      {micError && (
+        <div
+          className="error-banner"
+          role="alert"
+          style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}
+        >
+          <span>{micError}</span>
+          <button
+            className="btn btn-sm btn-ghost"
+            onClick={() => setMicError(null)}
+            style={{ minHeight: 28, padding: '0 8px' }}
+          >
+            OK
+          </button>
+        </div>
+      )}
 
       {/* Main Stage */}
       <main className="practice-stage">

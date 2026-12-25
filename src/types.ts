@@ -52,6 +52,7 @@ export type HandFilter = 'both' | 'right' | 'left';
 export interface PracticeSettings {
   sensitivityDb: number;
   toleranceMode: 'balanced' | 'strict';
+  octaveFlexible: boolean;
   muteVideoInWaitMode: boolean;
   stepBackCount: number;
   playbackRate: number;

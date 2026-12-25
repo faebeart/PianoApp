@@ -3,6 +3,7 @@ import { midiToFreq } from './music';
 export interface EvaluateExpectedOptions {
   sensitivityDb: number;
   toleranceMode: 'balanced' | 'strict';
+  octaveFlexible?: boolean;
   consecutiveHits: Map<number, number>;
   requiredFrames?: number;
 }
@@ -19,16 +20,6 @@ export interface AcousticSample {
   heardMidis: number[];
 }
 
-const HARMONIC_WEIGHTS_BASS = [0.35, 1.0, 0.85, 0.6];
-const HARMONIC_WEIGHTS_MID = [1.0, 0.7, 0.4, 0.2];
-const HARMONIC_WEIGHTS_TREBLE = [1.0, 0.45, 0.15, 0.0];
-
-function getHarmonicWeights(midi: number): number[] {
-  if (midi < 45) return HARMONIC_WEIGHTS_BASS;
-  if (midi <= 80) return HARMONIC_WEIGHTS_MID;
-  return HARMONIC_WEIGHTS_TREBLE;
-}
-
 function medianOfArray(values: number[]): number {
   if (values.length === 0) return -120;
   values.sort((a, b) => a - b);
@@ -39,6 +30,8 @@ function medianOfArray(values: number[]): number {
 /**
  * Computes a harmonic SNR score (in dB above local spectral neighborhood / ambient floor)
  * for every MIDI note 21..108 from an FFT dB magnitude spectrum (as returned by AnalyserNode.getFloatFrequencyData).
+ * Designed so missing upper harmonics never dilute strong fundamentals on acoustic pianos,
+ * and bass notes remain strongly detectable even on phone microphones with <130 Hz rolloff.
  */
 export function analyzeSpectrumForPiano(
   freqData: Float32Array,
@@ -52,28 +45,23 @@ export function analyzeSpectrumForPiano(
   const binHz = sampleRate / fftSize;
   const nyquist = sampleRate / 2;
   const maxBin = freqData.length - 1;
-  const centsFactorHigh = Math.pow(2, 35 / 1200);
-  const centsFactorLow = Math.pow(2, -35 / 1200);
+  // +/-48 cents handles typical home piano tuning drift & string inharmonicity without bleeding into neighbors.
+  const centsFactorHigh = Math.pow(2, 48 / 1200);
+  const centsFactorLow = Math.pow(2, -48 / 1200);
   const neighborBuf: number[] = [];
 
   for (let midi = 21; midi <= 108; midi++) {
     const f0 = midiToFreq(midi);
-    const weights = getHarmonicWeights(midi);
-
-    let weightedSnrSum = 0;
-    let weightTotal = 0;
+    const snrs: number[] = [-20, -20, -20, -20];
     let strongHarmonics = 0;
 
     for (let h = 1; h <= 4; h++) {
-      const weight = weights[h - 1];
-      if (weight <= 0) continue;
-
       const fh = f0 * h;
-      if (fh >= nyquist * 0.96) break;
+      if (fh >= nyquist * 0.96) continue;
 
       const lowBin = Math.max(1, Math.floor((fh * centsFactorLow) / binHz));
       const highBin = Math.min(maxBin, Math.ceil((fh * centsFactorHigh) / binHz));
-      if (lowBin > maxBin) break;
+      if (lowBin > maxBin) continue;
 
       let peakDb = -160;
       let peakBin = lowBin;
@@ -105,25 +93,63 @@ export function analyzeSpectrumForPiano(
       }
 
       const snr = Math.max(-20, peakDb - refFloor);
+      snrs[h - 1] = snr;
       if (snr >= 6) {
         strongHarmonics++;
       }
-
-      weightedSnrSum += snr * weight;
-      weightTotal += weight;
     }
 
-    if (weightTotal > 0) {
-      let score = weightedSnrSum / weightTotal;
-      // Mild bonus when multiple piano harmonics agree simultaneously (reduces single-tone interference).
-      if (strongHarmonics >= 2) {
-        score += 1.5;
+    const [snr1, snr2, snr3, snr4] = snrs;
+    let score = -60;
+
+    if (midi < 45) {
+      // Bass: phone mics often attenuate <130 Hz fundamental. Confirm using the odd 3rd harmonic (snr3)
+      // so playing an octave higher (e.g. G3) does not falsely match G2 unless octaveFlexible is enabled.
+      if (snr3 >= 6 && snr2 >= 4) {
+        score = (snr2 + snr3) / 2 + Math.max(0, snr1) * 0.15 + Math.max(0, snr4) * 0.08;
+      } else {
+        score = Math.max(0, snr1) * 0.75 + Math.max(0, snr3) * 0.25;
       }
-      scores[midi] = score;
+    } else if (midi <= 80) {
+      // Mid: avoid diluting a strong fundamental if 3rd/4th harmonics are weak.
+      score = Math.max(0.84 * snr1, 0.72 * snr1 + 0.28 * Math.max(snr2, snr3));
+    } else {
+      // Treble: fundamental dominates cleanly.
+      score = Math.max(snr1, 0.8 * snr1 + 0.2 * Math.max(0, snr2));
     }
+
+    if (strongHarmonics >= 2) {
+      score += 1.5;
+    }
+
+    scores[midi] = score;
   }
 
   return scores;
+}
+
+/**
+ * Decays the wait-mode baseline downward toward current levels (and toward 0 dB at 10 dB/s)
+ * so lingering previous notes don't immediately auto-skip while repeated notes never deadlock.
+ */
+export function decayWaitBaseline(
+  baseline: Float32Array,
+  scoresDb: Float32Array,
+  dtSec: number
+): void {
+  const safeDt = Math.max(0, Math.min(0.25, dtSec));
+  const decayStep = 10 * safeDt;
+  for (let m = 21; m <= 108; m++) {
+    const current = Number.isFinite(scoresDb[m]) ? scoresDb[m] : -20;
+    let b = Number.isFinite(baseline[m]) ? baseline[m] : 0;
+    if (current < b) {
+      b = current;
+    }
+    if (b > 0) {
+      b = Math.max(0, b - decayStep);
+    }
+    baseline[m] = Math.max(-20, b);
+  }
 }
 
 /**
@@ -138,7 +164,13 @@ export function evaluateExpectedNotes(
   previouslyMatched: Set<number>,
   options: EvaluateExpectedOptions
 ): EvaluateExpectedResult {
-  const { sensitivityDb, toleranceMode, consecutiveHits, requiredFrames = 2 } = options;
+  const {
+    sensitivityDb,
+    toleranceMode,
+    octaveFlexible = false,
+    consecutiveHits,
+    requiredFrames = 2,
+  } = options;
 
   const uniqueExpected = Array.from(new Set(expectedMidis));
   const newlyMatched = new Set<number>(previouslyMatched);
@@ -154,22 +186,35 @@ export function evaluateExpectedNotes(
   for (const midi of uniqueExpected) {
     if (newlyMatched.has(midi)) continue;
 
-    const score = scoresDb[midi] ?? -60;
-    const baseline = pauseBaselineDb ? (pauseBaselineDb[midi] ?? -60) : -60;
-    const onsetDelta = score - baseline;
-    const hasFreshOnset = onsetDelta >= 3.5 || baseline < effectiveThreshold * 0.75;
+    // Candidate MIDI values to test (supports optional octave-flexible mode for small phone mics).
+    const candidates = octaveFlexible
+      ? [midi, midi - 12, midi + 12].filter((c) => c >= 21 && c <= 108)
+      : [midi];
+
+    let bestScore = -60;
+    let bestBaseline = -60;
+    for (const c of candidates) {
+      const s = scoresDb[c] ?? -60;
+      if (s > bestScore) {
+        bestScore = s;
+        bestBaseline = pauseBaselineDb ? (pauseBaselineDb[c] ?? -60) : -60;
+      }
+    }
+
+    const onsetDelta = bestScore - bestBaseline;
+    const hasFreshOnset = onsetDelta >= 2.5 || bestBaseline < effectiveThreshold * 0.85;
 
     // In strict mode, suppress possible octave-harmonic bleed when a note 12 semitones below is far louder.
     let suppressedByLowerOctave = false;
-    if (toleranceMode === 'strict' && midi >= 33) {
+    if (toleranceMode === 'strict' && !octaveFlexible && midi >= 33) {
       const lowerScore = scoresDb[midi - 12] ?? -60;
       const lowerExpected = uniqueExpected.includes(midi - 12);
-      if (!lowerExpected && lowerScore > score + 8) {
+      if (!lowerExpected && lowerScore > bestScore + 8) {
         suppressedByLowerOctave = true;
       }
     }
 
-    const hitNow = score >= effectiveThreshold && hasFreshOnset && !suppressedByLowerOctave;
+    const hitNow = bestScore >= effectiveThreshold && hasFreshOnset && !suppressedByLowerOctave;
     if (hitNow) {
       const count = (consecutiveHits.get(midi) ?? 0) + 1;
       consecutiveHits.set(midi, count);
@@ -196,6 +241,7 @@ export function evaluateExpectedNotes(
 export class AcousticPianoDetector {
   private audioCtx: AudioContext | null = null;
   private analyser: AnalyserNode | null = null;
+  private silentGain: GainNode | null = null;
   private stream: MediaStream | null = null;
   private freqBuffer: Float32Array<ArrayBuffer> | null = null;
   private timeBuffer: Float32Array<ArrayBuffer> | null = null;
@@ -234,6 +280,19 @@ export class AcousticPianoDetector {
       );
     }
 
+    const AudioCtxCtor =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+
+    if (!AudioCtxCtor) {
+      throw new Error('Web Audio API wird von diesem Browser nicht unterstützt.');
+    }
+
+    // Create & resume AudioContext synchronously inside the click/tap gesture BEFORE awaiting getUserMedia
+    // so Android Chrome never leaves the AudioContext permanently suspended.
+    const audioCtx = new AudioCtxCtor();
+    const resumePromise = audioCtx.state === 'suspended' ? audioCtx.resume().catch(() => undefined) : Promise.resolve();
+
     let stream: MediaStream;
     try {
       stream = await navigator.mediaDevices.getUserMedia({
@@ -245,6 +304,7 @@ export class AcousticPianoDetector {
         video: false,
       });
     } catch (err) {
+      audioCtx.close().catch(() => undefined);
       const name = err instanceof DOMException ? err.name : '';
       if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
         throw new Error(
@@ -257,31 +317,30 @@ export class AcousticPianoDetector {
       throw new Error('Mikrofon konnte nicht gestartet werden.');
     }
 
-    const AudioCtxCtor =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-
-    if (!AudioCtxCtor) {
-      stream.getTracks().forEach((t) => t.stop());
-      throw new Error('Web Audio API wird von diesem Browser nicht unterstützt.');
-    }
-
-    const audioCtx = new AudioCtxCtor();
+    await resumePromise;
     if (audioCtx.state === 'suspended') {
-      await audioCtx.resume();
+      await audioCtx.resume().catch(() => undefined);
     }
 
     const source = audioCtx.createMediaStreamSource(stream);
     const analyser = audioCtx.createAnalyser();
     analyser.fftSize = 8192;
-    analyser.smoothingTimeConstant = 0.25;
+    analyser.smoothingTimeConstant = 0.2;
     analyser.minDecibels = -110;
     analyser.maxDecibels = -10;
+
+    // Route through a silent GainNode to destination so Android/Chromium keeps pulling frames continuously.
+    const silentGain = audioCtx.createGain();
+    silentGain.gain.value = 0;
+
     source.connect(analyser);
+    analyser.connect(silentGain);
+    silentGain.connect(audioCtx.destination);
 
     this.stream = stream;
     this.audioCtx = audioCtx;
     this.analyser = analyser;
+    this.silentGain = silentGain;
     this.freqBuffer = new Float32Array(new ArrayBuffer(analyser.frequencyBinCount * 4));
     this.timeBuffer = new Float32Array(new ArrayBuffer(analyser.fftSize * 4));
     this.running = true;
@@ -322,7 +381,7 @@ export class AcousticPianoDetector {
 
   markWaitStart(): void {
     if (this.running) {
-      const current = this.sample(12);
+      const current = this.sample(9);
       this.pauseBaselineDb = current.scoresDb.slice();
     } else {
       this.pauseBaselineDb = null;
@@ -330,12 +389,21 @@ export class AcousticPianoDetector {
     this.consecutiveHits.clear();
   }
 
-  sample(displayThresholdDb = 12): AcousticSample {
+  updateWaitBaseline(scoresDb: Float32Array, dtSec: number): void {
+    if (!this.pauseBaselineDb) return;
+    decayWaitBaseline(this.pauseBaselineDb, scoresDb, dtSec);
+  }
+
+  sample(displayThresholdDb = 9): AcousticSample {
     const emptyScores = new Float32Array(128);
     emptyScores.fill(-60);
 
     if (!this.running || !this.analyser || !this.audioCtx || !this.freqBuffer || !this.timeBuffer) {
       return { rmsLevel: 0, scoresDb: emptyScores, heardMidis: [] };
+    }
+
+    if (this.audioCtx.state === 'suspended') {
+      this.audioCtx.resume().catch(() => undefined);
     }
 
     this.analyser.getFloatFrequencyData(this.freqBuffer);
@@ -376,6 +444,14 @@ export class AcousticPianoDetector {
     this.pauseBaselineDb = null;
     this.consecutiveHits.clear();
 
+    if (this.silentGain) {
+      try {
+        this.silentGain.disconnect();
+      } catch {
+        // Ignore disconnect errors.
+      }
+      this.silentGain = null;
+    }
     if (this.stream) {
       this.stream.getTracks().forEach((track) => track.stop());
       this.stream = null;
