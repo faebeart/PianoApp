@@ -6,6 +6,7 @@ interface OsmdSheetStripProps {
   currentIndex: number;
   handFilter?: HandFilter;
   onFallback?: () => void;
+  onSelectFullEvent?: (fullIndex: number) => void;
 }
 
 interface CursorPos {
@@ -55,13 +56,16 @@ function getRenderedSvg(container: HTMLElement): SVGSVGElement | null {
  *   GPU-accelerated overlay cursor (`translate3d`) in O(1) time with zero layout thrashing.
  */
 export const OsmdSheetStrip: React.FC<OsmdSheetStripProps> = React.memo(
-  ({ musicXml, currentIndex, handFilter = 'both', onFallback }) => {
+  ({ musicXml, currentIndex, handFilter = 'both', onFallback, onSelectFullEvent }) => {
     const scrollRef = useRef<HTMLDivElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
     const fastCursorRef = useRef<HTMLDivElement>(null);
     const positionsRef = useRef<CursorPos[]>([]);
+    const pointerDownRef = useRef<{ x: number; y: number } | null>(null);
     const onFallbackRef = useRef(onFallback);
     onFallbackRef.current = onFallback;
+    const onSelectFullEventRef = useRef(onSelectFullEvent);
+    onSelectFullEventRef.current = onSelectFullEvent;
 
     const currentIndexRef = useRef(currentIndex);
     currentIndexRef.current = currentIndex;
@@ -256,8 +260,59 @@ export const OsmdSheetStrip: React.FC<OsmdSheetStripProps> = React.memo(
           ? 'osmd-fast-cursor hand-left'
           : 'osmd-fast-cursor';
 
+    const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+      pointerDownRef.current = { x: e.clientX, y: e.clientY };
+    };
+
+    const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+      const start = pointerDownRef.current;
+      pointerDownRef.current = null;
+      if (!start || !onSelectFullEventRef.current) return;
+      const movedX = Math.abs(e.clientX - start.x);
+      const movedY = Math.abs(e.clientY - start.y);
+      if (movedX >= 8 || movedY >= 8) return;
+
+      const scroller = scrollRef.current;
+      const positions = positionsRef.current;
+      if (!scroller || positions.length === 0) return;
+
+      const rect = scroller.getBoundingClientRect();
+      const clickX = e.clientX - rect.left + scroller.scrollLeft;
+
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      for (let i = 0; i < positions.length; i++) {
+        const dist = Math.abs(positions[i].x - clickX);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = i;
+        }
+      }
+      onSelectFullEventRef.current(bestIdx);
+    };
+
+    const handlePointerCancel = () => {
+      pointerDownRef.current = null;
+    };
+
+    const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+      const scroller = scrollRef.current;
+      if (!scroller) return;
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        scroller.scrollLeft += e.deltaY;
+      }
+    };
+
     return (
-      <div className="osmd-wrap" ref={scrollRef} aria-label="Original-Notenblatt">
+      <div
+        className="osmd-wrap"
+        ref={scrollRef}
+        onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerCancel}
+        onWheel={handleWheel}
+        aria-label="Original-Notenblatt"
+      >
         {loading && <div className="osmd-loading">Lade Original-Notenbild…</div>}
         <div className="osmd-canvas-stage">
           <div ref={containerRef} className="osmd-canvas" />

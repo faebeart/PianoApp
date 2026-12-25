@@ -9,6 +9,7 @@ interface DemoCanvasPlayerProps {
   heardMidis?: Set<number>;
   handFilter?: HandFilter;
   onKeyPress?: (midi: number) => void;
+  onScrubDelta?: (deltaSec: number) => void;
 }
 
 interface KeyHitRect {
@@ -61,9 +62,14 @@ function computeAutoFitRange(song: SongData): { startMidi: number; endMidi: numb
  * labels, and tap-to-hit support) for both the built-in demo and `.json` songs.
  */
 export const DemoCanvasPlayer = React.forwardRef<MediaPlaybackHandle, DemoCanvasPlayerProps>(
-  ({ song, expectedMidis, matchedMidis, heardMidis, handFilter = 'both', onKeyPress }, ref) => {
+  (
+    { song, expectedMidis, matchedMidis, heardMidis, handFilter = 'both', onKeyPress, onScrubDelta },
+    ref
+  ) => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
     const keyHitRectsRef = useRef<KeyHitRect[]>([]);
+    const layoutRef = useRef({ fallBottom: 240, pxPerSec: 80 });
+    const scrubRef = useRef<{ pointerId: number; lastY: number } | null>(null);
     const stateRef = useRef({
       currentTime: 0,
       paused: false,
@@ -161,6 +167,7 @@ export const DemoCanvasPlayer = React.forwardRef<MediaPlaybackHandle, DemoCanvas
             const fallBottom = ch - kbHeight;
             const visibleSec = 3.2;
             const pxPerSec = fallBottom / visibleSec;
+            layoutRef.current = { fallBottom, pxPerSec };
             const whiteW = cw / Math.max(1, whiteMidis.length);
             const blackH = kbHeight * 0.62;
 
@@ -365,10 +372,22 @@ export const DemoCanvasPlayer = React.forwardRef<MediaPlaybackHandle, DemoCanvas
     }, [song]);
 
     const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
-      if (!onKeyPress) return;
       const rect = e.currentTarget.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
+
+      // Vertical drag inside the falling-notes waterfall scrubs the song smoothly.
+      if (y < layoutRef.current.fallBottom && onScrubDelta) {
+        scrubRef.current = { pointerId: e.pointerId, lastY: e.clientY };
+        try {
+          e.currentTarget.setPointerCapture(e.pointerId);
+        } catch {
+          // Ignore capture errors on synthetic events
+        }
+        return;
+      }
+
+      if (!onKeyPress) return;
 
       const hits = keyHitRectsRef.current;
       // Check overlapping black keys first
@@ -389,11 +408,44 @@ export const DemoCanvasPlayer = React.forwardRef<MediaPlaybackHandle, DemoCanvas
       }
     };
 
+    const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+      const scrub = scrubRef.current;
+      if (!scrub || scrub.pointerId !== e.pointerId || !onScrubDelta) return;
+      const dy = e.clientY - scrub.lastY;
+      scrub.lastY = e.clientY;
+      if (dy !== 0) {
+        onScrubDelta(dy / Math.max(1, layoutRef.current.pxPerSec));
+      }
+    };
+
+    const endScrub = (e: React.PointerEvent<HTMLCanvasElement>) => {
+      if (scrubRef.current?.pointerId === e.pointerId) {
+        scrubRef.current = null;
+        try {
+          e.currentTarget.releasePointerCapture(e.pointerId);
+        } catch {
+          // Ignore release errors
+        }
+      }
+    };
+
+    const handleWheel = (e: React.WheelEvent<HTMLCanvasElement>) => {
+      if (!onScrubDelta || e.deltaY === 0) return;
+      onScrubDelta(Math.sign(e.deltaY) * 0.45);
+    };
+
     return (
       <canvas
         ref={canvasRef}
         onPointerDown={handlePointerDown}
-        style={{ touchAction: 'manipulation', cursor: onKeyPress ? 'pointer' : 'default' }}
+        onPointerMove={handlePointerMove}
+        onPointerUp={endScrub}
+        onPointerCancel={endScrub}
+        onWheel={handleWheel}
+        style={{
+          touchAction: onScrubDelta ? 'none' : 'manipulation',
+          cursor: onKeyPress ? 'pointer' : onScrubDelta ? 'ns-resize' : 'default',
+        }}
         aria-label="Interaktive Synthesia Noten-Vorschau"
       />
     );

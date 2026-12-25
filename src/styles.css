@@ -883,20 +883,39 @@ button {
 }
 
 /* Timeline strip inside practice view */
+.timeline-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  padding: 0 2px;
+}
+
+.timeline-time {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  min-width: 34px;
+  text-align: center;
+  user-select: none;
+}
+
 .timeline-bar {
   position: relative;
-  height: 16px;
-  flex-shrink: 0;
+  flex: 1;
+  height: 26px;
   display: flex;
   align-items: center;
   cursor: pointer;
   touch-action: none;
+  user-select: none;
 }
 
 .timeline-track {
   position: relative;
   width: 100%;
-  height: 6px;
+  height: 7px;
   background: #1e293b;
   border-radius: 999px;
   overflow: visible;
@@ -908,10 +927,29 @@ button {
   border-radius: 999px;
 }
 
+.timeline-thumb {
+  position: absolute;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  margin-top: -8px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  border: 2px solid var(--cyan);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25), 0 2px 6px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.timeline-bar:active .timeline-thumb {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.35), 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
 .timeline-loop-region {
   position: absolute;
   top: -2px;
-  height: 10px;
+  height: 11px;
   background: rgba(167, 139, 250, 0.35);
   border: 1px solid var(--violet);
   border-radius: 4px;
@@ -1099,6 +1137,7 @@ button {
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: thin;
+  cursor: pointer;
 }
 
 .osmd-canvas-stage {

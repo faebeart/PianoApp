@@ -31,7 +31,7 @@ import {
   evaluateExpectedNotes,
 } from '../core/audioDetector';
 import { OptionalMidiInput, type MidiStatus } from '../core/midiInput';
-import { midiToNoteName } from '../core/music';
+import { formatTime, midiToNoteName } from '../core/music';
 import { collectNotesToTrigger, PianoSynth } from '../core/pianoSynth';
 import {
   computeStepBackTarget,
@@ -100,6 +100,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   // Refs mirrored for smooth 60fps rAF loop without re-subscribing
   const eventsRef = useRef(filteredEvents);
   eventsRef.current = filteredEvents;
+  const fullEventIndicesRef = useRef(fullEventIndices);
+  fullEventIndicesRef.current = fullEventIndices;
+  const scrubbingTimelineRef = useRef<number | null>(null);
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
 
@@ -593,23 +596,93 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     [getHandle]
   );
 
+  const seekToTime = useCallback(
+    (targetTime: number) => {
+      const h = getHandle();
+      if (!h || song.duration <= 0) return;
+      const clamped = Math.max(0, Math.min(song.duration, targetTime));
+
+      synthRef.current?.stopAll();
+      h.seek(clamped);
+      lastSynthTimeRef.current = clamped;
+      setCurrentTime(clamped);
+      const events = eventsRef.current;
+      const idx = findEventIndexForTime(events, clamped);
+      eventIndexRef.current = Math.min(idx, Math.max(0, events.length - 1));
+      waitingRef.current = false;
+      matchedSetRef.current = new Set();
+      setCurrentIndex(eventIndexRef.current);
+      setIsWaiting(false);
+      setMatchedMidis(new Set());
+    },
+    [getHandle, song.duration]
+  );
+
+  const handleScrubDelta = useCallback(
+    (deltaSec: number) => {
+      const h = getHandle();
+      if (!h) return;
+      seekToTime(h.getCurrentTime() + deltaSec);
+    },
+    [getHandle, seekToTime]
+  );
+
+  const handleStepForward = useCallback(
+    (steps: number) => {
+      if (steps === 1 && waitingRef.current) {
+        advancePastCurrentEvent();
+        return;
+      }
+      const h = getHandle();
+      const events = eventsRef.current;
+      if (!h || events.length === 0) return;
+      const nextIdx = Math.min(events.length - 1, eventIndexRef.current + steps);
+      const leadSec = steps > 1 ? 0.35 : 0.15;
+      const t = Math.max(0, events[nextIdx].time - leadSec);
+
+      waitingRef.current = false;
+      matchedSetRef.current = new Set();
+      eventIndexRef.current = nextIdx;
+      setCurrentIndex(nextIdx);
+      setIsWaiting(false);
+      setMatchedMidis(new Set());
+      synthRef.current?.stopAll();
+      h.seek(t);
+      lastSynthTimeRef.current = t;
+      setCurrentTime(t);
+    },
+    [getHandle, advancePastCurrentEvent]
+  );
+
   const handleSkipForward = useCallback(() => {
-    if (waitingRef.current) {
-      advancePastCurrentEvent();
-      return;
-    }
-    const h = getHandle();
-    const events = eventsRef.current;
-    if (!h || events.length === 0) return;
-    const nextIdx = Math.min(events.length - 1, eventIndexRef.current + 1);
-    eventIndexRef.current = nextIdx;
-    setCurrentIndex(nextIdx);
-    const t = Math.max(0, events[nextIdx].time - 0.15);
-    synthRef.current?.stopAll();
-    h.seek(t);
-    lastSynthTimeRef.current = t;
-    setCurrentTime(t);
-  }, [getHandle, advancePastCurrentEvent]);
+    handleStepForward(1);
+  }, [handleStepForward]);
+
+  const handleJumpToFullEvent = useCallback(
+    (fullIdx: number) => {
+      const indices = fullEventIndicesRef.current;
+      const events = eventsRef.current;
+      if (events.length === 0) return;
+      let filteredIdx = indices.findIndex((fi) => fi >= fullIdx);
+      if (filteredIdx === -1) filteredIdx = events.length - 1;
+
+      const ev = events[filteredIdx];
+      if (!ev) return;
+      const t = Math.max(0, ev.time - 0.15);
+      const h = getHandle();
+      synthRef.current?.stopAll();
+      h?.seek(t);
+      lastSynthTimeRef.current = t;
+      setCurrentTime(t);
+      eventIndexRef.current = filteredIdx;
+      waitingRef.current = false;
+      matchedSetRef.current = new Set();
+      setCurrentIndex(filteredIdx);
+      setIsWaiting(false);
+      setMatchedMidis(new Set());
+    },
+    [getHandle]
+  );
 
   const handleToggleLoopLast10 = useCallback(() => {
     const events = eventsRef.current;
@@ -643,24 +716,37 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     }
   }, [getHandle]);
 
-  const handleTimelineClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    const h = getHandle();
-    if (!h || song.duration <= 0) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-    const targetTime = ratio * song.duration;
+  const seekFromClientX = (el: HTMLDivElement, clientX: number) => {
+    if (song.duration <= 0) return;
+    const rect = el.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / Math.max(1, rect.width)));
+    seekToTime(ratio * song.duration);
+  };
 
-    synthRef.current?.stopAll();
-    h.seek(targetTime);
-    lastSynthTimeRef.current = targetTime;
-    setCurrentTime(targetTime);
-    const idx = findEventIndexForTime(eventsRef.current, targetTime);
-    eventIndexRef.current = Math.min(idx, Math.max(0, eventsRef.current.length - 1));
-    waitingRef.current = false;
-    matchedSetRef.current = new Set();
-    setCurrentIndex(eventIndexRef.current);
-    setIsWaiting(false);
-    setMatchedMidis(new Set());
+  const handleTimelinePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    scrubbingTimelineRef.current = e.pointerId;
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // Ignore capture errors on synthetic events
+    }
+    seekFromClientX(e.currentTarget, e.clientX);
+  };
+
+  const handleTimelinePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (scrubbingTimelineRef.current !== e.pointerId) return;
+    seekFromClientX(e.currentTarget, e.clientX);
+  };
+
+  const handleTimelinePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (scrubbingTimelineRef.current === e.pointerId) {
+      scrubbingTimelineRef.current = null;
+      try {
+        e.currentTarget.releasePointerCapture(e.pointerId);
+      } catch {
+        // Ignore release errors
+      }
+    }
   };
 
   const handleCycleSpeed = () => {
@@ -691,6 +777,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       } else if (e.code === 'ArrowLeft') {
         e.preventDefault();
         handleStepBack(1);
+      } else if (e.code === 'ArrowRight' && e.shiftKey) {
+        e.preventDefault();
+        handleStepForward(settingsRef.current.stepBackCount);
       } else if (e.code === 'ArrowRight') {
         e.preventDefault();
         handleSkipForward();
@@ -701,7 +790,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [handleTogglePlay, handleStepBack, handleSkipForward, handleToggleLoopLast10]);
+  }, [handleTogglePlay, handleStepBack, handleStepForward, handleSkipForward, handleToggleLoopLast10]);
 
   const currentEvent = filteredEvents[currentIndex];
   const expectedMidisSet = useMemo(
@@ -843,6 +932,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               currentIndex={fullEventIndex}
               handFilter={settings.handFilter}
               onFallback={handleOsmdFallback}
+              onSelectFullEvent={handleJumpToFullEvent}
             />
           ) : (
             <SheetMusicStrip
@@ -906,6 +996,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             heardMidis={heardMidis}
             handFilter={settings.handFilter}
             onKeyPress={handleManualNoteHit}
+            onScrubDelta={handleScrubDelta}
           />
         )}
 
@@ -953,20 +1044,28 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         )}
       </main>
 
-      {/* Slim Seek Timeline */}
-      <div
-        className="timeline-bar"
-        onClick={handleTimelineClick}
-        role="slider"
-        aria-label="Fortschritt"
-        aria-valuenow={Math.round(currentTime)}
-        aria-valuemin={0}
-        aria-valuemax={Math.round(song.duration)}
-      >
-        <div className="timeline-track">
-          {loopRegionStyle && <div className="timeline-loop-region" style={loopRegionStyle} />}
-          <div className="timeline-progress" style={{ width: `${progressPct}%` }} />
+      {/* Draggable Seek Timeline */}
+      <div className="timeline-row">
+        <span className="timeline-time">{formatTime(currentTime)}</span>
+        <div
+          className="timeline-bar"
+          onPointerDown={handleTimelinePointerDown}
+          onPointerMove={handleTimelinePointerMove}
+          onPointerUp={handleTimelinePointerUp}
+          onPointerCancel={handleTimelinePointerUp}
+          role="slider"
+          aria-label="Fortschritt"
+          aria-valuenow={Math.round(currentTime)}
+          aria-valuemin={0}
+          aria-valuemax={Math.round(song.duration)}
+        >
+          <div className="timeline-track">
+            {loopRegionStyle && <div className="timeline-loop-region" style={loopRegionStyle} />}
+            <div className="timeline-progress" style={{ width: `${progressPct}%` }} />
+            <div className="timeline-thumb" style={{ left: `${progressPct}%` }} />
+          </div>
         </div>
+        <span className="timeline-time">{formatTime(song.duration)}</span>
       </div>
 
       {/* Optional Interactive Mini Keyboard (only for local video mode when toggled on) */}
@@ -1020,6 +1119,15 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             aria-label="Nächste Note"
           >
             <SkipForward size={18} />
+          </button>
+
+          <button
+            className="btn btn-sm"
+            onClick={() => handleStepForward(settings.stepBackCount)}
+            title={`Um ${settings.stepBackCount} Schritte vorspringen (Shift+→)`}
+            aria-label={`${settings.stepBackCount} Schritte vorspringen`}
+          >
+            +{settings.stepBackCount}
           </button>
         </div>
 
