@@ -44,6 +44,7 @@ export interface SongData {
   duration: number;
   calibration: CalibrationConfig;
   events: PracticeEvent[];
+  musicXml?: string;
   createdAt: number;
 }
 

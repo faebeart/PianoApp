@@ -196,6 +196,7 @@ export function parseSongJson(text: string): SongData {
       endTime: 0,
     },
     events,
+    ...(typeof data.musicXml === 'string' && data.musicXml.trim() ? { musicXml: data.musicXml } : {}),
     createdAt: typeof data.createdAt === 'number' ? data.createdAt : Date.now(),
   };
 }

@@ -1053,12 +1053,32 @@ button {
 }
 
 /* Live Grand Staff Sheet Music Strip */
+.sheet-strip-container {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.sheet-mode-toggle {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  z-index: 5;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(15, 23, 42, 0.82);
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+}
+
 .sheet-music-wrap {
   flex-shrink: 0;
+  width: 100%;
   background: #f8fafc;
   border: 1px solid #cbd5e1;
   border-radius: var(--radius-sm);
-  padding: 2px 4px;
+  padding: 2px;
   overflow: hidden;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
 }
@@ -1066,12 +1086,43 @@ button {
 .sheet-music-svg {
   display: block;
   width: 100%;
-  height: 102px;
+  height: 132px;
+}
+
+.osmd-wrap {
+  position: relative;
+  width: 100%;
+  height: 152px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+.osmd-canvas {
+  min-width: 100%;
+  padding: 2px 8px;
+}
+
+.osmd-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #475569;
+  font-size: 0.86rem;
+  font-weight: 600;
 }
 
 @media (max-height: 540px) {
   .sheet-music-svg {
-    height: 76px;
+    height: 94px;
+  }
+
+  .osmd-wrap {
+    height: 108px;
   }
 }
 

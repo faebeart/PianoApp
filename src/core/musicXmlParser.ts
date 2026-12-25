@@ -379,6 +379,7 @@ export function parseMusicXml(
       endTime: duration,
     },
     events: finalEvents,
+    musicXml: xmlText,
     createdAt: Date.now(),
   };
 }

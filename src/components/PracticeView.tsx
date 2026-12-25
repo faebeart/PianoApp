@@ -44,6 +44,7 @@ import { DemoCanvasPlayer } from './DemoCanvasPlayer';
 import { HandEditorModal } from './HandEditorModal';
 import { MicControlsModal } from './MicControlsModal';
 import { MiniKeyboard } from './MiniKeyboard';
+import { OsmdSheetStrip } from './OsmdSheetStrip';
 import { SheetMusicStrip } from './SheetMusicStrip';
 
 interface PracticeViewProps {
@@ -118,6 +119,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const [showHandEditor, setShowHandEditor] = useState(false);
   const [showMiniKeyboard, setShowMiniKeyboard] = useState(false);
   const [listenMode, setListenMode] = useState(false);
+  const [preferOsmd, setPreferOsmd] = useState(Boolean(song.musicXml));
   const [keyboardZoom, setKeyboardZoom] = useState(true);
   const [loopUi, setLoopUi] = useState<{ aIndex: number | null; bIndex: number | null; active: boolean }>({
     aIndex: null,
@@ -159,6 +161,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       },
     };
   }, [videoUrl, song.duration]);
+
+  // Reset OSMD preference when switching songs
+  useEffect(() => {
+    setPreferOsmd(Boolean(song.musicXml));
+  }, [song.fingerprint, song.musicXml]);
 
   // Apply playbackRate and mute whenever they change
   useEffect(() => {
@@ -811,25 +818,47 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       )}
 
       {settings.showSheetMusic && filteredEvents.length > 0 && (
-        <SheetMusicStrip
-          events={filteredEvents}
-          currentIndex={currentIndex}
-          isWaiting={isWaiting}
-          matchedMidis={matchedMidis}
-          handFilter={settings.handFilter}
-          onSelectEvent={(idx) => {
-            const ev = filteredEvents[idx];
-            if (!ev) return;
-            const h = getHandle();
-            h?.seek(Math.max(0, ev.time - 0.15));
-            eventIndexRef.current = idx;
-            waitingRef.current = false;
-            matchedSetRef.current = new Set();
-            setCurrentIndex(idx);
-            setIsWaiting(false);
-            setMatchedMidis(new Set());
-          }}
-        />
+        <div className="sheet-strip-container">
+          {song.musicXml && preferOsmd ? (
+            <OsmdSheetStrip
+              musicXml={song.musicXml}
+              currentIndex={currentIndex}
+              onFallback={() => setPreferOsmd(false)}
+            />
+          ) : (
+            <SheetMusicStrip
+              events={filteredEvents}
+              currentIndex={currentIndex}
+              isWaiting={isWaiting}
+              matchedMidis={matchedMidis}
+              handFilter={settings.handFilter}
+              onSelectEvent={(idx) => {
+                const ev = filteredEvents[idx];
+                if (!ev) return;
+                const h = getHandle();
+                synthRef.current?.stopAll();
+                h?.seek(Math.max(0, ev.time - 0.15));
+                lastSynthTimeRef.current = Math.max(0, ev.time - 0.15);
+                eventIndexRef.current = idx;
+                waitingRef.current = false;
+                matchedSetRef.current = new Set();
+                setCurrentIndex(idx);
+                setIsWaiting(false);
+                setMatchedMidis(new Set());
+              }}
+            />
+          )}
+          {song.musicXml && (
+            <button
+              type="button"
+              className="sheet-mode-toggle"
+              onClick={() => setPreferOsmd((v) => !v)}
+              title="Zwischen Original-Notenbild (OSMD) und Kompakt-Ansicht wechseln"
+            >
+              {preferOsmd ? 'Kompakt' : 'Original'}
+            </button>
+          )}
+        </div>
       )}
 
       {/* Main Stage */}
