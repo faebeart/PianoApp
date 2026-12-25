@@ -1,8 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
+import type { HandFilter } from '../types';
 
 interface OsmdSheetStripProps {
   musicXml: string;
   currentIndex: number;
+  handFilter?: HandFilter;
   onFallback?: () => void;
 }
 
@@ -53,7 +55,7 @@ function getRenderedSvg(container: HTMLElement): SVGSVGElement | null {
  *   GPU-accelerated overlay cursor (`translate3d`) in O(1) time with zero layout thrashing.
  */
 export const OsmdSheetStrip: React.FC<OsmdSheetStripProps> = React.memo(
-  ({ musicXml, currentIndex, onFallback }) => {
+  ({ musicXml, currentIndex, handFilter = 'both', onFallback }) => {
     const scrollRef = useRef<HTMLDivElement>(null);
     const containerRef = useRef<HTMLDivElement>(null);
     const fastCursorRef = useRef<HTMLDivElement>(null);
@@ -221,9 +223,22 @@ export const OsmdSheetStrip: React.FC<OsmdSheetStripProps> = React.memo(
 
       const clampedIdx = Math.max(0, Math.min(positions.length - 1, currentIndex));
       const pos = positions[clampedIdx];
+
+      let cursorY = pos.y;
+      let cursorH = pos.height;
+      if (handFilter === 'right') {
+        // Highlight top Treble row only
+        cursorY = pos.y;
+        cursorH = Math.max(24, Math.round(pos.height * 0.45));
+      } else if (handFilter === 'left') {
+        // Highlight bottom Bass row only
+        cursorY = pos.y + Math.round(pos.height * 0.55);
+        cursorH = Math.max(24, Math.round(pos.height * 0.45));
+      }
+
       cursorEl.style.opacity = '1';
-      cursorEl.style.height = `${pos.height}px`;
-      cursorEl.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0)`;
+      cursorEl.style.height = `${cursorH}px`;
+      cursorEl.style.transform = `translate3d(${pos.x}px, ${cursorY}px, 0)`;
 
       // Only scroll when cursor approaches right edge (>65%) or exits left (<12%)
       const viewW = scroller.clientWidth;
@@ -232,14 +247,21 @@ export const OsmdSheetStrip: React.FC<OsmdSheetStripProps> = React.memo(
       if (relX > viewW * 0.65 || relX < viewW * 0.12) {
         scroller.scrollLeft = Math.max(0, pos.x - viewW * 0.22);
       }
-    }, [currentIndex, loading, readyVersion]);
+    }, [currentIndex, handFilter, loading, readyVersion]);
+
+    const cursorClass =
+      handFilter === 'right'
+        ? 'osmd-fast-cursor hand-right'
+        : handFilter === 'left'
+          ? 'osmd-fast-cursor hand-left'
+          : 'osmd-fast-cursor';
 
     return (
       <div className="osmd-wrap" ref={scrollRef} aria-label="Original-Notenblatt">
         {loading && <div className="osmd-loading">Lade Original-Notenbild…</div>}
         <div className="osmd-canvas-stage">
           <div ref={containerRef} className="osmd-canvas" />
-          <div ref={fastCursorRef} className="osmd-fast-cursor" />
+          <div ref={fastCursorRef} className={cursorClass} />
         </div>
       </div>
     );

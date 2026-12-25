@@ -79,10 +79,23 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const midiRef = useRef<OptionalMidiInput | null>(null);
   const synthRef = useRef<PianoSynth | null>(null);
 
-  const filteredEvents = useMemo(
-    () => filterEventsByHand(song.events, settings.handFilter),
-    [song.events, settings.handFilter]
-  );
+  const { filteredEvents, fullEventIndices } = useMemo(() => {
+    const filtered = filterEventsByHand(song.events, settings.handFilter);
+    if (settings.handFilter === 'both') {
+      return {
+        filteredEvents: filtered,
+        fullEventIndices: filtered.map((_, idx) => idx),
+      };
+    }
+
+    const indices: number[] = [];
+    for (let i = 0; i < song.events.length; i++) {
+      if (song.events[i].notes.some((n) => n.hand === settings.handFilter)) {
+        indices.push(i);
+      }
+    }
+    return { filteredEvents: filtered, fullEventIndices: indices };
+  }, [song.events, settings.handFilter]);
 
   // Refs mirrored for smooth 60fps rAF loop without re-subscribing
   const eventsRef = useRef(filteredEvents);
@@ -104,6 +117,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
 
   // UI state
   const [currentIndex, setCurrentIndex] = useState(0);
+  const fullEventIndex = fullEventIndices[currentIndex] ?? 0;
   const [currentTime, setCurrentTime] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isWaiting, setIsWaiting] = useState(false);
@@ -826,7 +840,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           {song.musicXml && preferOsmd ? (
             <OsmdSheetStrip
               musicXml={song.musicXml}
-              currentIndex={currentIndex}
+              currentIndex={fullEventIndex}
+              handFilter={settings.handFilter}
               onFallback={handleOsmdFallback}
             />
           ) : (

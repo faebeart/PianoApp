@@ -1128,6 +1128,16 @@ button {
   z-index: 3;
 }
 
+.osmd-fast-cursor.hand-right {
+  background: rgba(14, 165, 233, 0.28);
+  border-left-color: #0284c7;
+}
+
+.osmd-fast-cursor.hand-left {
+  background: rgba(139, 92, 246, 0.28);
+  border-left-color: #7c3aed;
+}
+
 .osmd-loading {
   position: absolute;
   inset: 0;
