@@ -1,0 +1,839 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  ArrowLeft,
+  Download,
+  Hand,
+  Mic,
+  MicOff,
+  Pause,
+  Play,
+  Repeat,
+  RotateCcw,
+  ScanSearch,
+  Settings2,
+  SkipBack,
+  SkipForward,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
+import type {
+  HandFilter,
+  MediaPlaybackHandle,
+  PracticeSettings,
+  SongData,
+} from '../types';
+import {
+  AcousticPianoDetector,
+  evaluateExpectedNotes,
+} from '../core/audioDetector';
+import { OptionalMidiInput, type MidiStatus } from '../core/midiInput';
+import { midiToNoteName } from '../core/music';
+import {
+  computeStepBackTarget,
+  filterEventsByHand,
+  findEventIndexForTime,
+  shouldPauseForEvent,
+} from '../core/practiceEngine';
+import { exportSongJson } from '../core/storage';
+import { DemoCanvasPlayer } from './DemoCanvasPlayer';
+import { MicControlsModal } from './MicControlsModal';
+import { MiniKeyboard } from './MiniKeyboard';
+
+interface PracticeViewProps {
+  song: SongData;
+  videoUrl: string | null; // null for built-in demo song
+  settings: PracticeSettings;
+  onUpdateSettings: (patch: Partial<PracticeSettings>) => void;
+  onBack: () => void;
+  onRecalibrate?: () => void;
+}
+
+const SPEED_OPTIONS = [0.5, 0.75, 0.85, 1.0];
+const HAND_CYCLE: Array<{ value: HandFilter; label: string }> = [
+  { value: 'both', label: 'Beide' },
+  { value: 'right', label: 'Rechts' },
+  { value: 'left', label: 'Links' },
+];
+
+export const PracticeView: React.FC<PracticeViewProps> = ({
+  song,
+  videoUrl,
+  settings,
+  onUpdateSettings,
+  onBack,
+  onRecalibrate,
+}) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const demoHandleRef = useRef<MediaPlaybackHandle>(null);
+  const detectorRef = useRef<AcousticPianoDetector | null>(null);
+  const midiRef = useRef<OptionalMidiInput | null>(null);
+
+  const filteredEvents = useMemo(
+    () => filterEventsByHand(song.events, settings.handFilter),
+    [song.events, settings.handFilter]
+  );
+
+  // Refs mirrored for smooth 60fps rAF loop without re-subscribing
+  const eventsRef = useRef(filteredEvents);
+  eventsRef.current = filteredEvents;
+  const settingsRef = useRef(settings);
+  settingsRef.current = settings;
+
+  const eventIndexRef = useRef(0);
+  const waitingRef = useRef(false);
+  const matchedSetRef = useRef<Set<number>>(new Set());
+  const loopRef = useRef<{ aIndex: number | null; bIndex: number | null; active: boolean }>({
+    aIndex: null,
+    bIndex: null,
+    active: false,
+  });
+
+  // UI state
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isWaiting, setIsWaiting] = useState(false);
+  const [matchedMidis, setMatchedMidis] = useState<Set<number>>(new Set());
+  const [heardMidis, setHeardMidis] = useState<Set<number>>(new Set());
+  const [micActive, setMicActive] = useState(false);
+  const [micError, setMicError] = useState<string | null>(null);
+  const [micLevel, setMicLevel] = useState(0);
+  const [hasNoiseCalib, setHasNoiseCalib] = useState(false);
+  const [showMicModal, setShowMicModal] = useState(false);
+  const [keyboardZoom, setKeyboardZoom] = useState(true);
+  const [loopUi, setLoopUi] = useState<{ aIndex: number | null; bIndex: number | null; active: boolean }>({
+    aIndex: null,
+    bIndex: null,
+    active: false,
+  });
+  const [midiStatus, setMidiStatus] = useState<MidiStatus>({
+    supported: false,
+    connectedDevices: [],
+  });
+  const [videoMutedManual, setVideoMutedManual] = useState(false);
+
+  const effectiveMuted =
+    settings.waitModeEnabled && settings.muteVideoInWaitMode ? true : videoMutedManual;
+
+  const getHandle = useCallback((): MediaPlaybackHandle | null => {
+    if (!videoUrl) {
+      return demoHandleRef.current;
+    }
+    const v = videoRef.current;
+    if (!v) return null;
+    return {
+      getCurrentTime: () => v.currentTime,
+      getDuration: () => (Number.isFinite(v.duration) ? v.duration : song.duration),
+      isPaused: () => v.paused,
+      play: () => v.play(),
+      pause: () => v.pause(),
+      seek: (timeSec: number) => {
+        v.currentTime = Math.max(0, Math.min(song.duration, timeSec));
+      },
+      setPlaybackRate: (rate: number) => {
+        v.playbackRate = rate;
+      },
+      setMuted: (muted: boolean) => {
+        v.muted = muted;
+      },
+    };
+  }, [videoUrl, song.duration]);
+
+  // Apply playbackRate and mute whenever they change
+  useEffect(() => {
+    const h = getHandle();
+    if (h) {
+      h.setPlaybackRate(settings.playbackRate);
+      h.setMuted(effectiveMuted);
+    }
+  }, [settings.playbackRate, effectiveMuted, getHandle]);
+
+  // Keep Android screen awake while practicing
+  useEffect(() => {
+    let wakeLock: WakeLockSentinel | null = null;
+    const requestWakeLock = async () => {
+      try {
+        if ('wakeLock' in navigator) {
+          wakeLock = await navigator.wakeLock.request('screen');
+        }
+      } catch {
+        // Silently ignore if denied or unsupported.
+      }
+    };
+    requestWakeLock();
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        requestWakeLock();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      wakeLock?.release().catch(() => undefined);
+    };
+  }, []);
+
+  // Re-sync eventIndex when hand filter changes
+  useEffect(() => {
+    const h = getHandle();
+    const t = h ? h.getCurrentTime() : 0;
+    const idx = findEventIndexForTime(filteredEvents, t);
+    eventIndexRef.current = Math.min(idx, Math.max(0, filteredEvents.length - 1));
+    waitingRef.current = false;
+    matchedSetRef.current = new Set();
+    setCurrentIndex(eventIndexRef.current);
+    setIsWaiting(false);
+    setMatchedMidis(new Set());
+  }, [filteredEvents, getHandle]);
+
+  const advancePastCurrentEvent = useCallback(() => {
+    const events = eventsRef.current;
+    const lp = loopRef.current;
+    waitingRef.current = false;
+    matchedSetRef.current = new Set();
+    setIsWaiting(false);
+    setMatchedMidis(new Set());
+
+    // Loop back if we just finished B marker
+    if (lp.active && lp.aIndex !== null && lp.bIndex !== null && eventIndexRef.current >= lp.bIndex) {
+      const targetIdx = lp.aIndex;
+      const seekTime = Math.max(0, (events[targetIdx]?.time ?? 0) - 0.55);
+      eventIndexRef.current = targetIdx;
+      setCurrentIndex(targetIdx);
+      const h = getHandle();
+      h?.seek(seekTime);
+      h?.play();
+      setIsPlaying(true);
+      return;
+    }
+
+    const nextIdx = eventIndexRef.current + 1;
+    eventIndexRef.current = nextIdx;
+    setCurrentIndex(Math.min(nextIdx, Math.max(0, events.length - 1)));
+
+    const h = getHandle();
+    if (h) {
+      Promise.resolve(h.play()).catch(() => undefined);
+      setIsPlaying(true);
+    }
+  }, [getHandle]);
+
+  // Direct manual/MIDI note hit handler
+  const handleManualNoteHit = useCallback(
+    (midi: number) => {
+      const ev = eventsRef.current[eventIndexRef.current];
+      if (!ev || !waitingRef.current) return;
+      const expected = ev.notes.map((n) => n.midi);
+      if (!expected.includes(midi)) return;
+
+      const next = new Set(matchedSetRef.current);
+      next.add(midi);
+      matchedSetRef.current = next;
+      setMatchedMidis(new Set(next));
+
+      if (expected.every((m) => next.has(m))) {
+        advancePastCurrentEvent();
+      }
+    },
+    [advancePastCurrentEvent]
+  );
+
+  // Initialize acoustic detector + optional Web MIDI
+  useEffect(() => {
+    detectorRef.current = new AcousticPianoDetector();
+    const midi = new OptionalMidiInput(
+      (note) => handleManualNoteHit(note),
+      (status) => setMidiStatus(status)
+    );
+    midiRef.current = midi;
+    midi.init().catch(() => undefined);
+
+    return () => {
+      detectorRef.current?.stop();
+      detectorRef.current = null;
+      midiRef.current?.dispose();
+      midiRef.current = null;
+    };
+  }, [handleManualNoteHit]);
+
+  const toggleMicrophone = useCallback(async () => {
+    const det = detectorRef.current;
+    if (!det) return;
+    setMicError(null);
+
+    if (det.isRunning) {
+      det.stop();
+      setMicActive(false);
+      setMicLevel(0);
+      setHeardMidis(new Set());
+      setHasNoiseCalib(false);
+      return;
+    }
+
+    try {
+      await det.start();
+      setMicActive(true);
+      if (waitingRef.current) {
+        det.markWaitStart();
+      }
+    } catch (err) {
+      setMicError(err instanceof Error ? err.message : 'Mikrofon konnte nicht gestartet werden.');
+      setMicActive(false);
+    }
+  }, []);
+
+  const handleCalibrateNoise = useCallback(async () => {
+    const det = detectorRef.current;
+    if (!det || !det.isRunning) return;
+    await det.calibrateNoiseFloor(900);
+    setHasNoiseCalib(det.hasNoiseCalibration);
+  }, []);
+
+  // Main 60fps Wait-Mode & audio matching loop
+  useEffect(() => {
+    let rafId = 0;
+    let lastUiSync = 0;
+
+    const tick = (nowMs: number) => {
+      const h = getHandle();
+      const events = eventsRef.current;
+      const st = settingsRef.current;
+      const det = detectorRef.current;
+
+      let time = 0;
+      let paused = true;
+
+      if (h) {
+        time = h.getCurrentTime();
+        paused = h.isPaused();
+
+        // Check if we should pause at the current expected event
+        if (!paused && st.waitModeEnabled && !waitingRef.current) {
+          const targetEv = events[eventIndexRef.current];
+          if (targetEv && shouldPauseForEvent(time, targetEv, 0.025)) {
+            h.pause();
+            h.seek(targetEv.time);
+            waitingRef.current = true;
+            matchedSetRef.current = new Set();
+            det?.markWaitStart();
+            setIsWaiting(true);
+            setIsPlaying(false);
+            setMatchedMidis(new Set());
+          } else if (
+            loopRef.current.active &&
+            loopRef.current.aIndex !== null &&
+            loopRef.current.bIndex !== null
+          ) {
+            const bEv = events[loopRef.current.bIndex];
+            if (bEv && time > bEv.time + 0.65) {
+              const targetIdx = loopRef.current.aIndex;
+              eventIndexRef.current = targetIdx;
+              setCurrentIndex(targetIdx);
+              h.seek(Math.max(0, (events[targetIdx]?.time ?? 0) - 0.55));
+            }
+          }
+        } else if (!paused && !st.waitModeEnabled) {
+          const nextIdx = findEventIndexForTime(events, time);
+          if (nextIdx !== eventIndexRef.current) {
+            eventIndexRef.current = Math.min(nextIdx, Math.max(0, events.length - 1));
+            setCurrentIndex(eventIndexRef.current);
+          }
+        }
+      }
+
+      // Acoustic microphone sampling (~30-60fps)
+      if (det && det.isRunning) {
+        const sample = det.sample(Math.max(8, st.sensitivityDb - 2));
+        if (nowMs - lastUiSync > 55) {
+          setMicLevel(sample.rmsLevel);
+          setHeardMidis(new Set(sample.heardMidis));
+        }
+
+        if (waitingRef.current) {
+          const targetEv = events[eventIndexRef.current];
+          if (targetEv) {
+            const expected = targetEv.notes.map((n) => n.midi);
+            const result = evaluateExpectedNotes(
+              sample.scoresDb,
+              det.getPauseBaseline(),
+              expected,
+              matchedSetRef.current,
+              {
+                sensitivityDb: st.sensitivityDb,
+                toleranceMode: st.toleranceMode,
+                consecutiveHits: det.getConsecutiveHits(),
+                requiredFrames: 2,
+              }
+            );
+
+            if (result.newlyMatched.size !== matchedSetRef.current.size) {
+              matchedSetRef.current = result.newlyMatched;
+              setMatchedMidis(new Set(result.newlyMatched));
+            }
+
+            if (result.allMatched) {
+              advancePastCurrentEvent();
+            }
+          }
+        }
+      }
+
+      if (nowMs - lastUiSync > 80) {
+        setCurrentTime(time);
+        setIsPlaying(!paused);
+        lastUiSync = nowMs;
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [getHandle, advancePastCurrentEvent]);
+
+  const handleTogglePlay = useCallback(() => {
+    const h = getHandle();
+    if (!h) return;
+
+    if (waitingRef.current) {
+      // Pressing Play while waiting advances past the current note cleanly.
+      advancePastCurrentEvent();
+      return;
+    }
+
+    if (h.isPaused()) {
+      Promise.resolve(h.play()).catch(() => undefined);
+      setIsPlaying(true);
+    } else {
+      h.pause();
+      setIsPlaying(false);
+    }
+  }, [getHandle, advancePastCurrentEvent]);
+
+  const handleStepBack = useCallback(
+    (steps: number) => {
+      const h = getHandle();
+      const events = eventsRef.current;
+      if (!h || events.length === 0) return;
+
+      const { nextIndex, seekTime } = computeStepBackTarget(
+        events,
+        eventIndexRef.current,
+        steps,
+        0.6
+      );
+
+      waitingRef.current = false;
+      matchedSetRef.current = new Set();
+      eventIndexRef.current = nextIndex;
+      setCurrentIndex(nextIndex);
+      setIsWaiting(false);
+      setMatchedMidis(new Set());
+      h.seek(seekTime);
+      setCurrentTime(seekTime);
+      Promise.resolve(h.play()).catch(() => undefined);
+      setIsPlaying(true);
+    },
+    [getHandle]
+  );
+
+  const handleSkipForward = useCallback(() => {
+    if (waitingRef.current) {
+      advancePastCurrentEvent();
+      return;
+    }
+    const h = getHandle();
+    const events = eventsRef.current;
+    if (!h || events.length === 0) return;
+    const nextIdx = Math.min(events.length - 1, eventIndexRef.current + 1);
+    eventIndexRef.current = nextIdx;
+    setCurrentIndex(nextIdx);
+    const t = Math.max(0, events[nextIdx].time - 0.15);
+    h.seek(t);
+    setCurrentTime(t);
+  }, [getHandle, advancePastCurrentEvent]);
+
+  const handleToggleLoopLast10 = useCallback(() => {
+    const events = eventsRef.current;
+    if (events.length === 0) return;
+
+    if (loopRef.current.active) {
+      loopRef.current = { aIndex: null, bIndex: null, active: false };
+      setLoopUi({ aIndex: null, bIndex: null, active: false });
+      return;
+    }
+
+    const bIdx = Math.min(events.length - 1, eventIndexRef.current);
+    const aIdx = Math.max(0, bIdx - settingsRef.current.stepBackCount + 1);
+    loopRef.current = { aIndex: aIdx, bIndex: bIdx, active: true };
+    setLoopUi({ aIndex: aIdx, bIndex: bIdx, active: true });
+
+    const h = getHandle();
+    if (h) {
+      waitingRef.current = false;
+      matchedSetRef.current = new Set();
+      eventIndexRef.current = aIdx;
+      setCurrentIndex(aIdx);
+      setIsWaiting(false);
+      setMatchedMidis(new Set());
+      const t = Math.max(0, events[aIdx].time - 0.6);
+      h.seek(t);
+      Promise.resolve(h.play()).catch(() => undefined);
+      setIsPlaying(true);
+    }
+  }, [getHandle]);
+
+  const handleTimelineClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const h = getHandle();
+    if (!h || song.duration <= 0) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const targetTime = ratio * song.duration;
+
+    h.seek(targetTime);
+    setCurrentTime(targetTime);
+    const idx = findEventIndexForTime(eventsRef.current, targetTime);
+    eventIndexRef.current = Math.min(idx, Math.max(0, eventsRef.current.length - 1));
+    waitingRef.current = false;
+    matchedSetRef.current = new Set();
+    setCurrentIndex(eventIndexRef.current);
+    setIsWaiting(false);
+    setMatchedMidis(new Set());
+  };
+
+  const handleCycleSpeed = () => {
+    const idx = SPEED_OPTIONS.findIndex((r) => Math.abs(r - settings.playbackRate) < 0.01);
+    const next = SPEED_OPTIONS[(idx + 1) % SPEED_OPTIONS.length];
+    onUpdateSettings({ playbackRate: next });
+  };
+
+  const handleCycleHand = () => {
+    const idx = HAND_CYCLE.findIndex((item) => item.value === settings.handFilter);
+    const next = HAND_CYCLE[(idx + 1) % HAND_CYCLE.length].value;
+    onUpdateSettings({ handFilter: next });
+  };
+
+  // Desktop keyboard shortcuts
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        handleTogglePlay();
+      } else if (e.code === 'ArrowLeft' && e.shiftKey) {
+        e.preventDefault();
+        handleStepBack(settingsRef.current.stepBackCount);
+      } else if (e.code === 'KeyR') {
+        e.preventDefault();
+        handleStepBack(settingsRef.current.stepBackCount);
+      } else if (e.code === 'ArrowLeft') {
+        e.preventDefault();
+        handleStepBack(1);
+      } else if (e.code === 'ArrowRight') {
+        e.preventDefault();
+        handleSkipForward();
+      } else if (e.code === 'KeyL') {
+        e.preventDefault();
+        handleToggleLoopLast10();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleTogglePlay, handleStepBack, handleSkipForward, handleToggleLoopLast10]);
+
+  const currentEvent = filteredEvents[currentIndex];
+  const expectedMidisSet = useMemo(
+    () => new Set<number>(currentEvent ? currentEvent.notes.map((n) => n.midi) : []),
+    [currentEvent]
+  );
+
+  const handLabel = HAND_CYCLE.find((h) => h.value === settings.handFilter)?.label ?? 'Beide';
+  const progressPct = song.duration > 0 ? Math.min(100, (currentTime / song.duration) * 100) : 0;
+
+  const loopRegionStyle = useMemo(() => {
+    if (!loopUi.active || loopUi.aIndex === null || loopUi.bIndex === null || song.duration <= 0) {
+      return null;
+    }
+    const aTime = filteredEvents[loopUi.aIndex]?.time ?? 0;
+    const bTime = filteredEvents[loopUi.bIndex]?.time ?? song.duration;
+    return {
+      left: `${Math.max(0, (aTime / song.duration) * 100)}%`,
+      width: `${Math.max(1, ((bTime - aTime) / song.duration) * 100)}%`,
+    };
+  }, [loopUi, filteredEvents, song.duration]);
+
+  return (
+    <div className="practice-shell">
+      {/* Top Status Bar */}
+      <header className="practice-topbar">
+        <div className="practice-status-group">
+          <button className="btn btn-sm btn-icon" onClick={onBack} aria-label="Zurück">
+            <ArrowLeft size={18} />
+          </button>
+
+          <span className="event-counter">
+            {Math.min(currentIndex + 1, filteredEvents.length)} / {filteredEvents.length}
+          </span>
+
+          {currentEvent && (
+            <div className={`wait-pill${isWaiting ? '' : ' ready'}`}>
+              <span>{isWaiting ? 'Warte:' : 'Nächste:'}</span>
+              {currentEvent.notes.map((n) => (
+                <span
+                  key={n.midi}
+                  className={`wait-note-chip${matchedMidis.has(n.midi) ? ' matched' : ''}`}
+                >
+                  {midiToNoteName(n.midi)}
+                  {matchedMidis.has(n.midi) ? '✓' : ''}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="topbar-right">
+          <button
+            className={`mic-btn${micActive ? ' on' : ''}`}
+            onClick={toggleMicrophone}
+            aria-label={micActive ? 'Mikrofon stoppen' : 'Mikrofon starten'}
+          >
+            {micActive ? <Mic size={16} /> : <MicOff size={16} />}
+            <span>{micActive ? 'Mikro an' : 'Mikro aus'}</span>
+            {micActive && (
+              <span className="mic-meter" aria-hidden="true">
+                <div className="mic-meter-fill" style={{ width: `${Math.round(micLevel * 100)}%` }} />
+              </span>
+            )}
+          </button>
+
+          <button
+            className="btn btn-sm btn-icon"
+            onClick={() => setShowMicModal(true)}
+            title="Mikrofon- & Wait-Mode-Einstellungen"
+            aria-label="Einstellungen"
+          >
+            <Settings2 size={17} />
+          </button>
+
+          {onRecalibrate && (
+            <button
+              className="btn btn-sm btn-icon"
+              onClick={onRecalibrate}
+              title="Tastatur neu kalibrieren"
+              aria-label="Neu kalibrieren"
+            >
+              <ScanSearch size={17} />
+            </button>
+          )}
+
+          <button
+            className="btn btn-sm btn-icon"
+            onClick={() => exportSongJson(song)}
+            title="Timeline als JSON exportieren"
+            aria-label="JSON exportieren"
+          >
+            <Download size={17} />
+          </button>
+        </div>
+      </header>
+
+      {/* Main Stage */}
+      <main className="practice-stage">
+        {videoUrl ? (
+          <video
+            ref={videoRef}
+            src={videoUrl}
+            playsInline
+            muted={effectiveMuted}
+            onLoadedMetadata={() => {
+              const v = videoRef.current;
+              if (v) {
+                v.playbackRate = settings.playbackRate;
+                v.muted = effectiveMuted;
+              }
+            }}
+            onClick={handleTogglePlay}
+          />
+        ) : (
+          <DemoCanvasPlayer
+            ref={demoHandleRef}
+            song={song}
+            expectedMidis={isWaiting ? expectedMidisSet : new Set()}
+            matchedMidis={matchedMidis}
+          />
+        )}
+
+        {isWaiting && currentEvent && (
+          <div className="stage-wait-overlay">
+            <span>Spiele:</span>
+            {currentEvent.notes.map((n) => (
+              <span
+                key={n.midi}
+                className={`wait-note-chip${matchedMidis.has(n.midi) ? ' matched' : ''}`}
+              >
+                {midiToNoteName(n.midi)}
+                {matchedMidis.has(n.midi) ? ' ✓' : ''}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {loopUi.active && loopUi.aIndex !== null && loopUi.bIndex !== null && (
+          <div className="stage-loop-badge">
+            Loop {loopUi.aIndex + 1}–{loopUi.bIndex + 1}
+          </div>
+        )}
+
+        {!micActive && (
+          <div className="stage-mic-prompt">
+            <span>Aktiviere das Mikrofon für akustisches Wait-Mode-Üben</span>
+            <button className="btn btn-sm btn-emerald" onClick={toggleMicrophone}>
+              <Mic size={14} />
+              Starten
+            </button>
+          </div>
+        )}
+      </main>
+
+      {/* Slim Seek Timeline */}
+      <div
+        className="timeline-bar"
+        onClick={handleTimelineClick}
+        role="slider"
+        aria-label="Fortschritt"
+        aria-valuenow={Math.round(currentTime)}
+        aria-valuemin={0}
+        aria-valuemax={Math.round(song.duration)}
+      >
+        <div className="timeline-track">
+          {loopRegionStyle && <div className="timeline-loop-region" style={loopRegionStyle} />}
+          <div className="timeline-progress" style={{ width: `${progressPct}%` }} />
+        </div>
+      </div>
+
+      {/* Interactive Mini Keyboard */}
+      <MiniKeyboard
+        startMidi={song.calibration.startMidi}
+        endMidi={song.calibration.endMidi}
+        expectedMidis={expectedMidisSet}
+        matchedMidis={matchedMidis}
+        heardMidis={heardMidis}
+        zoomed={keyboardZoom}
+        onToggleZoom={() => setKeyboardZoom((z) => !z)}
+        onKeyPress={handleManualNoteHit}
+      />
+
+      {/* Bottom Touch Control Dock */}
+      <footer className="practice-dock">
+        <div className="dock-group">
+          <button
+            className="btn btn-rewind-10"
+            onClick={() => handleStepBack(settings.stepBackCount)}
+            title={`Um ${settings.stepBackCount} Schritte zurückspringen (Taste R)`}
+          >
+            <RotateCcw size={18} />
+            -{settings.stepBackCount}
+          </button>
+
+          <button
+            className="btn btn-icon"
+            onClick={() => handleStepBack(1)}
+            title="1 Schritt zurück (←)"
+            aria-label="1 Schritt zurück"
+          >
+            <SkipBack size={18} />
+          </button>
+
+          <button
+            className="btn btn-primary"
+            onClick={handleTogglePlay}
+            style={{ minWidth: 96 }}
+          >
+            {isPlaying && !isWaiting ? <Pause size={18} /> : <Play size={18} />}
+            {isWaiting ? 'Weiter' : isPlaying ? 'Pause' : 'Start'}
+          </button>
+
+          <button
+            className="btn btn-icon"
+            onClick={handleSkipForward}
+            title="Überspringen (→)"
+            aria-label="Nächste Note"
+          >
+            <SkipForward size={18} />
+          </button>
+        </div>
+
+        <div className="dock-group">
+          <button
+            className={`btn btn-sm${loopUi.active ? ' pill-active-violet' : ''}`}
+            onClick={handleToggleLoopLast10}
+            title="Letzte 10 Noten wiederholen (L)"
+          >
+            <Repeat size={15} />
+            {loopUi.active ? 'Loop aus' : 'Loop 10'}
+          </button>
+
+          <button
+            className={`btn btn-sm${settings.handFilter !== 'both' ? ' pill-active' : ''}`}
+            onClick={handleCycleHand}
+            title="Hand-Filter umschalten"
+          >
+            <Hand size={15} />
+            {handLabel}
+          </button>
+
+          <button className="btn btn-sm" onClick={handleCycleSpeed} title="Abspieltempo ändern">
+            {settings.playbackRate.toFixed(2).replace(/\.00$/, '')}x
+          </button>
+
+          <button
+            className={`btn btn-sm${settings.waitModeEnabled ? ' pill-active-amber' : ''}`}
+            onClick={() => {
+              const next = !settings.waitModeEnabled;
+              onUpdateSettings({ waitModeEnabled: next });
+              if (!next && waitingRef.current) {
+                waitingRef.current = false;
+                setIsWaiting(false);
+                Promise.resolve(getHandle()?.play()).catch(() => undefined);
+                setIsPlaying(true);
+              }
+            }}
+          >
+            Wait {settings.waitModeEnabled ? 'An' : 'Aus'}
+          </button>
+
+          <button
+            className="btn btn-sm btn-icon"
+            onClick={() => {
+              if (settings.waitModeEnabled && settings.muteVideoInWaitMode) {
+                onUpdateSettings({ muteVideoInWaitMode: false });
+                setVideoMutedManual(false);
+              } else {
+                setVideoMutedManual((m) => !m);
+              }
+            }}
+            title={effectiveMuted ? 'Video-Ton einschalten' : 'Video stummschalten'}
+            aria-label="Video-Ton"
+          >
+            {effectiveMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+          </button>
+        </div>
+      </footer>
+
+      {showMicModal && (
+        <MicControlsModal
+          micActive={micActive}
+          micError={micError}
+          micLevel={micLevel}
+          hasNoiseCalibration={hasNoiseCalib}
+          settings={settings}
+          midiStatus={midiStatus}
+          onToggleMic={toggleMicrophone}
+          onCalibrateNoise={handleCalibrateNoise}
+          onUpdateSettings={onUpdateSettings}
+          onClose={() => setShowMicModal(false)}
+        />
+      )}
+    </div>
+  );
+};
