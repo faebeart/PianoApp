@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   Download,
   Hand,
+  Headphones,
   Mic,
   MicOff,
   Music,
@@ -31,6 +32,7 @@ import {
 } from '../core/audioDetector';
 import { OptionalMidiInput, type MidiStatus } from '../core/midiInput';
 import { midiToNoteName } from '../core/music';
+import { collectNotesToTrigger, PianoSynth } from '../core/pianoSynth';
 import {
   computeStepBackTarget,
   filterEventsByHand,
@@ -74,6 +76,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const demoHandleRef = useRef<MediaPlaybackHandle>(null);
   const detectorRef = useRef<AcousticPianoDetector | null>(null);
   const midiRef = useRef<OptionalMidiInput | null>(null);
+  const synthRef = useRef<PianoSynth | null>(null);
 
   const filteredEvents = useMemo(
     () => filterEventsByHand(song.events, settings.handFilter),
@@ -90,6 +93,8 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const waitingRef = useRef(false);
   const matchedSetRef = useRef<Set<number>>(new Set());
   const cooldownUntilMsRef = useRef(0);
+  const listenModeRef = useRef(false);
+  const lastSynthTimeRef = useRef(0);
   const loopRef = useRef<{ aIndex: number | null; bIndex: number | null; active: boolean }>({
     aIndex: null,
     bIndex: null,
@@ -112,6 +117,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const [showMicModal, setShowMicModal] = useState(false);
   const [showHandEditor, setShowHandEditor] = useState(false);
   const [showMiniKeyboard, setShowMiniKeyboard] = useState(false);
+  const [listenMode, setListenMode] = useState(false);
   const [keyboardZoom, setKeyboardZoom] = useState(true);
   const [loopUi, setLoopUi] = useState<{ aIndex: number | null; bIndex: number | null; active: boolean }>({
     aIndex: null,
@@ -124,8 +130,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   });
   const [videoMutedManual, setVideoMutedManual] = useState(false);
 
-  const effectiveMuted =
-    settings.waitModeEnabled && settings.muteVideoInWaitMode ? true : videoMutedManual;
+  const effectiveMuted = listenMode
+    ? false
+    : settings.waitModeEnabled && settings.muteVideoInWaitMode
+      ? true
+      : videoMutedManual;
 
   const getHandle = useCallback((): MediaPlaybackHandle | null => {
     if (!videoUrl) {
@@ -236,6 +245,11 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   // Direct manual/MIDI note hit handler
   const handleManualNoteHit = useCallback(
     (midi: number) => {
+      // Gently audition tapped key when mic is off and no video audio is playing
+      if (!videoUrl && !detectorRef.current?.isRunning) {
+        synthRef.current?.playNote(midi, 0.7, 0.75);
+      }
+
       const ev = eventsRef.current[eventIndexRef.current];
       if (!ev || !waitingRef.current) return;
       const expected = ev.notes.map((n) => n.midi);
@@ -250,12 +264,13 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         advancePastCurrentEvent();
       }
     },
-    [advancePastCurrentEvent]
+    [advancePastCurrentEvent, videoUrl]
   );
 
-  // Initialize acoustic detector + optional Web MIDI
+  // Initialize acoustic detector, piano synth, and optional Web MIDI
   useEffect(() => {
     detectorRef.current = new AcousticPianoDetector();
+    synthRef.current = new PianoSynth();
     const midi = new OptionalMidiInput(
       (note) => handleManualNoteHit(note),
       (status) => setMidiStatus(status)
@@ -266,10 +281,54 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     return () => {
       detectorRef.current?.stop();
       detectorRef.current = null;
+      synthRef.current?.dispose();
+      synthRef.current = null;
       midiRef.current?.dispose();
       midiRef.current = null;
     };
   }, [handleManualNoteHit]);
+
+  const handleToggleListenMode = useCallback(() => {
+    const h = getHandle();
+    const next = !listenModeRef.current;
+
+    if (next) {
+      // Unlock Web Audio synchronously inside user tap gesture for Android Chrome
+      synthRef.current?.unlock();
+      // Pause mic detection while listening so speakers don't trigger Wait-Mode
+      if (detectorRef.current?.isRunning) {
+        detectorRef.current.stop();
+        setMicActive(false);
+        setMicCalibrating(false);
+        setMicLevel(0);
+        setHeardMidis(new Set());
+        setTargetScores({});
+        setHasNoiseCalib(false);
+      }
+      listenModeRef.current = true;
+      setListenMode(true);
+      waitingRef.current = false;
+      matchedSetRef.current = new Set();
+      setIsWaiting(false);
+      setMatchedMidis(new Set());
+      if (h) {
+        const t = h.getCurrentTime();
+        lastSynthTimeRef.current = Math.max(0, t - 0.02);
+        Promise.resolve(h.play()).catch(() => undefined);
+        setIsPlaying(true);
+      }
+    } else {
+      listenModeRef.current = false;
+      setListenMode(false);
+      synthRef.current?.stopAll();
+      if (h) {
+        const t = h.getCurrentTime();
+        const idx = findEventIndexForTime(eventsRef.current, t);
+        eventIndexRef.current = Math.min(idx, Math.max(0, eventsRef.current.length - 1));
+        setCurrentIndex(eventIndexRef.current);
+      }
+    }
+  }, [getHandle]);
 
   const toggleMicrophone = useCallback(async () => {
     const det = detectorRef.current;
@@ -327,9 +386,10 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       if (h) {
         time = h.getCurrentTime();
         paused = h.isPaused();
+        const waitActive = st.waitModeEnabled && !listenModeRef.current;
 
         // Check if we should pause at the current expected event
-        if (!paused && st.waitModeEnabled && !waitingRef.current) {
+        if (!paused && waitActive && !waitingRef.current) {
           const targetEv = events[eventIndexRef.current];
           if (targetEv && shouldPauseForEvent(time, targetEv, 0.025)) {
             h.pause();
@@ -354,12 +414,42 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
               h.seek(Math.max(0, (events[targetIdx]?.time ?? 0) - 0.55));
             }
           }
-        } else if (!paused && !st.waitModeEnabled) {
+        } else if (!paused && !waitActive) {
+          // Handle A-B / Loop 10 cleanly in Listen Mode & continuous playback
+          if (
+            loopRef.current.active &&
+            loopRef.current.aIndex !== null &&
+            loopRef.current.bIndex !== null
+          ) {
+            const bEv = events[loopRef.current.bIndex];
+            if (bEv && time > bEv.time + 0.65) {
+              const targetIdx = loopRef.current.aIndex;
+              const seekT = Math.max(0, (events[targetIdx]?.time ?? 0) - 0.55);
+              eventIndexRef.current = targetIdx;
+              setCurrentIndex(targetIdx);
+              synthRef.current?.stopAll();
+              h.seek(seekT);
+              lastSynthTimeRef.current = seekT;
+              time = seekT;
+            }
+          }
+
           const nextIdx = findEventIndexForTime(events, time);
           if (nextIdx !== eventIndexRef.current) {
             eventIndexRef.current = Math.min(nextIdx, Math.max(0, events.length - 1));
             setCurrentIndex(eventIndexRef.current);
           }
+
+          // Synthesize warm piano notes in Listen Mode when playing without a local video
+          if (listenModeRef.current && !videoUrl) {
+            const toPlay = collectNotesToTrigger(events, lastSynthTimeRef.current, time);
+            for (const n of toPlay) {
+              synthRef.current?.playNote(n.midi, n.duration / st.playbackRate, 0.72);
+            }
+            lastSynthTimeRef.current = time;
+          }
+        } else if (paused && listenModeRef.current) {
+          lastSynthTimeRef.current = time;
         }
       }
 
@@ -436,9 +526,14 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     }
 
     if (h.isPaused()) {
+      if (listenModeRef.current) {
+        synthRef.current?.unlock();
+        lastSynthTimeRef.current = Math.max(0, h.getCurrentTime() - 0.02);
+      }
       Promise.resolve(h.play()).catch(() => undefined);
       setIsPlaying(true);
     } else {
+      synthRef.current?.stopAll();
       h.pause();
       setIsPlaying(false);
     }
@@ -463,7 +558,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       setCurrentIndex(nextIndex);
       setIsWaiting(false);
       setMatchedMidis(new Set());
+      synthRef.current?.stopAll();
       h.seek(seekTime);
+      lastSynthTimeRef.current = seekTime;
       setCurrentTime(seekTime);
       Promise.resolve(h.play()).catch(() => undefined);
       setIsPlaying(true);
@@ -483,7 +580,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     eventIndexRef.current = nextIdx;
     setCurrentIndex(nextIdx);
     const t = Math.max(0, events[nextIdx].time - 0.15);
+    synthRef.current?.stopAll();
     h.seek(t);
+    lastSynthTimeRef.current = t;
     setCurrentTime(t);
   }, [getHandle, advancePastCurrentEvent]);
 
@@ -511,7 +610,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
       setIsWaiting(false);
       setMatchedMidis(new Set());
       const t = Math.max(0, events[aIdx].time - 0.6);
+      synthRef.current?.stopAll();
       h.seek(t);
+      lastSynthTimeRef.current = t;
       Promise.resolve(h.play()).catch(() => undefined);
       setIsPlaying(true);
     }
@@ -524,7 +625,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
     const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
     const targetTime = ratio * song.duration;
 
+    synthRef.current?.stopAll();
     h.seek(targetTime);
+    lastSynthTimeRef.current = targetTime;
     setCurrentTime(targetTime);
     const idx = findEventIndexForTime(eventsRef.current, targetTime);
     eventIndexRef.current = Math.min(idx, Math.max(0, eventsRef.current.length - 1));
@@ -770,6 +873,18 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
                 {matchedMidis.has(n.midi) ? ' ✓' : ''}
               </span>
             ))}
+            {!videoUrl && !micActive && (
+              <button
+                type="button"
+                className="btn btn-sm btn-ghost"
+                style={{ pointerEvents: 'auto', minHeight: 24, padding: '0 6px', color: 'var(--amber)' }}
+                onClick={() => synthRef.current?.playChord(currentEvent.notes.map((n) => n.midi), 1.0)}
+                title="Akkord vorhören"
+                aria-label="Akkord vorhören"
+              >
+                <Volume2 size={15} />
+              </button>
+            )}
           </div>
         )}
 
@@ -779,7 +894,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           </div>
         )}
 
-        {!micActive && (
+        {!micActive && !listenMode && (
           <div className="stage-mic-prompt">
             <span>Aktiviere das Mikrofon für akustisches Wait-Mode-Üben</span>
             <button className="btn btn-sm btn-emerald" onClick={toggleMicrophone}>
@@ -914,6 +1029,15 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           >
             <Pencil size={14} />
             Hände
+          </button>
+
+          <button
+            className={`btn btn-sm${listenMode ? ' pill-active-emerald' : ''}`}
+            onClick={handleToggleListenMode}
+            title="Stück komplett anhören (mit Klavierklang, ohne Wait-Mode)"
+          >
+            <Headphones size={15} />
+            {listenMode ? 'Anhört' : 'Anhören'}
           </button>
 
           <button
