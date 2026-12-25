@@ -15,6 +15,7 @@ export const DEFAULT_PRACTICE_SETTINGS: PracticeSettings = {
   playbackRate: 1.0,
   handFilter: 'both',
   waitModeEnabled: true,
+  showSheetMusic: true,
 };
 
 export function buildFileFingerprint(file: File): string {

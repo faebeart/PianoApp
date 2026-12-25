@@ -59,17 +59,15 @@ function circularAngleDiffDeg(aRad: number, bRad: number): number {
 }
 
 /**
- * Classifies detected Synthesia notes into left/right hands using circular
- * 2-means clustering on hue. Falls back to pitch split at middle C (MIDI 60)
- * when colors are uniform or insufficiently separated.
+ * Runs circular 2-means clustering on hue and returns `'left' | 'right'` hints
+ * ONLY when two clearly separated color clusters exist (>= 35° apart, each >= 5% of notes).
+ * Returns `null` entries for monochrome tutorials (e.g. all-green Synthesia videos).
  */
-export function classifyHandsByColor(
+export function detectColorHandHints(
   notes: Array<{ midi: number; rgb: RGB }>
-): Array<'left' | 'right'> {
+): Array<'left' | 'right' | null> {
+  const empty = (): Array<'left' | 'right' | null> => new Array(notes.length).fill(null);
   if (notes.length === 0) return [];
-
-  const fallback = (): Array<'left' | 'right'> =>
-    notes.map((n) => (n.midi < 60 ? 'left' : 'right'));
 
   const saturated = notes
     .map((note, idx) => {
@@ -87,7 +85,7 @@ export function classifyHandsByColor(
 
   const minClusterSize = Math.max(1, Math.ceil(notes.length * 0.05));
   if (saturated.length < minClusterSize * 2) {
-    return fallback();
+    return empty();
   }
 
   // Deterministic initialization: pick the pair with maximal angular separation.
@@ -109,7 +107,7 @@ export function classifyHandsByColor(
   }
 
   if (maxDistSq < 0.1) {
-    return fallback();
+    return empty();
   }
 
   const assignments = new Array<0 | 1>(saturated.length).fill(0);
@@ -172,13 +170,13 @@ export function classifyHandsByColor(
   }
 
   if (count0 < minClusterSize || count1 < minClusterSize) {
-    return fallback();
+    return empty();
   }
 
   const angle0 = Math.atan2(c0y, c0x);
   const angle1 = Math.atan2(c1y, c1x);
   if (circularAngleDiffDeg(angle0, angle1) < 35) {
-    return fallback();
+    return empty();
   }
 
   const meanMidi0 = midiSum0 / count0;
@@ -186,9 +184,21 @@ export function classifyHandsByColor(
   const cluster0Hand: 'left' | 'right' = meanMidi0 <= meanMidi1 ? 'left' : 'right';
   const cluster1Hand: 'left' | 'right' = cluster0Hand === 'left' ? 'right' : 'left';
 
-  const result: Array<'left' | 'right'> = fallback();
+  const result = empty();
   for (let i = 0; i < saturated.length; i++) {
     result[saturated[i].idx] = assignments[i] === 0 ? cluster0Hand : cluster1Hand;
   }
   return result;
+}
+
+/**
+ * Classifies detected Synthesia notes into left/right hands using circular
+ * 2-means clustering on hue. Falls back to pitch split at middle C (MIDI 60)
+ * when colors are uniform or insufficiently separated.
+ */
+export function classifyHandsByColor(
+  notes: Array<{ midi: number; rgb: RGB }>
+): Array<'left' | 'right'> {
+  const hints = detectColorHandHints(notes);
+  return hints.map((h, i) => h ?? (notes[i].midi < 60 ? 'left' : 'right'));
 }

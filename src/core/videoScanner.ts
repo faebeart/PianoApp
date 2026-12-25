@@ -1,5 +1,13 @@
 import type { CalibrationConfig, DetectedNote, PracticeEvent, ScanProgress } from '../types';
-import { classifyHandsByColor, rgbDistance, rgbLuma, rgbToHex, rgbToHsv, type RGB } from './colorUtils';
+import {
+  detectColorHandHints,
+  rgbDistance,
+  rgbLuma,
+  rgbToHex,
+  rgbToHsv,
+  type RGB,
+} from './colorUtils';
+import { assignHandsErgonomically, makeNoteAnchorKey } from './handAssigner';
 import { computeKeyGeometry } from './music';
 
 export interface FrameColorSample {
@@ -123,35 +131,59 @@ export function extractEventsFromFrameSamples(
   if (rawNotes.length === 0) return [];
 
   rawNotes.sort((a, b) => a.time - b.time || a.midi - b.midi);
-  const hands = classifyHandsByColor(rawNotes.map((n) => ({ midi: n.midi, rgb: n.rgb })));
+  const rawHints = detectColorHandHints(rawNotes.map((n) => ({ midi: n.midi, rgb: n.rgb })));
+  const hasTwoColors = rawHints.some((h) => h !== null);
 
-  const notesWithHand: DetectedNote[] = rawNotes.map((n, idx) => ({
-    midi: n.midi,
-    time: n.time,
-    duration: n.duration,
-    hand: hands[idx],
-    color: rgbToHex(n.rgb[0], n.rgb[1], n.rgb[2]),
-  }));
+  const notesWithHint: Array<DetectedNote & { colorHint: 'left' | 'right' | null }> = rawNotes.map(
+    (n, idx) => ({
+      midi: n.midi,
+      time: n.time,
+      duration: n.duration,
+      hand: rawHints[idx] ?? (n.midi < 60 ? 'left' : 'right'),
+      color: rgbToHex(n.rgb[0], n.rgb[1], n.rgb[2]),
+      colorHint: rawHints[idx],
+    })
+  );
 
   // Group notes whose onsets fall within chordWindowSec into PracticeEvents.
   const events: PracticeEvent[] = [];
-  for (const note of notesWithHand) {
+  const colorHints = new Map<string, 'left' | 'right'>();
+
+  for (const item of notesWithHint) {
+    const note: DetectedNote = {
+      midi: item.midi,
+      time: item.time,
+      duration: item.duration,
+      hand: item.hand,
+      color: item.color,
+    };
+
     const current = events[events.length - 1];
     if (current && note.time - current.time <= chordWindowSec) {
       if (!current.notes.some((existing) => existing.midi === note.midi)) {
         current.notes.push(note);
         current.notes.sort((a, b) => a.midi - b.midi);
+        if (item.colorHint) {
+          colorHints.set(makeNoteAnchorKey(current.id, note.midi), item.colorHint);
+        }
       }
     } else {
+      const evId = events.length;
       events.push({
-        id: events.length,
+        id: evId,
         time: note.time,
         notes: [note],
       });
+      if (item.colorHint) {
+        colorHints.set(makeNoteAnchorKey(evId, note.midi), item.colorHint);
+      }
     }
   }
 
-  return events;
+  return assignHandsErgonomically(events, {
+    colorHints,
+    recolorMonochrome: !hasTwoColors,
+  });
 }
 
 function median(values: number[]): number {

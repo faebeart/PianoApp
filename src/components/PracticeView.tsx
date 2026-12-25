@@ -5,7 +5,9 @@ import {
   Hand,
   Mic,
   MicOff,
+  Music,
   Pause,
+  Pencil,
   Piano,
   Play,
   Repeat,
@@ -37,14 +39,17 @@ import {
 } from '../core/practiceEngine';
 import { exportSongJson } from '../core/storage';
 import { DemoCanvasPlayer } from './DemoCanvasPlayer';
+import { HandEditorModal } from './HandEditorModal';
 import { MicControlsModal } from './MicControlsModal';
 import { MiniKeyboard } from './MiniKeyboard';
+import { SheetMusicStrip } from './SheetMusicStrip';
 
 interface PracticeViewProps {
   song: SongData;
   videoUrl: string | null; // null for built-in demo song
   settings: PracticeSettings;
   onUpdateSettings: (patch: Partial<PracticeSettings>) => void;
+  onUpdateSong: (updatedSong: SongData) => void;
   onBack: () => void;
   onRecalibrate?: () => void;
 }
@@ -61,6 +66,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   videoUrl,
   settings,
   onUpdateSettings,
+  onUpdateSong,
   onBack,
   onRecalibrate,
 }) => {
@@ -104,6 +110,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const [micLevel, setMicLevel] = useState(0);
   const [hasNoiseCalib, setHasNoiseCalib] = useState(false);
   const [showMicModal, setShowMicModal] = useState(false);
+  const [showHandEditor, setShowHandEditor] = useState(false);
   const [showMiniKeyboard, setShowMiniKeyboard] = useState(false);
   const [keyboardZoom, setKeyboardZoom] = useState(true);
   const [loopUi, setLoopUi] = useState<{ aIndex: number | null; bIndex: number | null; active: boolean }>({
@@ -700,6 +707,28 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         </div>
       )}
 
+      {settings.showSheetMusic && filteredEvents.length > 0 && (
+        <SheetMusicStrip
+          events={filteredEvents}
+          currentIndex={currentIndex}
+          isWaiting={isWaiting}
+          matchedMidis={matchedMidis}
+          handFilter={settings.handFilter}
+          onSelectEvent={(idx) => {
+            const ev = filteredEvents[idx];
+            if (!ev) return;
+            const h = getHandle();
+            h?.seek(Math.max(0, ev.time - 0.15));
+            eventIndexRef.current = idx;
+            waitingRef.current = false;
+            matchedSetRef.current = new Set();
+            setCurrentIndex(idx);
+            setIsWaiting(false);
+            setMatchedMidis(new Set());
+          }}
+        />
+      )}
+
       {/* Main Stage */}
       <main className="practice-stage">
         {videoUrl ? (
@@ -866,6 +895,28 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           )}
 
           <button
+            className={`btn btn-sm${settings.showSheetMusic ? ' pill-active' : ''}`}
+            onClick={() => onUpdateSettings({ showSheetMusic: !settings.showSheetMusic })}
+            title="Notenblatt oben ein-/ausblenden"
+          >
+            <Music size={15} />
+            Noten
+          </button>
+
+          <button
+            className="btn btn-sm"
+            onClick={() => {
+              getHandle()?.pause();
+              setIsPlaying(false);
+              setShowHandEditor(true);
+            }}
+            title="Linke/Rechte Hand manuell korrigieren & neu berechnen"
+          >
+            <Pencil size={14} />
+            Hände
+          </button>
+
+          <button
             className={`btn btn-sm${settings.waitModeEnabled ? ' pill-active-amber' : ''}`}
             onClick={() => {
               const next = !settings.waitModeEnabled;
@@ -911,6 +962,15 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           onCalibrateNoise={handleCalibrateNoise}
           onUpdateSettings={onUpdateSettings}
           onClose={() => setShowMicModal(false)}
+        />
+      )}
+
+      {showHandEditor && (
+        <HandEditorModal
+          song={song}
+          currentIndex={currentIndex}
+          onSave={(updated) => onUpdateSong(updated)}
+          onClose={() => setShowHandEditor(false)}
         />
       )}
     </div>

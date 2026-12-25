@@ -1051,3 +1051,141 @@ button {
   background: linear-gradient(90deg, var(--cyan), var(--emerald), var(--amber));
   transition: width 60ms linear;
 }
+
+/* Live Grand Staff Sheet Music Strip */
+.sheet-music-wrap {
+  flex-shrink: 0;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-sm);
+  padding: 2px 4px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.sheet-music-svg {
+  display: block;
+  width: 100%;
+  height: 102px;
+}
+
+@media (max-height: 540px) {
+  .sheet-music-svg {
+    height: 76px;
+  }
+}
+
+/* Hand Assignment Editor Modal */
+.hand-editor-modal {
+  max-width: 560px;
+}
+
+.hand-editor-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hand-editor-status {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--emerald-soft);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: var(--emerald);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.hand-editor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 48dvh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.hand-editor-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+.hand-editor-row.current {
+  border-color: var(--amber);
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.hand-editor-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 46px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hand-editor-idx {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.hand-editor-time {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+}
+
+.hand-editor-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+}
+
+.hand-note-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  transition: transform 80ms ease;
+}
+
+.hand-note-pill:active {
+  transform: scale(0.95);
+}
+
+.hand-note-pill.left {
+  background: var(--violet-soft);
+  border-color: rgba(167, 139, 250, 0.55);
+  color: #ddd6fe;
+}
+
+.hand-note-pill.right {
+  background: var(--cyan-soft);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #bae6fd;
+}
+
+.hand-note-pill.pinned {
+  box-shadow: 0 0 0 2px var(--amber);
+}
+
+.hand-tag {
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  font-size: 0.68rem;
+  font-weight: 800;
+  background: rgba(11, 15, 23, 0.55);
+}

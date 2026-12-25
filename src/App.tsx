@@ -159,6 +159,16 @@ export const App: React.FC = () => {
     setScreen('practice');
   };
 
+  const handleUpdateSong = async (updated: SongData) => {
+    setActiveSong(updated);
+    try {
+      await saveSong(updated);
+      await refreshSavedSongs();
+    } catch {
+      // Keep working in memory even if IndexedDB is unavailable.
+    }
+  };
+
   const handleDeleteSong = async (fingerprint: string) => {
     try {
       await deleteSong(fingerprint);
@@ -193,6 +203,7 @@ export const App: React.FC = () => {
         videoUrl={activeVideoUrl}
         settings={settings}
         onUpdateSettings={handleUpdateSettings}
+        onUpdateSong={handleUpdateSong}
         onBack={handleGoHome}
         onRecalibrate={activeVideoUrl ? () => setScreen('calibrate') : undefined}
       />

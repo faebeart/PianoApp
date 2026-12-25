@@ -59,6 +59,7 @@ export interface PracticeSettings {
   playbackRate: number;
   handFilter: HandFilter;
   waitModeEnabled: boolean;
+  showSheetMusic: boolean;
 }
 
 export interface KeyGeometry {

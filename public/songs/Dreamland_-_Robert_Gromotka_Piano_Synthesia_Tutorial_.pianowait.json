@@ -31,7 +31,7 @@
           "time": 2.6,
           "duration": 0.16,
           "hand": "left",
-          "color": "#529e77"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -44,28 +44,28 @@
           "time": 3,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5bae84"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 3,
           "duration": 0.08,
           "hand": "left",
-          "color": "#3b795b"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 3,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#56a57c"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 70,
           "time": 3,
           "duration": 0.16,
           "hand": "right",
-          "color": "#3c795e"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -78,7 +78,7 @@
           "time": 3.2,
           "duration": 0.16,
           "hand": "right",
-          "color": "#529f76"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -91,7 +91,7 @@
           "time": 3.4,
           "duration": 0.12,
           "hand": "right",
-          "color": "#46886a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -104,14 +104,14 @@
           "time": 3.8,
           "duration": 0.12,
           "hand": "left",
-          "color": "#4e946e"
+          "color": "#a78bfa"
         },
         {
           "midi": 65,
           "time": 3.8,
           "duration": 0.88,
           "hand": "right",
-          "color": "#5caa7f"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -124,14 +124,14 @@
           "time": 4.16,
           "duration": 0.08,
           "hand": "left",
-          "color": "#59a47c"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 4.16,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#54a67c"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -144,7 +144,7 @@
           "time": 4.52,
           "duration": 0.08,
           "hand": "left",
-          "color": "#519f76"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -157,7 +157,7 @@
           "time": 4.72,
           "duration": 0.2,
           "hand": "right",
-          "color": "#4e9671"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -170,14 +170,14 @@
           "time": 4.96,
           "duration": 0.08,
           "hand": "left",
-          "color": "#478266"
+          "color": "#a78bfa"
         },
         {
           "midi": 67,
           "time": 4.92,
           "duration": 1.24,
           "hand": "right",
-          "color": "#5eb084"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -190,21 +190,21 @@
           "time": 5.32,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5eb285"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 5.32,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4a8e6c"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 5.32,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#4b8e6f"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -217,21 +217,21 @@
           "time": 5.68,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5aac82"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 5.68,
           "duration": 0.08,
           "hand": "left",
-          "color": "#498d6e"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 5.68,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#458768"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -244,7 +244,7 @@
           "time": 6,
           "duration": 0.16,
           "hand": "left",
-          "color": "#559d76"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -256,22 +256,22 @@
           "midi": 55,
           "time": 6.4,
           "duration": 0.08,
-          "hand": "left",
-          "color": "#59a77c"
+          "hand": "right",
+          "color": "#38bdf8"
         },
         {
           "midi": 60,
           "time": 6.4,
           "duration": 0.08,
           "hand": "right",
-          "color": "#56a57b"
+          "color": "#38bdf8"
         },
         {
           "midi": 63,
           "time": 6.4,
           "duration": 0.08,
           "hand": "right",
-          "color": "#498a6b"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -284,7 +284,7 @@
           "time": 6.76,
           "duration": 0.08,
           "hand": "right",
-          "color": "#509573"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -297,7 +297,7 @@
           "time": 7.16,
           "duration": 0.12,
           "hand": "left",
-          "color": "#5cab80"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -310,28 +310,28 @@
           "time": 7.52,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5dac83"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 7.52,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4a8e6d"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 7.52,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#519e74"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 70,
           "time": 7.56,
           "duration": 0.2,
           "hand": "right",
-          "color": "#4a8b6c"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -344,7 +344,7 @@
           "time": 7.76,
           "duration": 0.16,
           "hand": "right",
-          "color": "#519c77"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -357,21 +357,21 @@
           "time": 7.92,
           "duration": 0.08,
           "hand": "left",
-          "color": "#46886a"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 7.92,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#54a379"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 70,
           "time": 7.92,
           "duration": 0.12,
           "hand": "right",
-          "color": "#49896a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -384,14 +384,14 @@
           "time": 8.32,
           "duration": 0.12,
           "hand": "left",
-          "color": "#529b76"
+          "color": "#a78bfa"
         },
         {
           "midi": 65,
           "time": 8.28,
           "duration": 0.4,
           "hand": "right",
-          "color": "#529f79"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -404,28 +404,28 @@
           "time": 8.64,
           "duration": 0.08,
           "hand": "left",
-          "color": "#549f75"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 8.64,
           "duration": 0.12,
           "hand": "left",
-          "color": "#5ca87f"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 8.68,
           "duration": 0.08,
           "hand": "right",
-          "color": "#59aa7d"
+          "color": "#38bdf8"
         },
         {
           "midi": 67,
           "time": 8.68,
           "duration": 0.08,
           "hand": "right",
-          "color": "#60b387"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -438,14 +438,14 @@
           "time": 9.24,
           "duration": 0.08,
           "hand": "right",
-          "color": "#55a078"
+          "color": "#38bdf8"
         },
         {
           "midi": 69,
           "time": 9.32,
           "duration": 0.08,
           "hand": "right",
-          "color": "#529f79"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -458,14 +458,14 @@
           "time": 9.4,
           "duration": 0.08,
           "hand": "left",
-          "color": "#447f60"
+          "color": "#a78bfa"
         },
         {
           "midi": 67,
           "time": 9.44,
           "duration": 1.88,
           "hand": "right",
-          "color": "#58a77e"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -478,14 +478,14 @@
           "time": 9.76,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4f9c73"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 9.76,
           "duration": 0.08,
           "hand": "left",
-          "color": "#428163"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -498,28 +498,28 @@
           "time": 10.16,
           "duration": 0.08,
           "hand": "left",
-          "color": "#204132"
+          "color": "#a78bfa"
         },
         {
           "midi": 55,
           "time": 10.16,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4f9b76"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 10.16,
           "duration": 0.08,
           "hand": "left",
-          "color": "#407d5e"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 10.16,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#4d8d6c"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -532,7 +532,7 @@
           "time": 10.52,
           "duration": 0.12,
           "hand": "left",
-          "color": "#4c9370"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -545,21 +545,21 @@
           "time": 10.88,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4e9973"
+          "color": "#a78bfa"
         },
         {
           "midi": 59,
           "time": 10.88,
           "duration": 0.08,
           "hand": "left",
-          "color": "#52a479"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 10.88,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#5bad83"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -572,21 +572,21 @@
           "time": 11.28,
           "duration": 0.08,
           "hand": "left",
-          "color": "#58a47b"
+          "color": "#a78bfa"
         },
         {
           "midi": 59,
           "time": 11.28,
           "duration": 0.08,
           "hand": "left",
-          "color": "#52a378"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 11.28,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#60b587"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -599,7 +599,7 @@
           "time": 11.64,
           "duration": 0.12,
           "hand": "left",
-          "color": "#559d76"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -612,28 +612,28 @@
           "time": 12,
           "duration": 0.12,
           "hand": "left",
-          "color": "#56a57c"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 12,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#4f9d75"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 12,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#468566"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 75,
           "time": 12,
           "duration": 0.24,
           "hand": "right",
-          "color": "#49886b"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -646,7 +646,7 @@
           "time": 12.24,
           "duration": 0.2,
           "hand": "right",
-          "color": "#55a47b"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -659,7 +659,7 @@
           "time": 12.44,
           "duration": 0.16,
           "hand": "right",
-          "color": "#539674"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -672,7 +672,7 @@
           "time": 12.6,
           "duration": 0.24,
           "hand": "right",
-          "color": "#529e76"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -685,14 +685,14 @@
           "time": 12.8,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5ea081"
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 12.84,
           "duration": 0.88,
           "hand": "right",
-          "color": "#56a079"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -705,21 +705,21 @@
           "time": 13.16,
           "duration": 0.08,
           "hand": "left",
-          "color": "#529f76"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 13.16,
           "duration": 0.08,
           "hand": "left",
-          "color": "#539a77"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 13.16,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#55a479"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -732,21 +732,21 @@
           "time": 13.52,
           "duration": 0.08,
           "hand": "left",
-          "color": "#55a379"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 13.52,
           "duration": 0.08,
           "hand": "left",
-          "color": "#49866b"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 13.52,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#59a67b"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -759,7 +759,7 @@
           "time": 13.72,
           "duration": 0.2,
           "hand": "right",
-          "color": "#529c73"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -772,7 +772,7 @@
           "time": 13.92,
           "duration": 0.12,
           "hand": "left",
-          "color": "#428264"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -785,7 +785,7 @@
           "time": 14.04,
           "duration": 1.2,
           "hand": "right",
-          "color": "#539f75"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -798,21 +798,21 @@
           "time": 14.24,
           "duration": 0.12,
           "hand": "left",
-          "color": "#5aa77d"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 14.32,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#54a77b"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 14.28,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#4a8c6b"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -825,14 +825,14 @@
           "time": 14.64,
           "duration": 0.08,
           "hand": "left",
-          "color": "#509d75"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 14.64,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#50a177"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -845,7 +845,7 @@
           "time": 15.04,
           "duration": 0.08,
           "hand": "left",
-          "color": "#478c6c"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -857,15 +857,15 @@
           "midi": 58,
           "time": 15.44,
           "duration": 0.08,
-          "hand": "left",
-          "color": "#4a8c6e"
+          "hand": "right",
+          "color": "#38bdf8"
         },
         {
           "midi": 62,
           "time": 15.44,
           "duration": 0.08,
           "hand": "right",
-          "color": "#56a379"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -878,7 +878,7 @@
           "time": 16.16,
           "duration": 0.16,
           "hand": "left",
-          "color": "#5ca77f"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -891,35 +891,35 @@
           "time": 16.52,
           "duration": 0.12,
           "hand": "left",
-          "color": "#234133"
+          "color": "#a78bfa"
         },
         {
           "midi": 55,
           "time": 16.52,
           "duration": 0.12,
           "hand": "left",
-          "color": "#49956f"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 16.52,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#59ab83"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 16.52,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#4e876b"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 75,
           "time": 16.56,
           "duration": 0.2,
           "hand": "right",
-          "color": "#478869"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -932,7 +932,7 @@
           "time": 16.72,
           "duration": 0.2,
           "hand": "right",
-          "color": "#4b956d"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -944,15 +944,15 @@
           "midi": 63,
           "time": 16.92,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#478265"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 75,
           "time": 16.92,
           "duration": 0.16,
           "hand": "right",
-          "color": "#408265"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -965,7 +965,7 @@
           "time": 17.08,
           "duration": 0.24,
           "hand": "right",
-          "color": "#4f9871"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -978,14 +978,14 @@
           "time": 17.28,
           "duration": 0.16,
           "hand": "left",
-          "color": "#478569"
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 17.36,
           "duration": 0.36,
           "hand": "right",
-          "color": "#58a67d"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -998,35 +998,35 @@
           "time": 17.64,
           "duration": 0.16,
           "hand": "left",
-          "color": "#274331"
+          "color": "#a78bfa"
         },
         {
           "midi": 55,
           "time": 17.64,
           "duration": 0.16,
           "hand": "left",
-          "color": "#5aa87f"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 17.64,
           "duration": 0.16,
           "hand": "left",
-          "color": "#468a68"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 17.68,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#54a27a"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 75,
           "time": 17.72,
           "duration": 0.52,
           "hand": "right",
-          "color": "#468768"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1039,28 +1039,28 @@
           "time": 18,
           "duration": 0.12,
           "hand": "left",
-          "color": "#254331"
+          "color": "#a78bfa"
         },
         {
           "midi": 55,
           "time": 18,
           "duration": 0.12,
           "hand": "left",
-          "color": "#5baa83"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 18,
           "duration": 0.12,
           "hand": "left",
-          "color": "#47886b"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 18,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#4a9771"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -1073,7 +1073,7 @@
           "time": 18.24,
           "duration": 0.2,
           "hand": "right",
-          "color": "#4a926d"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1086,7 +1086,7 @@
           "time": 18.4,
           "duration": 0.12,
           "hand": "left",
-          "color": "#4e9872"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -1099,7 +1099,7 @@
           "time": 18.52,
           "duration": 2.08,
           "hand": "right",
-          "color": "#60ad87"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1111,8 +1111,8 @@
           "midi": 60,
           "time": 18.8,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#5cb184"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -1124,8 +1124,8 @@
           "midi": 60,
           "time": 19.16,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#59a47c"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -1138,7 +1138,7 @@
           "time": 19.52,
           "duration": 0.12,
           "hand": "left",
-          "color": "#65b38f"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -1151,21 +1151,21 @@
           "time": 19.92,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5cab87"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 19.88,
           "duration": 0.12,
           "hand": "left",
-          "color": "#509f7b"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 19.88,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#5ca97e"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -1178,21 +1178,21 @@
           "time": 20.28,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5eac89"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 20.28,
           "duration": 0.08,
           "hand": "left",
-          "color": "#54a678"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 20.28,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#5ba77d"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -1205,7 +1205,7 @@
           "time": 20.68,
           "duration": 0.16,
           "hand": "left",
-          "color": "#519f78"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -1218,28 +1218,28 @@
           "time": 21.04,
           "duration": 0.12,
           "hand": "left",
-          "color": "#53a17a"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 21.04,
           "duration": 0.12,
           "hand": "left",
-          "color": "#458968"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 21.08,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#509e76"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 70,
           "time": 21.04,
           "duration": 0.4,
           "hand": "right",
-          "color": "#509172"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1252,21 +1252,21 @@
           "time": 21.44,
           "duration": 0.08,
           "hand": "left",
-          "color": "#53a177"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 21.44,
           "duration": 0.08,
           "hand": "left",
-          "color": "#529575"
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 21.44,
           "duration": 0.44,
           "hand": "right",
-          "color": "#55a179"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1279,14 +1279,14 @@
           "time": 21.8,
           "duration": 0.16,
           "hand": "left",
-          "color": "#4c9570"
+          "color": "#a78bfa"
         },
         {
           "midi": 72,
           "time": 21.84,
           "duration": 0.44,
           "hand": "right",
-          "color": "#5dab82"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1299,7 +1299,7 @@
           "time": 22.24,
           "duration": 0.56,
           "hand": "right",
-          "color": "#4c8f6f"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1312,21 +1312,21 @@
           "time": 22.56,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4f9f7a"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 22.52,
           "duration": 0.08,
           "hand": "left",
-          "color": "#57a37e"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 22.56,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#4f9b73"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -1339,7 +1339,7 @@
           "time": 22.76,
           "duration": 0.24,
           "hand": "right",
-          "color": "#4d9c70"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1352,14 +1352,14 @@
           "time": 22.92,
           "duration": 0.12,
           "hand": "left",
-          "color": "#437a5e"
+          "color": "#a78bfa"
         },
         {
           "midi": 67,
           "time": 23,
           "duration": 1.08,
           "hand": "right",
-          "color": "#60b186"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1372,21 +1372,21 @@
           "time": 23.28,
           "duration": 0.08,
           "hand": "left",
-          "color": "#57a47b"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 23.28,
           "duration": 0.08,
           "hand": "left",
-          "color": "#478a6a"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 23.28,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#3c7258"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -1399,7 +1399,7 @@
           "time": 24,
           "duration": 0.2,
           "hand": "left",
-          "color": "#4a8d6b"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -1411,22 +1411,22 @@
           "midi": 55,
           "time": 24.44,
           "duration": 0.08,
-          "hand": "left",
-          "color": "#56a27a"
+          "hand": "right",
+          "color": "#38bdf8"
         },
         {
           "midi": 60,
           "time": 24.44,
           "duration": 0.08,
           "hand": "right",
-          "color": "#5dab83"
+          "color": "#38bdf8"
         },
         {
           "midi": 63,
           "time": 24.44,
           "duration": 0.08,
           "hand": "right",
-          "color": "#417d5f"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1439,7 +1439,7 @@
           "time": 25.2,
           "duration": 0.12,
           "hand": "left",
-          "color": "#519972"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -1452,35 +1452,35 @@
           "time": 25.56,
           "duration": 0.12,
           "hand": "left",
-          "color": "#1e4130"
+          "color": "#a78bfa"
         },
         {
           "midi": 55,
           "time": 25.56,
           "duration": 0.12,
           "hand": "left",
-          "color": "#59a77e"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 25.56,
           "duration": 0.12,
           "hand": "left",
-          "color": "#468265"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 25.6,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#5cae83"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 25.6,
           "duration": 0.36,
           "hand": "right",
-          "color": "#5ba87d"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1492,15 +1492,15 @@
           "midi": 62,
           "time": 25.96,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#60b186"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 79,
           "time": 25.96,
           "duration": 0.4,
           "hand": "right",
-          "color": "#5dad83"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1513,14 +1513,14 @@
           "time": 26.32,
           "duration": 0.12,
           "hand": "left",
-          "color": "#68b98e"
+          "color": "#a78bfa"
         },
         {
           "midi": 78,
           "time": 26.32,
           "duration": 0.44,
           "hand": "right",
-          "color": "#488769"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1533,28 +1533,28 @@
           "time": 26.68,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5ca883"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 26.68,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5dae83"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 26.72,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#55a77b"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 26.72,
           "duration": 0.56,
           "hand": "right",
-          "color": "#59ac81"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1567,14 +1567,14 @@
           "time": 27.04,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5aae81"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 27.04,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#509d74"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -1587,7 +1587,7 @@
           "time": 27.24,
           "duration": 0.24,
           "hand": "right",
-          "color": "#5fad82"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1600,14 +1600,14 @@
           "time": 27.44,
           "duration": 0.12,
           "hand": "left",
-          "color": "#407d62"
+          "color": "#a78bfa"
         },
         {
           "midi": 70,
           "time": 27.48,
           "duration": 2.28,
           "hand": "right",
-          "color": "#4b8c6d"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1620,14 +1620,14 @@
           "time": 27.8,
           "duration": 0.08,
           "hand": "left",
-          "color": "#57a67e"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 27.8,
           "duration": 0.08,
           "hand": "left",
-          "color": "#438163"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -1640,21 +1640,21 @@
           "time": 28.16,
           "duration": 0.08,
           "hand": "left",
-          "color": "#223f32"
+          "color": "#a78bfa"
         },
         {
           "midi": 55,
           "time": 28.16,
           "duration": 0.08,
           "hand": "left",
-          "color": "#52a47c"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 28.16,
           "duration": 0.08,
           "hand": "left",
-          "color": "#437f64"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -1667,7 +1667,7 @@
           "time": 28.56,
           "duration": 0.08,
           "hand": "left",
-          "color": "#549e78"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -1680,21 +1680,21 @@
           "time": 28.92,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5ead84"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 28.92,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#60b789"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 28.92,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#478467"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -1707,21 +1707,21 @@
           "time": 29.32,
           "duration": 0.08,
           "hand": "left",
-          "color": "#539f79"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 29.28,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#60b286"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 29.32,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#468266"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -1734,14 +1734,14 @@
           "time": 29.68,
           "duration": 0.16,
           "hand": "left",
-          "color": "#1f4834"
+          "color": "#a78bfa"
         },
         {
           "midi": 43,
           "time": 29.68,
           "duration": 0.16,
           "hand": "left",
-          "color": "#4c936e"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -1754,28 +1754,28 @@
           "time": 30.08,
           "duration": 0.12,
           "hand": "left",
-          "color": "#519f76"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 30.08,
           "duration": 0.12,
           "hand": "left",
-          "color": "#3e7d5e"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 30.08,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#509c74"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 70,
           "time": 30.08,
           "duration": 0.44,
           "hand": "right",
-          "color": "#3f7d5f"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1787,15 +1787,15 @@
           "midi": 62,
           "time": 30.44,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#54a37a"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 30.44,
           "duration": 0.44,
           "hand": "right",
-          "color": "#5baa7f"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1808,14 +1808,14 @@
           "time": 30.84,
           "duration": 0.08,
           "hand": "left",
-          "color": "#519b75"
+          "color": "#a78bfa"
         },
         {
           "midi": 72,
           "time": 30.8,
           "duration": 0.44,
           "hand": "right",
-          "color": "#62af84"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1828,28 +1828,28 @@
           "time": 31.16,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5ba784"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 31.16,
           "duration": 0.08,
           "hand": "left",
-          "color": "#58a57e"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 31.2,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#53a075"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 70,
           "time": 31.2,
           "duration": 0.6,
           "hand": "right",
-          "color": "#458567"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1862,14 +1862,14 @@
           "time": 31.52,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5aad81"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 31.52,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#4f9b75"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -1882,7 +1882,7 @@
           "time": 31.72,
           "duration": 0.16,
           "hand": "right",
-          "color": "#5eaa82"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1895,14 +1895,14 @@
           "time": 31.88,
           "duration": 0.16,
           "hand": "left",
-          "color": "#477e63"
+          "color": "#a78bfa"
         },
         {
           "midi": 67,
           "time": 31.92,
           "duration": 0.36,
           "hand": "right",
-          "color": "#509d74"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1915,28 +1915,28 @@
           "time": 32.28,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4d9a70"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 32.28,
           "duration": 0.08,
           "hand": "left",
-          "color": "#458366"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 32.28,
           "duration": 0.08,
           "hand": "right",
-          "color": "#48896c"
+          "color": "#38bdf8"
         },
         {
           "midi": 69,
           "time": 32.24,
           "duration": 0.4,
           "hand": "right",
-          "color": "#56a37c"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1949,14 +1949,14 @@
           "time": 32.68,
           "duration": 0.08,
           "hand": "right",
-          "color": "#4e9174"
+          "color": "#38bdf8"
         },
         {
           "midi": 70,
           "time": 32.64,
           "duration": 0.4,
           "hand": "right",
-          "color": "#448669"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1969,14 +1969,14 @@
           "time": 33.04,
           "duration": 0.08,
           "hand": "left",
-          "color": "#488e6d"
+          "color": "#a78bfa"
         },
         {
           "midi": 75,
           "time": 33.04,
           "duration": 0.4,
           "hand": "right",
-          "color": "#4e9275"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -1989,7 +1989,7 @@
           "time": 33.44,
           "duration": 0.08,
           "hand": "right",
-          "color": "#57a579"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2002,7 +2002,7 @@
           "time": 33.96,
           "duration": 0.2,
           "hand": "right",
-          "color": "#478c6a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2015,21 +2015,21 @@
           "time": 34.2,
           "duration": 0.08,
           "hand": "left",
-          "color": "#244735"
+          "color": "#a78bfa"
         },
         {
           "midi": 43,
           "time": 34.2,
           "duration": 0.08,
           "hand": "left",
-          "color": "#59a57c"
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 34.2,
           "duration": 0.36,
           "hand": "right",
-          "color": "#519b73"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2042,28 +2042,28 @@
           "time": 34.56,
           "duration": 0.08,
           "hand": "left",
-          "color": "#55a37b"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 34.56,
           "duration": 0.08,
           "hand": "left",
-          "color": "#417e60"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 34.56,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#55a57c"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 70,
           "time": 34.56,
           "duration": 0.56,
           "hand": "right",
-          "color": "#458367"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2076,14 +2076,14 @@
           "time": 34.88,
           "duration": 0.08,
           "hand": "left",
-          "color": "#53a079"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 34.88,
           "duration": 0.08,
           "hand": "left",
-          "color": "#458464"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -2096,7 +2096,7 @@
           "time": 35.12,
           "duration": 0.16,
           "hand": "right",
-          "color": "#509a72"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2109,14 +2109,14 @@
           "time": 35.28,
           "duration": 0.16,
           "hand": "left",
-          "color": "#549c77"
+          "color": "#a78bfa"
         },
         {
           "midi": 66,
           "time": 35.32,
           "duration": 0.4,
           "hand": "right",
-          "color": "#4f9470"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2129,28 +2129,28 @@
           "time": 35.68,
           "duration": 0.08,
           "hand": "left",
-          "color": "#61ae8c"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 35.68,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5cb186"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 35.68,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#509f78"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 69,
           "time": 35.68,
           "duration": 0.6,
           "hand": "right",
-          "color": "#5aac80"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2163,21 +2163,21 @@
           "time": 36,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5ea988"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 36,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5cae84"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 36,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#519b76"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -2190,7 +2190,7 @@
           "time": 36.24,
           "duration": 0.24,
           "hand": "right",
-          "color": "#4b936e"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2203,14 +2203,14 @@
           "time": 36.44,
           "duration": 0.12,
           "hand": "left",
-          "color": "#498e67"
+          "color": "#a78bfa"
         },
         {
           "midi": 67,
           "time": 36.48,
           "duration": 1.44,
           "hand": "right",
-          "color": "#5ca67e"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2223,7 +2223,7 @@
           "time": 36.76,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4e9971"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -2236,21 +2236,21 @@
           "time": 37.12,
           "duration": 0.12,
           "hand": "left",
-          "color": "#52a078"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 37.12,
           "duration": 0.08,
           "hand": "left",
-          "color": "#448367"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 37.16,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#5aab80"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -2263,7 +2263,7 @@
           "time": 37.56,
           "duration": 0.12,
           "hand": "left",
-          "color": "#4e9671"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -2276,7 +2276,7 @@
           "time": 38,
           "duration": 0.08,
           "hand": "left",
-          "color": "#58aa81"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -2289,7 +2289,7 @@
           "time": 38.4,
           "duration": 0.08,
           "hand": "left",
-          "color": "#529d7b"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -2302,7 +2302,7 @@
           "time": 38.64,
           "duration": 0.2,
           "hand": "right",
-          "color": "#428465"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2315,14 +2315,14 @@
           "time": 38.84,
           "duration": 0.16,
           "hand": "left",
-          "color": "#5fb087"
+          "color": "#a78bfa"
         },
         {
           "midi": 79,
           "time": 38.84,
           "duration": 0.2,
           "hand": "right",
-          "color": "#62b286"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2335,7 +2335,7 @@
           "time": 39.04,
           "duration": 0.2,
           "hand": "right",
-          "color": "#57a577"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2348,14 +2348,14 @@
           "time": 39.2,
           "duration": 0.08,
           "hand": "right",
-          "color": "#61b78a"
+          "color": "#38bdf8"
         },
         {
           "midi": 70,
           "time": 39.24,
           "duration": 0.16,
           "hand": "right",
-          "color": "#428467"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2368,7 +2368,7 @@
           "time": 39.4,
           "duration": 0.12,
           "hand": "right",
-          "color": "#519c73"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2381,7 +2381,7 @@
           "time": 39.56,
           "duration": 0.16,
           "hand": "right",
-          "color": "#5ba77b"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2394,7 +2394,7 @@
           "time": 39.76,
           "duration": 0.2,
           "hand": "right",
-          "color": "#529a75"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2407,14 +2407,14 @@
           "time": 39.96,
           "duration": 0.12,
           "hand": "left",
-          "color": "#4d9671"
+          "color": "#a78bfa"
         },
         {
           "midi": 81,
           "time": 39.96,
           "duration": 0.2,
           "hand": "right",
-          "color": "#539f78"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2427,28 +2427,28 @@
           "time": 40.32,
           "duration": 0.08,
           "hand": "left",
-          "color": "#64ae8c"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 40.32,
           "duration": 0.12,
           "hand": "left",
-          "color": "#59af84"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 40.32,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#4f9c73"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 40.32,
           "duration": 0.24,
           "hand": "right",
-          "color": "#509b73"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2461,7 +2461,7 @@
           "time": 40.52,
           "duration": 0.12,
           "hand": "right",
-          "color": "#61b087"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2474,28 +2474,28 @@
           "time": 40.68,
           "duration": 0.08,
           "hand": "left",
-          "color": "#60b18c"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 40.68,
           "duration": 0.08,
           "hand": "left",
-          "color": "#69bf90"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 40.72,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#509e75"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 69,
           "time": 40.72,
           "duration": 0.12,
           "hand": "right",
-          "color": "#68b689"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2508,7 +2508,7 @@
           "time": 40.84,
           "duration": 0.24,
           "hand": "right",
-          "color": "#4e9873"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2521,14 +2521,14 @@
           "time": 41.08,
           "duration": 0.16,
           "hand": "left",
-          "color": "#48906e"
+          "color": "#a78bfa"
         },
         {
           "midi": 82,
           "time": 41.12,
           "duration": 0.16,
           "hand": "right",
-          "color": "#4b8b6b"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2541,7 +2541,7 @@
           "time": 41.28,
           "duration": 0.16,
           "hand": "right",
-          "color": "#3f765c"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2554,28 +2554,28 @@
           "time": 41.44,
           "duration": 0.12,
           "hand": "left",
-          "color": "#57a37b"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 41.44,
           "duration": 0.16,
           "hand": "left",
-          "color": "#3c765b"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 41.48,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#509777"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 41.48,
           "duration": 0.16,
           "hand": "right",
-          "color": "#4e9570"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2588,7 +2588,7 @@
           "time": 41.64,
           "duration": 0.08,
           "hand": "right",
-          "color": "#45896a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2601,7 +2601,7 @@
           "time": 41.84,
           "duration": 0.12,
           "hand": "right",
-          "color": "#49926f"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2614,7 +2614,7 @@
           "time": 42,
           "duration": 0.24,
           "hand": "right",
-          "color": "#5ea482"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2627,14 +2627,14 @@
           "time": 42.2,
           "duration": 0.2,
           "hand": "left",
-          "color": "#539b74"
+          "color": "#a78bfa"
         },
         {
           "midi": 77,
           "time": 42.24,
           "duration": 0.2,
           "hand": "right",
-          "color": "#59a57c"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2647,7 +2647,7 @@
           "time": 42.44,
           "duration": 0.16,
           "hand": "right",
-          "color": "#57a37b"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2660,28 +2660,28 @@
           "time": 42.56,
           "duration": 0.08,
           "hand": "left",
-          "color": "#55a07a"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 42.56,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#57a87d"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 42.56,
           "duration": 0.08,
           "hand": "right",
-          "color": "#538e71"
+          "color": "#38bdf8"
         },
         {
           "midi": 72,
           "time": 42.6,
           "duration": 0.24,
           "hand": "right",
-          "color": "#579f7a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2694,7 +2694,7 @@
           "time": 42.8,
           "duration": 0.12,
           "hand": "right",
-          "color": "#4b8f72"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2707,28 +2707,28 @@
           "time": 42.92,
           "duration": 0.08,
           "hand": "left",
-          "color": "#59a67e"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 42.92,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#5cab82"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 42.92,
           "duration": 0.08,
           "hand": "right",
-          "color": "#488567"
+          "color": "#38bdf8"
         },
         {
           "midi": 67,
           "time": 43,
           "duration": 0.12,
           "hand": "right",
-          "color": "#57a57c"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2741,7 +2741,7 @@
           "time": 43.16,
           "duration": 0.24,
           "hand": "right",
-          "color": "#65b087"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2754,14 +2754,14 @@
           "time": 43.36,
           "duration": 0.2,
           "hand": "left",
-          "color": "#4e9571"
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 43.4,
           "duration": 0.12,
           "hand": "right",
-          "color": "#529c74"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2774,7 +2774,7 @@
           "time": 43.56,
           "duration": 0.16,
           "hand": "right",
-          "color": "#3e755e"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2787,21 +2787,21 @@
           "time": 43.68,
           "duration": 0.12,
           "hand": "left",
-          "color": "#3b7a5e"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 43.72,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#549f77"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 72,
           "time": 43.72,
           "duration": 0.2,
           "hand": "right",
-          "color": "#5da67f"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2814,7 +2814,7 @@
           "time": 43.92,
           "duration": 0.16,
           "hand": "right",
-          "color": "#55a078"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2827,14 +2827,14 @@
           "time": 44.08,
           "duration": 0.08,
           "hand": "left",
-          "color": "#3b7e60"
+          "color": "#a78bfa"
         },
         {
           "midi": 77,
           "time": 44.08,
           "duration": 0.16,
           "hand": "right",
-          "color": "#63b088"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2847,7 +2847,7 @@
           "time": 44.24,
           "duration": 0.24,
           "hand": "right",
-          "color": "#438167"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2860,14 +2860,14 @@
           "time": 44.44,
           "duration": 0.2,
           "hand": "left",
-          "color": "#5dab80"
+          "color": "#a78bfa"
         },
         {
           "midi": 69,
           "time": 44.48,
           "duration": 0.24,
           "hand": "right",
-          "color": "#5fb083"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2880,7 +2880,7 @@
           "time": 44.68,
           "duration": 0.2,
           "hand": "right",
-          "color": "#58a57c"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2893,28 +2893,28 @@
           "time": 44.84,
           "duration": 0.12,
           "hand": "left",
-          "color": "#539c73"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 44.84,
           "duration": 0.12,
           "hand": "left",
-          "color": "#66bd8c"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 44.84,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#57a77b"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 44.84,
           "duration": 0.2,
           "hand": "right",
-          "color": "#5aa880"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2927,7 +2927,7 @@
           "time": 45.04,
           "duration": 0.16,
           "hand": "right",
-          "color": "#64b286"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2940,28 +2940,28 @@
           "time": 45.16,
           "duration": 0.08,
           "hand": "left",
-          "color": "#569f78"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 45.16,
           "duration": 0.08,
           "hand": "left",
-          "color": "#62ba8d"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 45.16,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#53a47a"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 79,
           "time": 45.24,
           "duration": 0.16,
           "hand": "right",
-          "color": "#519b73"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2974,7 +2974,7 @@
           "time": 45.4,
           "duration": 0.12,
           "hand": "right",
-          "color": "#59a67e"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -2987,14 +2987,14 @@
           "time": 45.52,
           "duration": 0.24,
           "hand": "left",
-          "color": "#428664"
+          "color": "#a78bfa"
         },
         {
           "midi": 67,
           "time": 45.6,
           "duration": 0.24,
           "hand": "right",
-          "color": "#529c76"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3007,7 +3007,7 @@
           "time": 45.8,
           "duration": 0.16,
           "hand": "right",
-          "color": "#549d75"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3020,28 +3020,28 @@
           "time": 45.96,
           "duration": 0.08,
           "hand": "left",
-          "color": "#58a981"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 45.92,
           "duration": 0.12,
           "hand": "left",
-          "color": "#468566"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 45.96,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#4b9072"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 45.96,
           "duration": 0.16,
           "hand": "right",
-          "color": "#519b73"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3054,7 +3054,7 @@
           "time": 46.16,
           "duration": 0.08,
           "hand": "right",
-          "color": "#549e77"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3067,21 +3067,21 @@
           "time": 46.32,
           "duration": 0.08,
           "hand": "left",
-          "color": "#57a67c"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 46.28,
           "duration": 0.08,
           "hand": "left",
-          "color": "#468467"
+          "color": "#a78bfa"
         },
         {
           "midi": 79,
           "time": 46.36,
           "duration": 0.16,
           "hand": "right",
-          "color": "#559d77"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3094,7 +3094,7 @@
           "time": 46.52,
           "duration": 0.2,
           "hand": "right",
-          "color": "#488f6d"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3107,14 +3107,14 @@
           "time": 46.68,
           "duration": 0.16,
           "hand": "left",
-          "color": "#5ea882"
+          "color": "#a78bfa"
         },
         {
           "midi": 75,
           "time": 46.76,
           "duration": 0.16,
           "hand": "right",
-          "color": "#468867"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3127,7 +3127,7 @@
           "time": 46.92,
           "duration": 0.16,
           "hand": "right",
-          "color": "#519d76"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3140,28 +3140,28 @@
           "time": 47.08,
           "duration": 0.08,
           "hand": "left",
-          "color": "#53a079"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 47.08,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#58a67f"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 47.08,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#4c8b6a"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 79,
           "time": 47.12,
           "duration": 0.16,
           "hand": "right",
-          "color": "#519e73"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3174,7 +3174,7 @@
           "time": 47.28,
           "duration": 0.2,
           "hand": "right",
-          "color": "#4e9570"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3187,7 +3187,7 @@
           "time": 47.64,
           "duration": 0.08,
           "hand": "right",
-          "color": "#539d76"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3200,14 +3200,14 @@
           "time": 47.84,
           "duration": 0.16,
           "hand": "left",
-          "color": "#529c76"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 47.8,
           "duration": 0.2,
-          "hand": "right",
-          "color": "#438063"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -3220,7 +3220,7 @@
           "time": 47.92,
           "duration": 0.08,
           "hand": "right",
-          "color": "#4e9a74"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3233,7 +3233,7 @@
           "time": 48.08,
           "duration": 0.16,
           "hand": "right",
-          "color": "#5ea87e"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3246,21 +3246,21 @@
           "time": 48.2,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4a8b6d"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 48.2,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#53a076"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 70,
           "time": 48.24,
           "duration": 0.2,
           "hand": "right",
-          "color": "#4c8a6d"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3273,7 +3273,7 @@
           "time": 48.44,
           "duration": 0.08,
           "hand": "right",
-          "color": "#519d79"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3286,21 +3286,21 @@
           "time": 48.56,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4e9071"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 48.56,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#58a77c"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 69,
           "time": 48.6,
           "duration": 0.16,
           "hand": "right",
-          "color": "#57a179"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3313,7 +3313,7 @@
           "time": 48.8,
           "duration": 0.16,
           "hand": "right",
-          "color": "#4f9b73"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3326,14 +3326,14 @@
           "time": 48.92,
           "duration": 0.12,
           "hand": "left",
-          "color": "#4e9872"
+          "color": "#a78bfa"
         },
         {
           "midi": 81,
           "time": 48.96,
           "duration": 0.16,
           "hand": "right",
-          "color": "#529c75"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3346,7 +3346,7 @@
           "time": 49.16,
           "duration": 0.16,
           "hand": "right",
-          "color": "#58a079"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3359,28 +3359,28 @@
           "time": 49.32,
           "duration": 0.08,
           "hand": "left",
-          "color": "#519c79"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 49.32,
           "duration": 0.12,
           "hand": "left",
-          "color": "#5bb285"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 49.32,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#4f9c72"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 49.32,
           "duration": 0.16,
           "hand": "right",
-          "color": "#4e9a74"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3393,7 +3393,7 @@
           "time": 49.48,
           "duration": 0.16,
           "hand": "right",
-          "color": "#5aa980"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3406,28 +3406,28 @@
           "time": 49.64,
           "duration": 0.08,
           "hand": "left",
-          "color": "#59aa85"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 49.68,
           "duration": 0.08,
           "hand": "left",
-          "color": "#62b88e"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 49.68,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#58a67e"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 69,
           "time": 49.68,
           "duration": 0.16,
           "hand": "right",
-          "color": "#61ab83"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3440,7 +3440,7 @@
           "time": 49.84,
           "duration": 0.2,
           "hand": "right",
-          "color": "#55a27c"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3453,14 +3453,14 @@
           "time": 50.04,
           "duration": 0.2,
           "hand": "left",
-          "color": "#468565"
+          "color": "#a78bfa"
         },
         {
           "midi": 82,
           "time": 50.08,
           "duration": 0.16,
           "hand": "right",
-          "color": "#549c7c"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3473,7 +3473,7 @@
           "time": 50.24,
           "duration": 0.16,
           "hand": "right",
-          "color": "#49886b"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3486,28 +3486,28 @@
           "time": 50.44,
           "duration": 0.08,
           "hand": "left",
-          "color": "#58a77e"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 50.44,
           "duration": 0.08,
           "hand": "left",
-          "color": "#488766"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 50.44,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#4d8d6f"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 50.44,
           "duration": 0.2,
           "hand": "right",
-          "color": "#59a57d"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3520,7 +3520,7 @@
           "time": 50.84,
           "duration": 0.16,
           "hand": "right",
-          "color": "#56a37b"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3533,7 +3533,7 @@
           "time": 51,
           "duration": 0.24,
           "hand": "right",
-          "color": "#3f7d60"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3546,14 +3546,14 @@
           "time": 51.24,
           "duration": 0.16,
           "hand": "left",
-          "color": "#559e76"
+          "color": "#a78bfa"
         },
         {
           "midi": 77,
           "time": 51.2,
           "duration": 0.32,
           "hand": "right",
-          "color": "#54a078"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3565,8 +3565,8 @@
           "midi": 67,
           "time": 51.4,
           "duration": 0.16,
-          "hand": "right",
-          "color": "#529d78"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -3579,14 +3579,14 @@
           "time": 51.56,
           "duration": 0.08,
           "hand": "right",
-          "color": "#488567"
+          "color": "#38bdf8"
         },
         {
           "midi": 72,
           "time": 51.6,
           "duration": 0.2,
           "hand": "right",
-          "color": "#4c9670"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3599,7 +3599,7 @@
           "time": 51.8,
           "duration": 0.32,
           "hand": "right",
-          "color": "#468665"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3612,28 +3612,28 @@
           "time": 51.92,
           "duration": 0.08,
           "hand": "left",
-          "color": "#65b28a"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 51.96,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#549e76"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 51.92,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#438163"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 67,
           "time": 52,
           "duration": 0.08,
           "hand": "right",
-          "color": "#60b186"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3646,7 +3646,7 @@
           "time": 52.16,
           "duration": 0.16,
           "hand": "right",
-          "color": "#4e926e"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3659,14 +3659,14 @@
           "time": 52.32,
           "duration": 0.24,
           "hand": "left",
-          "color": "#529a75"
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 52.32,
           "duration": 0.16,
           "hand": "right",
-          "color": "#55a179"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3679,7 +3679,7 @@
           "time": 52.52,
           "duration": 0.2,
           "hand": "right",
-          "color": "#427e62"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3692,21 +3692,21 @@
           "time": 52.72,
           "duration": 0.12,
           "hand": "left",
-          "color": "#3b785c"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 52.72,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#55a47b"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 72,
           "time": 52.72,
           "duration": 0.2,
           "hand": "right",
-          "color": "#4f9874"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3719,7 +3719,7 @@
           "time": 52.92,
           "duration": 0.2,
           "hand": "right",
-          "color": "#56a179"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3732,14 +3732,14 @@
           "time": 53.08,
           "duration": 0.08,
           "hand": "left",
-          "color": "#37795b"
+          "color": "#a78bfa"
         },
         {
           "midi": 77,
           "time": 53.12,
           "duration": 0.2,
           "hand": "right",
-          "color": "#4a926d"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3752,7 +3752,7 @@
           "time": 53.32,
           "duration": 0.2,
           "hand": "right",
-          "color": "#529b7b"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3765,14 +3765,14 @@
           "time": 53.44,
           "duration": 0.2,
           "hand": "left",
-          "color": "#58a47a"
+          "color": "#a78bfa"
         },
         {
           "midi": 69,
           "time": 53.52,
           "duration": 0.16,
           "hand": "right",
-          "color": "#509971"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3785,7 +3785,7 @@
           "time": 53.68,
           "duration": 0.2,
           "hand": "right",
-          "color": "#48906b"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3798,28 +3798,28 @@
           "time": 53.84,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4c946d"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 53.84,
           "duration": 0.08,
           "hand": "left",
-          "color": "#54a37a"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 53.84,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#52a178"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 53.88,
           "duration": 0.12,
           "hand": "right",
-          "color": "#519c74"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3832,7 +3832,7 @@
           "time": 54,
           "duration": 0.24,
           "hand": "right",
-          "color": "#4c9472"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3845,14 +3845,14 @@
           "time": 54.2,
           "duration": 0.08,
           "hand": "left",
-          "color": "#51a077"
+          "color": "#a78bfa"
         },
         {
           "midi": 79,
           "time": 54.24,
           "duration": 0.16,
           "hand": "right",
-          "color": "#57a477"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3865,7 +3865,7 @@
           "time": 54.44,
           "duration": 0.16,
           "hand": "right",
-          "color": "#59a67d"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3878,14 +3878,14 @@
           "time": 54.6,
           "duration": 0.16,
           "hand": "left",
-          "color": "#4b8f6d"
+          "color": "#a78bfa"
         },
         {
           "midi": 67,
           "time": 54.6,
           "duration": 0.2,
           "hand": "right",
-          "color": "#56a078"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3898,7 +3898,7 @@
           "time": 54.8,
           "duration": 0.2,
           "hand": "right",
-          "color": "#519e75"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3911,28 +3911,28 @@
           "time": 54.92,
           "duration": 0.12,
           "hand": "left",
-          "color": "#58a67c"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 54.96,
           "duration": 0.08,
           "hand": "left",
-          "color": "#407a5d"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 54.96,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#498a6c"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 55,
           "duration": 0.16,
           "hand": "right",
-          "color": "#5aa67e"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3945,7 +3945,7 @@
           "time": 55.2,
           "duration": 0.16,
           "hand": "right",
-          "color": "#5aa97e"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3958,28 +3958,28 @@
           "time": 55.32,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5aab82"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 55.32,
           "duration": 0.08,
           "hand": "left",
-          "color": "#428161"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 55.32,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#4c8869"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 79,
           "time": 55.36,
           "duration": 0.24,
           "hand": "right",
-          "color": "#61ae82"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -3992,7 +3992,7 @@
           "time": 55.56,
           "duration": 0.2,
           "hand": "right",
-          "color": "#5aa67d"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4005,14 +4005,14 @@
           "time": 55.72,
           "duration": 0.12,
           "hand": "left",
-          "color": "#57a17a"
+          "color": "#a78bfa"
         },
         {
           "midi": 75,
           "time": 55.76,
           "duration": 0.16,
           "hand": "right",
-          "color": "#418162"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4025,28 +4025,28 @@
           "time": 56.04,
           "duration": 0.12,
           "hand": "left",
-          "color": "#5cab81"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 56.04,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#5ba87f"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 56.04,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#4d896b"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 77,
           "time": 55.96,
           "duration": 0.16,
           "hand": "right",
-          "color": "#5da983"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4059,7 +4059,7 @@
           "time": 56.12,
           "duration": 0.16,
           "hand": "right",
-          "color": "#56a379"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4072,7 +4072,7 @@
           "time": 56.28,
           "duration": 0.2,
           "hand": "right",
-          "color": "#57a47b"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4084,15 +4084,15 @@
           "midi": 63,
           "time": 56.44,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#4e906d"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 82,
           "time": 56.44,
           "duration": 0.28,
           "hand": "right",
-          "color": "#60b68e"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4105,7 +4105,7 @@
           "time": 56.64,
           "duration": 0.28,
           "hand": "right",
-          "color": "#56a27a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4118,21 +4118,21 @@
           "time": 56.8,
           "duration": 0.16,
           "hand": "left",
-          "color": "#529e74"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 56.8,
           "duration": 0.16,
-          "hand": "right",
-          "color": "#589e7a"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 79,
           "time": 56.88,
           "duration": 2.32,
           "hand": "right",
-          "color": "#59a980"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4145,14 +4145,14 @@
           "time": 57.2,
           "duration": 0.08,
           "hand": "left",
-          "color": "#408061"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 57.2,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#5fb085"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -4165,7 +4165,7 @@
           "time": 57.96,
           "duration": 0.12,
           "hand": "left",
-          "color": "#509870"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -4178,14 +4178,14 @@
           "time": 58.28,
           "duration": 0.16,
           "hand": "left",
-          "color": "#428064"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 58.32,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#519d77"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -4198,14 +4198,14 @@
           "time": 58.68,
           "duration": 0.08,
           "hand": "left",
-          "color": "#438767"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 58.68,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#529e78"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -4218,7 +4218,7 @@
           "time": 59.04,
           "duration": 0.2,
           "hand": "left",
-          "color": "#4c8f6f"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -4231,14 +4231,14 @@
           "time": 59.44,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4e9675"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 59.44,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#4e9d74"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -4251,7 +4251,7 @@
           "time": 59.8,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4d9276"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -4264,7 +4264,7 @@
           "time": 60.2,
           "duration": 0.16,
           "hand": "left",
-          "color": "#488d6b"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -4277,14 +4277,14 @@
           "time": 60.64,
           "duration": 0.08,
           "hand": "left",
-          "color": "#61b186"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 60.64,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#59a77f"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -4297,21 +4297,21 @@
           "time": 61.04,
           "duration": 0.08,
           "hand": "left",
-          "color": "#61af87"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 61.08,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#54a47d"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 61.04,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#3f7d62"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -4324,14 +4324,14 @@
           "time": 61.56,
           "duration": 0.12,
           "hand": "left",
-          "color": "#264a3b"
+          "color": "#a78bfa"
         },
         {
           "midi": 43,
           "time": 61.56,
           "duration": 0.12,
           "hand": "left",
-          "color": "#4d9a70"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -4344,35 +4344,35 @@
           "time": 61.92,
           "duration": 0.12,
           "hand": "left",
-          "color": "#214232"
+          "color": "#a78bfa"
         },
         {
           "midi": 55,
           "time": 61.92,
           "duration": 0.12,
           "hand": "left",
-          "color": "#4f9f76"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 61.92,
           "duration": 0.12,
           "hand": "left",
-          "color": "#448566"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 61.92,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#57a479"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 82,
           "time": 61.92,
           "duration": 0.24,
           "hand": "right",
-          "color": "#539878"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4385,7 +4385,7 @@
           "time": 62.12,
           "duration": 0.24,
           "hand": "right",
-          "color": "#54a078"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4398,21 +4398,21 @@
           "time": 62.28,
           "duration": 0.08,
           "hand": "left",
-          "color": "#55a179"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 62.28,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#519e74"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 82,
           "time": 62.32,
           "duration": 0.2,
           "hand": "right",
-          "color": "#519375"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4425,7 +4425,7 @@
           "time": 62.48,
           "duration": 0.24,
           "hand": "right",
-          "color": "#4d976f"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4438,14 +4438,14 @@
           "time": 62.64,
           "duration": 0.2,
           "hand": "left",
-          "color": "#4b926b"
+          "color": "#a78bfa"
         },
         {
           "midi": 77,
           "time": 62.72,
           "duration": 0.6,
           "hand": "right",
-          "color": "#519a75"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4458,21 +4458,21 @@
           "time": 63.04,
           "duration": 0.08,
           "hand": "left",
-          "color": "#529471"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 63.04,
           "duration": 0.08,
           "hand": "left",
-          "color": "#6ac295"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 63.04,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#58a57a"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -4485,14 +4485,14 @@
           "time": 63.36,
           "duration": 0.08,
           "hand": "left",
-          "color": "#69be8e"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 63.36,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#5eac82"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -4505,7 +4505,7 @@
           "time": 63.56,
           "duration": 0.24,
           "hand": "right",
-          "color": "#5ba67f"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4518,14 +4518,14 @@
           "time": 63.8,
           "duration": 0.08,
           "hand": "left",
-          "color": "#438164"
+          "color": "#a78bfa"
         },
         {
           "midi": 79,
           "time": 63.84,
           "duration": 1.32,
           "hand": "right",
-          "color": "#58a47a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4538,21 +4538,21 @@
           "time": 64.16,
           "duration": 0.08,
           "hand": "left",
-          "color": "#55a179"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 64.16,
           "duration": 0.08,
           "hand": "left",
-          "color": "#417b61"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 64.16,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#43896a"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -4565,21 +4565,21 @@
           "time": 64.52,
           "duration": 0.08,
           "hand": "left",
-          "color": "#539d76"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 64.52,
           "duration": 0.08,
           "hand": "left",
-          "color": "#41805f"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 64.52,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#448869"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -4592,7 +4592,7 @@
           "time": 64.88,
           "duration": 0.12,
           "hand": "left",
-          "color": "#4f9773"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -4604,22 +4604,22 @@
           "midi": 55,
           "time": 65.24,
           "duration": 0.08,
-          "hand": "left",
-          "color": "#5bad83"
+          "hand": "right",
+          "color": "#38bdf8"
         },
         {
           "midi": 60,
           "time": 65.24,
           "duration": 0.12,
           "hand": "right",
-          "color": "#55a47b"
+          "color": "#38bdf8"
         },
         {
           "midi": 63,
           "time": 65.24,
           "duration": 0.08,
           "hand": "right",
-          "color": "#4c886b"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4632,7 +4632,7 @@
           "time": 66,
           "duration": 0.16,
           "hand": "left",
-          "color": "#5daa82"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -4645,21 +4645,21 @@
           "time": 66.4,
           "duration": 0.08,
           "hand": "left",
-          "color": "#63b488"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 66.4,
           "duration": 0.08,
           "hand": "left",
-          "color": "#427d61"
+          "color": "#a78bfa"
         },
         {
           "midi": 82,
           "time": 66.4,
           "duration": 0.24,
           "hand": "right",
-          "color": "#509273"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4672,7 +4672,7 @@
           "time": 66.64,
           "duration": 0.16,
           "hand": "right",
-          "color": "#539d75"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4685,28 +4685,28 @@
           "time": 66.76,
           "duration": 0.08,
           "hand": "left",
-          "color": "#244637"
+          "color": "#a78bfa"
         },
         {
           "midi": 55,
           "time": 66.76,
           "duration": 0.08,
           "hand": "left",
-          "color": "#59ab81"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 66.76,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#59a680"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 82,
           "time": 66.8,
           "duration": 0.24,
           "hand": "right",
-          "color": "#5b9e7e"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4719,7 +4719,7 @@
           "time": 66.96,
           "duration": 0.28,
           "hand": "right",
-          "color": "#59a87f"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4732,14 +4732,14 @@
           "time": 67.16,
           "duration": 0.08,
           "hand": "left",
-          "color": "#56a179"
+          "color": "#a78bfa"
         },
         {
           "midi": 77,
           "time": 67.2,
           "duration": 0.2,
           "hand": "right",
-          "color": "#56a27a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4752,28 +4752,28 @@
           "time": 67.52,
           "duration": 0.08,
           "hand": "left",
-          "color": "#529d78"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 67.48,
           "duration": 0.12,
           "hand": "left",
-          "color": "#4f9b73"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 67.52,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#58a377"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 79,
           "time": 67.52,
           "duration": 0.08,
           "hand": "right",
-          "color": "#58a27a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4786,21 +4786,21 @@
           "time": 67.84,
           "duration": 0.08,
           "hand": "left",
-          "color": "#529b72"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 67.84,
           "duration": 0.08,
           "hand": "left",
-          "color": "#56a47d"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 67.84,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#62ac81"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -4813,7 +4813,7 @@
           "time": 68.04,
           "duration": 0.12,
           "hand": "right",
-          "color": "#4f9a72"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4826,21 +4826,21 @@
           "time": 68.24,
           "duration": 0.12,
           "hand": "left",
-          "color": "#3f785d"
+          "color": "#a78bfa"
         },
         {
           "midi": 79,
           "time": 68.16,
           "duration": 0.08,
           "hand": "right",
-          "color": "#59a37d"
+          "color": "#38bdf8"
         },
         {
           "midi": 81,
           "time": 68.24,
           "duration": 0.08,
           "hand": "right",
-          "color": "#5ba67f"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4853,7 +4853,7 @@
           "time": 68.36,
           "duration": 1.4,
           "hand": "right",
-          "color": "#60b187"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -4866,28 +4866,28 @@
           "time": 68.64,
           "duration": 0.12,
           "hand": "left",
-          "color": "#20412f"
+          "color": "#a78bfa"
         },
         {
           "midi": 55,
           "time": 68.64,
           "duration": 0.12,
           "hand": "left",
-          "color": "#65b98f"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 68.64,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4c9170"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 68.64,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#3e8061"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -4900,7 +4900,7 @@
           "time": 69.44,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4f9b73"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -4913,21 +4913,21 @@
           "time": 69.72,
           "duration": 0.12,
           "hand": "left",
-          "color": "#59a87f"
+          "color": "#a78bfa"
         },
         {
           "midi": 59,
           "time": 69.76,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5db082"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 69.76,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#5baa81"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -4940,21 +4940,21 @@
           "time": 70.12,
           "duration": 0.08,
           "hand": "left",
-          "color": "#54a079"
+          "color": "#a78bfa"
         },
         {
           "midi": 59,
           "time": 70.12,
           "duration": 0.08,
           "hand": "left",
-          "color": "#59ac7f"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 70.12,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#69bd8f"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -4967,7 +4967,7 @@
           "time": 70.52,
           "duration": 0.12,
           "hand": "left",
-          "color": "#53a07a"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -4980,28 +4980,28 @@
           "time": 70.84,
           "duration": 0.12,
           "hand": "left",
-          "color": "#5cab81"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 70.88,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#5ba87f"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 70.88,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#508e6f"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 75,
           "time": 70.92,
           "duration": 0.2,
           "hand": "right",
-          "color": "#4a9172"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5014,7 +5014,7 @@
           "time": 71.08,
           "duration": 0.2,
           "hand": "right",
-          "color": "#5fb084"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5027,14 +5027,14 @@
           "time": 71.24,
           "duration": 0.08,
           "hand": "left",
-          "color": "#62b38a"
+          "color": "#a78bfa"
         },
         {
           "midi": 75,
           "time": 71.28,
           "duration": 0.16,
           "hand": "right",
-          "color": "#45896a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5047,7 +5047,7 @@
           "time": 71.44,
           "duration": 0.24,
           "hand": "right",
-          "color": "#66b58a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5060,14 +5060,14 @@
           "time": 71.64,
           "duration": 0.16,
           "hand": "left",
-          "color": "#3d785b"
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 71.72,
           "duration": 0.88,
           "hand": "right",
-          "color": "#5fab83"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5080,21 +5080,21 @@
           "time": 72,
           "duration": 0.12,
           "hand": "left",
-          "color": "#5aab82"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 72,
           "duration": 0.12,
           "hand": "left",
-          "color": "#3f7d5e"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 72,
           "duration": 0.16,
-          "hand": "right",
-          "color": "#61b188"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -5107,7 +5107,7 @@
           "time": 72.6,
           "duration": 0.24,
           "hand": "right",
-          "color": "#4f9972"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5120,7 +5120,7 @@
           "time": 72.76,
           "duration": 0.12,
           "hand": "left",
-          "color": "#478c6c"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -5133,21 +5133,21 @@
           "time": 73.16,
           "duration": 0.08,
           "hand": "left",
-          "color": "#52a078"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 73.16,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#4f9b75"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 73.16,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#59a181"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -5160,7 +5160,7 @@
           "time": 73.36,
           "duration": 1.32,
           "hand": "right",
-          "color": "#58a27c"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5173,7 +5173,7 @@
           "time": 73.52,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4f9873"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -5186,7 +5186,7 @@
           "time": 73.88,
           "duration": 0.12,
           "hand": "left",
-          "color": "#3a755a"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -5199,21 +5199,21 @@
           "time": 74.24,
           "duration": 0.12,
           "hand": "left",
-          "color": "#529e77"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 74.24,
           "duration": 0.08,
           "hand": "left",
-          "color": "#3e7a5d"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 74.24,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#53a078"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -5226,21 +5226,21 @@
           "time": 74.64,
           "duration": 0.08,
           "hand": "left",
-          "color": "#52a176"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 74.6,
           "duration": 0.08,
           "hand": "left",
-          "color": "#438665"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 74.6,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#56a57a"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -5253,7 +5253,7 @@
           "time": 75,
           "duration": 0.16,
           "hand": "left",
-          "color": "#509571"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -5266,28 +5266,28 @@
           "time": 75.4,
           "duration": 0.08,
           "hand": "left",
-          "color": "#58a77d"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 75.4,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#54a279"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 75.4,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#498267"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 75,
           "time": 75.4,
           "duration": 0.2,
           "hand": "right",
-          "color": "#448467"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5300,7 +5300,7 @@
           "time": 75.6,
           "duration": 0.16,
           "hand": "right",
-          "color": "#559f7a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5313,7 +5313,7 @@
           "time": 75.76,
           "duration": 0.24,
           "hand": "right",
-          "color": "#448163"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5326,7 +5326,7 @@
           "time": 75.96,
           "duration": 0.24,
           "hand": "right",
-          "color": "#539d77"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5339,14 +5339,14 @@
           "time": 76.16,
           "duration": 0.16,
           "hand": "left",
-          "color": "#438064"
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 76.16,
           "duration": 0.36,
           "hand": "right",
-          "color": "#58a67e"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5359,28 +5359,28 @@
           "time": 76.52,
           "duration": 0.08,
           "hand": "left",
-          "color": "#57a67e"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 76.52,
           "duration": 0.08,
           "hand": "left",
-          "color": "#498b6c"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 76.52,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#5aa87e"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 75,
           "time": 76.52,
           "duration": 0.56,
           "hand": "right",
-          "color": "#428163"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5393,14 +5393,14 @@
           "time": 76.88,
           "duration": 0.08,
           "hand": "left",
-          "color": "#53a377"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 76.88,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#59a87c"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -5413,7 +5413,7 @@
           "time": 77.08,
           "duration": 0.32,
           "hand": "right",
-          "color": "#539e76"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5426,7 +5426,7 @@
           "time": 77.24,
           "duration": 0.12,
           "hand": "left",
-          "color": "#509a75"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -5439,7 +5439,7 @@
           "time": 77.4,
           "duration": 1.32,
           "hand": "right",
-          "color": "#59a581"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5452,21 +5452,21 @@
           "time": 77.6,
           "duration": 0.12,
           "hand": "left",
-          "color": "#61b68a"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 77.6,
           "duration": 0.12,
           "hand": "left",
-          "color": "#57ac80"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 77.6,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#61b387"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -5479,7 +5479,7 @@
           "time": 78,
           "duration": 0.08,
           "hand": "left",
-          "color": "#509b73"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -5492,7 +5492,7 @@
           "time": 78.4,
           "duration": 0.16,
           "hand": "left",
-          "color": "#5ea987"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -5505,21 +5505,21 @@
           "time": 78.8,
           "duration": 0.08,
           "hand": "left",
-          "color": "#72c19f"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 78.8,
           "duration": 0.08,
           "hand": "left",
-          "color": "#56aa7d"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 78.8,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#4d9a72"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -5532,7 +5532,7 @@
           "time": 79.48,
           "duration": 0.12,
           "hand": "left",
-          "color": "#529c74"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -5545,35 +5545,35 @@
           "time": 79.88,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5aa87f"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 79.88,
           "duration": 0.08,
           "hand": "left",
-          "color": "#468766"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 79.88,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#4c946d"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 70,
           "time": 79.88,
           "duration": 0.08,
           "hand": "right",
-          "color": "#478669"
+          "color": "#38bdf8"
         },
         {
           "midi": 82,
           "time": 79.88,
           "duration": 0.08,
           "hand": "right",
-          "color": "#539878"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5586,21 +5586,21 @@
           "time": 80.24,
           "duration": 0.08,
           "hand": "left",
-          "color": "#59a980"
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 80.2,
           "duration": 0.12,
           "hand": "right",
-          "color": "#49936d"
+          "color": "#38bdf8"
         },
         {
           "midi": 86,
           "time": 80.2,
           "duration": 0.12,
           "hand": "right",
-          "color": "#49916c"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5613,21 +5613,21 @@
           "time": 80.64,
           "duration": 0.16,
           "hand": "left",
-          "color": "#519572"
+          "color": "#a78bfa"
         },
         {
           "midi": 72,
           "time": 80.6,
           "duration": 0.2,
           "hand": "right",
-          "color": "#5fad84"
+          "color": "#38bdf8"
         },
         {
           "midi": 84,
           "time": 80.6,
           "duration": 0.2,
           "hand": "right",
-          "color": "#60ad82"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5640,35 +5640,35 @@
           "time": 81.04,
           "duration": 0.16,
           "hand": "left",
-          "color": "#6bb793"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 81.04,
           "duration": 0.16,
           "hand": "left",
-          "color": "#55a578"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 81,
           "duration": 0.2,
-          "hand": "right",
-          "color": "#56a37b"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 70,
           "time": 81,
           "duration": 0.36,
           "hand": "right",
-          "color": "#427e63"
+          "color": "#38bdf8"
         },
         {
           "midi": 82,
           "time": 81,
           "duration": 0.32,
           "hand": "right",
-          "color": "#519274"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5681,21 +5681,21 @@
           "time": 81.76,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4d8a6b"
+          "color": "#a78bfa"
         },
         {
           "midi": 67,
           "time": 81.8,
           "duration": 1.4,
           "hand": "right",
-          "color": "#5aab80"
+          "color": "#38bdf8"
         },
         {
           "midi": 79,
           "time": 81.8,
           "duration": 1.36,
           "hand": "right",
-          "color": "#5eab80"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5708,21 +5708,21 @@
           "time": 82.16,
           "duration": 0.08,
           "hand": "left",
-          "color": "#59ab83"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 82.12,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4f9674"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 82.16,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#519374"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -5735,21 +5735,21 @@
           "time": 82.48,
           "duration": 0.08,
           "hand": "left",
-          "color": "#59a97f"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 82.48,
           "duration": 0.08,
           "hand": "left",
-          "color": "#458867"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 82.48,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#4b8c6d"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -5762,7 +5762,7 @@
           "time": 82.88,
           "duration": 0.12,
           "hand": "left",
-          "color": "#57a07b"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -5774,22 +5774,22 @@
           "midi": 55,
           "time": 83.24,
           "duration": 0.12,
-          "hand": "left",
-          "color": "#5eaa80"
+          "hand": "right",
+          "color": "#38bdf8"
         },
         {
           "midi": 60,
           "time": 83.28,
           "duration": 0.08,
           "hand": "right",
-          "color": "#5daa7f"
+          "color": "#38bdf8"
         },
         {
           "midi": 63,
           "time": 83.24,
           "duration": 0.12,
           "hand": "right",
-          "color": "#49866a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5802,7 +5802,7 @@
           "time": 84,
           "duration": 0.16,
           "hand": "left",
-          "color": "#529b76"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -5814,22 +5814,22 @@
           "midi": 55,
           "time": 84.4,
           "duration": 0.12,
-          "hand": "left",
-          "color": "#5cad82"
+          "hand": "right",
+          "color": "#38bdf8"
         },
         {
           "midi": 58,
           "time": 84.4,
           "duration": 0.12,
-          "hand": "left",
-          "color": "#458365"
+          "hand": "right",
+          "color": "#38bdf8"
         },
         {
           "midi": 62,
           "time": 84.4,
           "duration": 0.08,
           "hand": "right",
-          "color": "#56a479"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5842,14 +5842,14 @@
           "time": 84.72,
           "duration": 0.08,
           "hand": "right",
-          "color": "#5ba882"
+          "color": "#38bdf8"
         },
         {
           "midi": 91,
           "time": 84.76,
           "duration": 0.08,
           "hand": "right",
-          "color": "#5ca880"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5862,21 +5862,21 @@
           "time": 85.2,
           "duration": 0.12,
           "hand": "left",
-          "color": "#54a178"
+          "color": "#a78bfa"
         },
         {
           "midi": 78,
           "time": 85.2,
           "duration": 0.16,
           "hand": "right",
-          "color": "#498f6f"
+          "color": "#38bdf8"
         },
         {
           "midi": 90,
           "time": 85.16,
           "duration": 0.2,
           "hand": "right",
-          "color": "#488b6c"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5889,21 +5889,21 @@
           "time": 85.52,
           "duration": 0.08,
           "hand": "left",
-          "color": "#63b08d"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 85.52,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5db284"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 85.56,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#49956f"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -5916,21 +5916,21 @@
           "time": 85.88,
           "duration": 0.08,
           "hand": "left",
-          "color": "#69b897"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 85.88,
           "duration": 0.08,
           "hand": "left",
-          "color": "#67b88d"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 85.92,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#52a276"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -5943,14 +5943,14 @@
           "time": 86.12,
           "duration": 0.24,
           "hand": "right",
-          "color": "#4f9c77"
+          "color": "#38bdf8"
         },
         {
           "midi": 84,
           "time": 86.12,
           "duration": 0.24,
           "hand": "right",
-          "color": "#559e77"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5963,7 +5963,7 @@
           "time": 86.28,
           "duration": 0.12,
           "hand": "left",
-          "color": "#498564"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -5976,14 +5976,14 @@
           "time": 86.4,
           "duration": 1.24,
           "hand": "right",
-          "color": "#458164"
+          "color": "#38bdf8"
         },
         {
           "midi": 82,
           "time": 86.4,
           "duration": 1.28,
           "hand": "right",
-          "color": "#569778"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -5996,21 +5996,21 @@
           "time": 86.64,
           "duration": 0.12,
           "hand": "left",
-          "color": "#56a37c"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 86.64,
           "duration": 0.12,
           "hand": "left",
-          "color": "#438264"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 86.64,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#549172"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -6023,21 +6023,21 @@
           "time": 87,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5bac81"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 87,
           "duration": 0.08,
           "hand": "left",
-          "color": "#408263"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 87,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#458363"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -6050,7 +6050,7 @@
           "time": 87.4,
           "duration": 0.12,
           "hand": "left",
-          "color": "#478e69"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -6063,14 +6063,14 @@
           "time": 87.76,
           "duration": 0.08,
           "hand": "right",
-          "color": "#4fa077"
+          "color": "#38bdf8"
         },
         {
           "midi": 63,
           "time": 87.76,
           "duration": 0.08,
           "hand": "right",
-          "color": "#488366"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6083,7 +6083,7 @@
           "time": 88.12,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5ba880"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -6096,7 +6096,7 @@
           "time": 88.56,
           "duration": 0.12,
           "hand": "left",
-          "color": "#5fad83"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -6109,42 +6109,42 @@
           "time": 88.92,
           "duration": 0.08,
           "hand": "left",
-          "color": "#1f4231"
+          "color": "#a78bfa"
         },
         {
           "midi": 55,
           "time": 88.92,
           "duration": 0.08,
           "hand": "left",
-          "color": "#519d75"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 88.92,
           "duration": 0.12,
           "hand": "left",
-          "color": "#417a5c"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 88.96,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#5bac82"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 70,
           "time": 88.92,
           "duration": 0.08,
           "hand": "right",
-          "color": "#3e785b"
+          "color": "#38bdf8"
         },
         {
           "midi": 82,
           "time": 88.96,
           "duration": 0.12,
           "hand": "right",
-          "color": "#46876a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6157,28 +6157,28 @@
           "time": 89.28,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4f9b73"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 89.28,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#65b88c"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 89.24,
           "duration": 0.16,
           "hand": "right",
-          "color": "#60b186"
+          "color": "#38bdf8"
         },
         {
           "midi": 86,
           "time": 89.32,
           "duration": 0.08,
           "hand": "right",
-          "color": "#5eae85"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6191,14 +6191,14 @@
           "time": 89.68,
           "duration": 0.12,
           "hand": "left",
-          "color": "#5ead84"
+          "color": "#a78bfa"
         },
         {
           "midi": 84,
           "time": 89.72,
           "duration": 0.12,
           "hand": "right",
-          "color": "#468d68"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6211,35 +6211,35 @@
           "time": 90,
           "duration": 0.08,
           "hand": "left",
-          "color": "#509876"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 90,
           "duration": 0.12,
           "hand": "left",
-          "color": "#5fb387"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 90,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#58a57c"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 70,
           "time": 90,
           "duration": 0.16,
           "hand": "right",
-          "color": "#3d7a5e"
+          "color": "#38bdf8"
         },
         {
           "midi": 82,
           "time": 90,
           "duration": 0.2,
           "hand": "right",
-          "color": "#47876a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6252,7 +6252,7 @@
           "time": 90.56,
           "duration": 0.12,
           "hand": "right",
-          "color": "#4f9873"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6265,21 +6265,21 @@
           "time": 90.8,
           "duration": 0.08,
           "hand": "left",
-          "color": "#478769"
+          "color": "#a78bfa"
         },
         {
           "midi": 67,
           "time": 90.76,
           "duration": 0.12,
           "hand": "right",
-          "color": "#4f9971"
+          "color": "#38bdf8"
         },
         {
           "midi": 79,
           "time": 90.76,
           "duration": 0.12,
           "hand": "right",
-          "color": "#4e996f"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6292,14 +6292,14 @@
           "time": 91.12,
           "duration": 0.08,
           "hand": "right",
-          "color": "#57a579"
+          "color": "#38bdf8"
         },
         {
           "midi": 81,
           "time": 91.12,
           "duration": 0.08,
           "hand": "right",
-          "color": "#56a27a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6312,14 +6312,14 @@
           "time": 91.44,
           "duration": 0.08,
           "hand": "right",
-          "color": "#4c8c6f"
+          "color": "#38bdf8"
         },
         {
           "midi": 82,
           "time": 91.44,
           "duration": 0.12,
           "hand": "right",
-          "color": "#63aa8a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6332,21 +6332,21 @@
           "time": 91.88,
           "duration": 0.12,
           "hand": "left",
-          "color": "#539b76"
+          "color": "#a78bfa"
         },
         {
           "midi": 75,
           "time": 91.84,
           "duration": 0.8,
           "hand": "right",
-          "color": "#4a896c"
+          "color": "#38bdf8"
         },
         {
           "midi": 87,
           "time": 91.88,
           "duration": 0.88,
           "hand": "right",
-          "color": "#589e80"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6359,21 +6359,21 @@
           "time": 92.24,
           "duration": 0.12,
           "hand": "left",
-          "color": "#52a078"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 92.24,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#55a57a"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 92.28,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#4a886b"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -6386,21 +6386,21 @@
           "time": 92.6,
           "duration": 0.08,
           "hand": "left",
-          "color": "#509c74"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 92.64,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#4ca177"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 92.6,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#4a8769"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -6413,7 +6413,7 @@
           "time": 92.88,
           "duration": 0.36,
           "hand": "right",
-          "color": "#519579"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6426,7 +6426,7 @@
           "time": 93,
           "duration": 0.16,
           "hand": "left",
-          "color": "#549d76"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -6439,7 +6439,7 @@
           "time": 93.24,
           "duration": 0.16,
           "hand": "right",
-          "color": "#59a27d"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6452,35 +6452,35 @@
           "time": 93.4,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5aa87f"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 93.4,
           "duration": 0.08,
           "hand": "left",
-          "color": "#448363"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 93.4,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#539f77"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 84,
           "time": 93.48,
           "duration": 0.12,
           "hand": "right",
-          "color": "#509e75"
+          "color": "#38bdf8"
         },
         {
           "midi": 85,
           "time": 93.4,
           "duration": 0.08,
           "hand": "right",
-          "color": "#448264"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6493,7 +6493,7 @@
           "time": 93.6,
           "duration": 0.08,
           "hand": "right",
-          "color": "#519c75"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6506,7 +6506,7 @@
           "time": 93.72,
           "duration": 0.08,
           "hand": "right",
-          "color": "#519072"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6519,7 +6519,7 @@
           "time": 93.88,
           "duration": 0.12,
           "hand": "right",
-          "color": "#418464"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6532,7 +6532,7 @@
           "time": 94,
           "duration": 0.12,
           "hand": "right",
-          "color": "#50a077"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6545,14 +6545,14 @@
           "time": 94.2,
           "duration": 0.12,
           "hand": "left",
-          "color": "#4b906c"
+          "color": "#a78bfa"
         },
         {
           "midi": 78,
           "time": 94.12,
           "duration": 0.4,
           "hand": "right",
-          "color": "#438265"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6565,21 +6565,21 @@
           "time": 94.52,
           "duration": 0.08,
           "hand": "left",
-          "color": "#55a681"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 94.52,
           "duration": 0.08,
           "hand": "left",
-          "color": "#59a97f"
+          "color": "#a78bfa"
         },
         {
           "midi": 81,
           "time": 94.52,
           "duration": 0.48,
           "hand": "right",
-          "color": "#559f78"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6592,21 +6592,21 @@
           "time": 94.88,
           "duration": 0.08,
           "hand": "left",
-          "color": "#66be97"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 94.88,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5aad80"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 94.92,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#54a077"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -6619,14 +6619,14 @@
           "time": 95,
           "duration": 0.08,
           "hand": "right",
-          "color": "#55a17c"
+          "color": "#38bdf8"
         },
         {
           "midi": 81,
           "time": 95.08,
           "duration": 0.12,
           "hand": "right",
-          "color": "#579f78"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6639,28 +6639,28 @@
           "time": 95.28,
           "duration": 0.12,
           "hand": "left",
-          "color": "#234835"
+          "color": "#a78bfa"
         },
         {
           "midi": 43,
           "time": 95.28,
           "duration": 0.12,
           "hand": "left",
-          "color": "#54a57a"
+          "color": "#a78bfa"
         },
         {
           "midi": 79,
           "time": 95.28,
           "duration": 2.28,
           "hand": "right",
-          "color": "#59a37a"
+          "color": "#38bdf8"
         },
         {
           "midi": 86,
           "time": 95.2,
           "duration": 0.08,
           "hand": "right",
-          "color": "#539f74"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6673,21 +6673,21 @@
           "time": 95.64,
           "duration": 0.08,
           "hand": "left",
-          "color": "#59ab80"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 95.64,
           "duration": 0.08,
           "hand": "left",
-          "color": "#458568"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 95.64,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#56a57c"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -6700,21 +6700,21 @@
           "time": 96,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5baa81"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 96,
           "duration": 0.08,
           "hand": "left",
-          "color": "#478367"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 96,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#519e76"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -6727,14 +6727,14 @@
           "time": 96.4,
           "duration": 0.2,
           "hand": "left",
-          "color": "#4e9573"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 96.4,
           "duration": 0.2,
-          "hand": "right",
-          "color": "#4b9671"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -6747,21 +6747,21 @@
           "time": 96.8,
           "duration": 0.12,
           "hand": "left",
-          "color": "#61b08d"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 96.8,
           "duration": 0.12,
           "hand": "left",
-          "color": "#5baa81"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 96.8,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#478463"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -6774,21 +6774,21 @@
           "time": 97.24,
           "duration": 0.56,
           "hand": "left",
-          "color": "#61aa88"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 97.28,
           "duration": 0.52,
           "hand": "left",
-          "color": "#60b68b"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 97.28,
           "duration": 0.48,
-          "hand": "right",
-          "color": "#5fae84"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -6801,7 +6801,7 @@
           "time": 97.6,
           "duration": 0.36,
           "hand": "right",
-          "color": "#468b6c"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6814,14 +6814,14 @@
           "time": 98,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4b9670"
+          "color": "#a78bfa"
         },
         {
           "midi": 79,
           "time": 97.96,
           "duration": 0.32,
           "hand": "right",
-          "color": "#4f976f"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6833,8 +6833,8 @@
           "midi": 69,
           "time": 98.2,
           "duration": 0.2,
-          "hand": "right",
-          "color": "#55a278"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -6847,7 +6847,7 @@
           "time": 98.4,
           "duration": 0.16,
           "hand": "right",
-          "color": "#4f9071"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6860,7 +6860,7 @@
           "time": 98.56,
           "duration": 0.12,
           "hand": "right",
-          "color": "#4d956e"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6873,14 +6873,14 @@
           "time": 98.72,
           "duration": 0.08,
           "hand": "left",
-          "color": "#448163"
+          "color": "#a78bfa"
         },
         {
           "midi": 69,
           "time": 98.76,
           "duration": 0.16,
           "hand": "right",
-          "color": "#529b73"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6893,7 +6893,7 @@
           "time": 98.96,
           "duration": 0.2,
           "hand": "right",
-          "color": "#4f9973"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6906,14 +6906,14 @@
           "time": 99.12,
           "duration": 0.16,
           "hand": "left",
-          "color": "#49946f"
+          "color": "#a78bfa"
         },
         {
           "midi": 81,
           "time": 99.12,
           "duration": 0.2,
           "hand": "right",
-          "color": "#65b38a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6926,7 +6926,7 @@
           "time": 99.32,
           "duration": 0.2,
           "hand": "right",
-          "color": "#66b78c"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6939,28 +6939,28 @@
           "time": 99.48,
           "duration": 0.12,
           "hand": "left",
-          "color": "#5baa86"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 99.48,
           "duration": 0.12,
           "hand": "left",
-          "color": "#66bc8f"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 99.52,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#46946d"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 99.52,
           "duration": 0.2,
           "hand": "right",
-          "color": "#4b956f"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6973,7 +6973,7 @@
           "time": 99.68,
           "duration": 0.12,
           "hand": "right",
-          "color": "#59a67d"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -6986,28 +6986,28 @@
           "time": 99.84,
           "duration": 0.12,
           "hand": "left",
-          "color": "#5aaa87"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 99.84,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5cad81"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 99.84,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#54a078"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 69,
           "time": 99.88,
           "duration": 0.16,
           "hand": "right",
-          "color": "#53a177"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7020,7 +7020,7 @@
           "time": 100.04,
           "duration": 0.2,
           "hand": "right",
-          "color": "#5fae83"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7033,14 +7033,14 @@
           "time": 100.2,
           "duration": 0.2,
           "hand": "left",
-          "color": "#3d7d62"
+          "color": "#a78bfa"
         },
         {
           "midi": 82,
           "time": 100.24,
           "duration": 0.16,
           "hand": "right",
-          "color": "#569677"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7053,7 +7053,7 @@
           "time": 100.44,
           "duration": 0.16,
           "hand": "right",
-          "color": "#448062"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7066,14 +7066,14 @@
           "time": 100.6,
           "duration": 0.08,
           "hand": "left",
-          "color": "#427d61"
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 100.6,
           "duration": 0.16,
           "hand": "right",
-          "color": "#58a57d"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7086,7 +7086,7 @@
           "time": 101,
           "duration": 0.12,
           "hand": "right",
-          "color": "#529c78"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7099,7 +7099,7 @@
           "time": 101.16,
           "duration": 0.2,
           "hand": "right",
-          "color": "#387457"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7112,14 +7112,14 @@
           "time": 101.4,
           "duration": 0.12,
           "hand": "left",
-          "color": "#509871"
+          "color": "#a78bfa"
         },
         {
           "midi": 77,
           "time": 101.36,
           "duration": 0.16,
           "hand": "right",
-          "color": "#519975"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7132,7 +7132,7 @@
           "time": 101.56,
           "duration": 0.16,
           "hand": "right",
-          "color": "#51a075"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7145,28 +7145,28 @@
           "time": 101.68,
           "duration": 0.12,
           "hand": "left",
-          "color": "#509c75"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 101.72,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#5aad7f"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 101.68,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#407f60"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 72,
           "time": 101.72,
           "duration": 0.24,
           "hand": "right",
-          "color": "#59a87c"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7179,7 +7179,7 @@
           "time": 101.92,
           "duration": 0.16,
           "hand": "right",
-          "color": "#438364"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7192,28 +7192,28 @@
           "time": 102.08,
           "duration": 0.08,
           "hand": "left",
-          "color": "#519d75"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 102.08,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#5ca981"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 102.08,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#447c62"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 67,
           "time": 102.12,
           "duration": 0.16,
           "hand": "right",
-          "color": "#53a279"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7226,7 +7226,7 @@
           "time": 102.32,
           "duration": 0.2,
           "hand": "right",
-          "color": "#579f77"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7238,15 +7238,15 @@
           "midi": 63,
           "time": 102.52,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#366e54"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 102.52,
           "duration": 0.16,
           "hand": "right",
-          "color": "#529c75"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7259,7 +7259,7 @@
           "time": 102.72,
           "duration": 0.16,
           "hand": "right",
-          "color": "#46866a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7272,21 +7272,21 @@
           "time": 102.84,
           "duration": 0.12,
           "hand": "left",
-          "color": "#458367"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 102.84,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#5aa97e"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 72,
           "time": 102.88,
           "duration": 0.16,
           "hand": "right",
-          "color": "#59a680"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7299,7 +7299,7 @@
           "time": 103.04,
           "duration": 0.2,
           "hand": "right",
-          "color": "#549e77"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7312,21 +7312,21 @@
           "time": 103.2,
           "duration": 0.08,
           "hand": "left",
-          "color": "#498668"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 103.24,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#57a67d"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 77,
           "time": 103.24,
           "duration": 0.16,
           "hand": "right",
-          "color": "#519b75"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7339,7 +7339,7 @@
           "time": 103.4,
           "duration": 0.2,
           "hand": "right",
-          "color": "#488a6b"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7352,14 +7352,14 @@
           "time": 103.6,
           "duration": 0.16,
           "hand": "left",
-          "color": "#5ba47e"
+          "color": "#a78bfa"
         },
         {
           "midi": 69,
           "time": 103.6,
           "duration": 0.2,
           "hand": "right",
-          "color": "#5eac82"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7372,7 +7372,7 @@
           "time": 103.8,
           "duration": 0.2,
           "hand": "right",
-          "color": "#55a079"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7385,28 +7385,28 @@
           "time": 104,
           "duration": 0.08,
           "hand": "left",
-          "color": "#57a47a"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 104,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5fb68a"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 104,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#54a179"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 104,
           "duration": 0.16,
           "hand": "right",
-          "color": "#529e76"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7419,7 +7419,7 @@
           "time": 104.2,
           "duration": 0.2,
           "hand": "right",
-          "color": "#58a279"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7432,7 +7432,7 @@
           "time": 104.4,
           "duration": 0.16,
           "hand": "right",
-          "color": "#59a57d"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7445,7 +7445,7 @@
           "time": 104.56,
           "duration": 0.16,
           "hand": "right",
-          "color": "#56a37a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7458,14 +7458,14 @@
           "time": 104.72,
           "duration": 0.16,
           "hand": "left",
-          "color": "#428062"
+          "color": "#a78bfa"
         },
         {
           "midi": 67,
           "time": 104.76,
           "duration": 0.2,
           "hand": "right",
-          "color": "#539d77"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7478,7 +7478,7 @@
           "time": 104.96,
           "duration": 0.16,
           "hand": "right",
-          "color": "#57a27a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7491,28 +7491,28 @@
           "time": 105.12,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5cac83"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 105.12,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4d9072"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 105.12,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#61ba8a"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 105.12,
           "duration": 0.12,
           "hand": "right",
-          "color": "#62b486"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7525,7 +7525,7 @@
           "time": 105.32,
           "duration": 0.2,
           "hand": "right",
-          "color": "#6abe92"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7538,21 +7538,21 @@
           "time": 105.48,
           "duration": 0.08,
           "hand": "left",
-          "color": "#65bf91"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 105.48,
           "duration": 0.08,
           "hand": "left",
-          "color": "#478d69"
+          "color": "#a78bfa"
         },
         {
           "midi": 79,
           "time": 105.48,
           "duration": 0.16,
           "hand": "right",
-          "color": "#6bb98f"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7565,7 +7565,7 @@
           "time": 105.68,
           "duration": 0.16,
           "hand": "right",
-          "color": "#519c76"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7578,14 +7578,14 @@
           "time": 105.84,
           "duration": 0.16,
           "hand": "left",
-          "color": "#63b48a"
+          "color": "#a78bfa"
         },
         {
           "midi": 75,
           "time": 105.88,
           "duration": 0.2,
           "hand": "right",
-          "color": "#4a8c6d"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7598,7 +7598,7 @@
           "time": 106.08,
           "duration": 0.16,
           "hand": "right",
-          "color": "#57a179"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7611,28 +7611,28 @@
           "time": 106.2,
           "duration": 0.12,
           "hand": "left",
-          "color": "#59a980"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 106.2,
           "duration": 0.12,
           "hand": "left",
-          "color": "#417e5e"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 106.2,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#509170"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 79,
           "time": 106.24,
           "duration": 0.16,
           "hand": "right",
-          "color": "#54a378"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7645,7 +7645,7 @@
           "time": 106.44,
           "duration": 0.2,
           "hand": "right",
-          "color": "#5cac81"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7658,14 +7658,14 @@
           "time": 106.6,
           "duration": 0.08,
           "hand": "left",
-          "color": "#468568"
+          "color": "#a78bfa"
         },
         {
           "midi": 82,
           "time": 106.6,
           "duration": 0.2,
           "hand": "right",
-          "color": "#5ca486"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7678,7 +7678,7 @@
           "time": 106.8,
           "duration": 0.2,
           "hand": "right",
-          "color": "#59a77e"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7691,14 +7691,14 @@
           "time": 107,
           "duration": 0.2,
           "hand": "left",
-          "color": "#478d6b"
+          "color": "#a78bfa"
         },
         {
           "midi": 79,
           "time": 107,
           "duration": 0.12,
           "hand": "right",
-          "color": "#458d6c"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7711,7 +7711,7 @@
           "time": 107.2,
           "duration": 0.08,
           "hand": "right",
-          "color": "#5ca77e"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7724,21 +7724,21 @@
           "time": 107.4,
           "duration": 0.08,
           "hand": "left",
-          "color": "#447f63"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 107.4,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#5eaf84"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 70,
           "time": 107.4,
           "duration": 0.2,
           "hand": "right",
-          "color": "#438465"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7751,7 +7751,7 @@
           "time": 107.56,
           "duration": 0.12,
           "hand": "right",
-          "color": "#4b966d"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7764,7 +7764,7 @@
           "time": 107.76,
           "duration": 0.2,
           "hand": "right",
-          "color": "#68ba8e"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7777,7 +7777,7 @@
           "time": 107.96,
           "duration": 0.24,
           "hand": "right",
-          "color": "#56a17b"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7790,14 +7790,14 @@
           "time": 108.12,
           "duration": 0.12,
           "hand": "left",
-          "color": "#519972"
+          "color": "#a78bfa"
         },
         {
           "midi": 81,
           "time": 108.16,
           "duration": 0.2,
           "hand": "right",
-          "color": "#5ba880"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7810,7 +7810,7 @@
           "time": 108.36,
           "duration": 0.2,
           "hand": "right",
-          "color": "#56a37a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7823,28 +7823,28 @@
           "time": 108.48,
           "duration": 0.12,
           "hand": "left",
-          "color": "#59a07f"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 108.48,
           "duration": 0.12,
           "hand": "left",
-          "color": "#5aad83"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 108.48,
           "duration": 0.12,
-          "hand": "right",
-          "color": "#55a079"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 108.52,
           "duration": 0.24,
           "hand": "right",
-          "color": "#53a077"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7857,7 +7857,7 @@
           "time": 108.72,
           "duration": 0.12,
           "hand": "right",
-          "color": "#539f77"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7870,28 +7870,28 @@
           "time": 108.84,
           "duration": 0.08,
           "hand": "left",
-          "color": "#559c7b"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 108.84,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5cab7f"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 108.84,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#59a67c"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 69,
           "time": 108.88,
           "duration": 0.12,
           "hand": "right",
-          "color": "#559d74"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7904,7 +7904,7 @@
           "time": 109.04,
           "duration": 0.24,
           "hand": "right",
-          "color": "#58a27a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7917,14 +7917,14 @@
           "time": 109.2,
           "duration": 0.16,
           "hand": "left",
-          "color": "#3b775b"
+          "color": "#a78bfa"
         },
         {
           "midi": 82,
           "time": 109.24,
           "duration": 0.16,
           "hand": "right",
-          "color": "#5ea183"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7937,7 +7937,7 @@
           "time": 109.44,
           "duration": 0.16,
           "hand": "right",
-          "color": "#4d8e6f"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7950,28 +7950,28 @@
           "time": 109.6,
           "duration": 0.08,
           "hand": "left",
-          "color": "#65b88f"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 109.6,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4f9474"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 109.6,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#397259"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 109.6,
           "duration": 0.2,
           "hand": "right",
-          "color": "#529c74"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7984,7 +7984,7 @@
           "time": 109.8,
           "duration": 0.08,
           "hand": "right",
-          "color": "#6cb896"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -7997,7 +7997,7 @@
           "time": 110,
           "duration": 0.16,
           "hand": "right",
-          "color": "#64b58c"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8010,7 +8010,7 @@
           "time": 110.2,
           "duration": 0.2,
           "hand": "right",
-          "color": "#3f7e61"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8023,14 +8023,14 @@
           "time": 110.4,
           "duration": 0.12,
           "hand": "left",
-          "color": "#5aa57e"
+          "color": "#a78bfa"
         },
         {
           "midi": 77,
           "time": 110.4,
           "duration": 0.16,
           "hand": "right",
-          "color": "#559f77"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8043,7 +8043,7 @@
           "time": 110.56,
           "duration": 0.16,
           "hand": "right",
-          "color": "#5bab82"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8056,21 +8056,21 @@
           "time": 110.72,
           "duration": 0.08,
           "hand": "left",
-          "color": "#56a47c"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 110.72,
           "duration": 0.08,
           "hand": "right",
-          "color": "#4a8f6d"
+          "color": "#38bdf8"
         },
         {
           "midi": 72,
           "time": 110.76,
           "duration": 0.2,
           "hand": "right",
-          "color": "#57a37b"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8083,7 +8083,7 @@
           "time": 110.96,
           "duration": 0.12,
           "hand": "right",
-          "color": "#4b8d6c"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8096,21 +8096,21 @@
           "time": 111.12,
           "duration": 0.08,
           "hand": "left",
-          "color": "#529d77"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 111.12,
           "duration": 0.08,
           "hand": "right",
-          "color": "#4c896b"
+          "color": "#38bdf8"
         },
         {
           "midi": 67,
           "time": 111.12,
           "duration": 0.16,
           "hand": "right",
-          "color": "#56a37a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8123,7 +8123,7 @@
           "time": 111.32,
           "duration": 0.2,
           "hand": "right",
-          "color": "#55a47d"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8136,7 +8136,7 @@
           "time": 111.52,
           "duration": 0.16,
           "hand": "right",
-          "color": "#56a27a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8149,7 +8149,7 @@
           "time": 111.72,
           "duration": 0.2,
           "hand": "right",
-          "color": "#4a8569"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8162,21 +8162,21 @@
           "time": 111.84,
           "duration": 0.08,
           "hand": "left",
-          "color": "#428364"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 111.88,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#5fae88"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 72,
           "time": 111.92,
           "duration": 0.16,
           "hand": "right",
-          "color": "#529d7a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8189,7 +8189,7 @@
           "time": 112.08,
           "duration": 0.2,
           "hand": "right",
-          "color": "#56a179"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8202,21 +8202,21 @@
           "time": 112.2,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4b8d6f"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 112.24,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#519f74"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 77,
           "time": 112.28,
           "duration": 0.16,
           "hand": "right",
-          "color": "#56a179"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8229,7 +8229,7 @@
           "time": 112.44,
           "duration": 0.2,
           "hand": "right",
-          "color": "#3d8263"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8242,14 +8242,14 @@
           "time": 112.6,
           "duration": 0.12,
           "hand": "left",
-          "color": "#4c966e"
+          "color": "#a78bfa"
         },
         {
           "midi": 69,
           "time": 112.64,
           "duration": 0.16,
           "hand": "right",
-          "color": "#509872"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8262,7 +8262,7 @@
           "time": 112.8,
           "duration": 0.2,
           "hand": "right",
-          "color": "#5da882"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8275,21 +8275,21 @@
           "time": 112.96,
           "duration": 0.08,
           "hand": "left",
-          "color": "#5aaa7e"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 112.96,
           "duration": 0.08,
           "hand": "left",
-          "color": "#59ab80"
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 113,
           "duration": 0.16,
           "hand": "right",
-          "color": "#4e9971"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8302,7 +8302,7 @@
           "time": 113.2,
           "duration": 0.2,
           "hand": "right",
-          "color": "#57a47b"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8315,7 +8315,7 @@
           "time": 113.4,
           "duration": 0.16,
           "hand": "right",
-          "color": "#549c74"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8328,7 +8328,7 @@
           "time": 113.56,
           "duration": 0.16,
           "hand": "right",
-          "color": "#478e6c"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8341,14 +8341,14 @@
           "time": 113.72,
           "duration": 0.16,
           "hand": "left",
-          "color": "#418063"
+          "color": "#a78bfa"
         },
         {
           "midi": 67,
           "time": 113.76,
           "duration": 0.24,
           "hand": "right",
-          "color": "#56a078"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8361,7 +8361,7 @@
           "time": 113.96,
           "duration": 0.2,
           "hand": "right",
-          "color": "#559e79"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8374,21 +8374,21 @@
           "time": 114.08,
           "duration": 0.12,
           "hand": "left",
-          "color": "#56a47b"
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 114.12,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#437d60"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 74,
           "time": 114.12,
           "duration": 0.16,
           "hand": "right",
-          "color": "#53a279"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8401,7 +8401,7 @@
           "time": 114.32,
           "duration": 0.2,
           "hand": "right",
-          "color": "#53a277"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8414,21 +8414,21 @@
           "time": 114.48,
           "duration": 0.08,
           "hand": "left",
-          "color": "#55a47b"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 114.48,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4f9675"
+          "color": "#a78bfa"
         },
         {
           "midi": 79,
           "time": 114.48,
           "duration": 0.28,
           "hand": "right",
-          "color": "#519d75"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8441,7 +8441,7 @@
           "time": 114.72,
           "duration": 0.2,
           "hand": "right",
-          "color": "#519e75"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8454,14 +8454,14 @@
           "time": 114.88,
           "duration": 0.12,
           "hand": "left",
-          "color": "#4a916d"
+          "color": "#a78bfa"
         },
         {
           "midi": 75,
           "time": 114.92,
           "duration": 0.16,
           "hand": "right",
-          "color": "#3a7257"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8474,7 +8474,7 @@
           "time": 115.08,
           "duration": 0.2,
           "hand": "right",
-          "color": "#5aa880"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8487,28 +8487,28 @@
           "time": 115.24,
           "duration": 0.08,
           "hand": "left",
-          "color": "#4f9a72"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 115.24,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#58a680"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 115.2,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#3b775c"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 79,
           "time": 115.28,
           "duration": 0.16,
           "hand": "right",
-          "color": "#4b9971"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8521,7 +8521,7 @@
           "time": 115.44,
           "duration": 0.24,
           "hand": "right",
-          "color": "#53a279"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8534,28 +8534,28 @@
           "time": 115.6,
           "duration": 0.08,
           "hand": "left",
-          "color": "#529f76"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 115.6,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#5ba882"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 63,
           "time": 115.6,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#427c60"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 82,
           "time": 115.64,
           "duration": 0.28,
           "hand": "right",
-          "color": "#66bb95"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8568,7 +8568,7 @@
           "time": 115.84,
           "duration": 0.2,
           "hand": "right",
-          "color": "#58a67d"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8581,14 +8581,14 @@
           "time": 116,
           "duration": 0.2,
           "hand": "left",
-          "color": "#539e78"
+          "color": "#a78bfa"
         },
         {
           "midi": 79,
           "time": 116.08,
           "duration": 2.44,
           "hand": "right",
-          "color": "#5ba47a"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8601,7 +8601,7 @@
           "time": 116.36,
           "duration": 0.08,
           "hand": "left",
-          "color": "#448365"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -8614,14 +8614,14 @@
           "time": 116.72,
           "duration": 0.08,
           "hand": "left",
-          "color": "#428467"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 116.72,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#53a078"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -8634,7 +8634,7 @@
           "time": 117.08,
           "duration": 0.16,
           "hand": "left",
-          "color": "#549f7b"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -8647,14 +8647,14 @@
           "time": 117.4,
           "duration": 0.12,
           "hand": "left",
-          "color": "#468567"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 117.44,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#57a479"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -8667,14 +8667,14 @@
           "time": 117.8,
           "duration": 0.12,
           "hand": "left",
-          "color": "#3f7f61"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 117.8,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#458f6b"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -8687,7 +8687,7 @@
           "time": 118.2,
           "duration": 0.12,
           "hand": "left",
-          "color": "#49916c"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -8700,7 +8700,7 @@
           "time": 118.56,
           "duration": 0.08,
           "hand": "left",
-          "color": "#458466"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -8713,14 +8713,14 @@
           "time": 119.4,
           "duration": 0.12,
           "hand": "left",
-          "color": "#56a27a"
+          "color": "#a78bfa"
         },
         {
           "midi": 75,
           "time": 119.36,
           "duration": 0.2,
           "hand": "right",
-          "color": "#4e9372"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8733,7 +8733,7 @@
           "time": 119.52,
           "duration": 0.24,
           "hand": "right",
-          "color": "#5cac83"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8746,7 +8746,7 @@
           "time": 119.72,
           "duration": 0.2,
           "hand": "right",
-          "color": "#59af83"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8759,7 +8759,7 @@
           "time": 119.92,
           "duration": 0.24,
           "hand": "right",
-          "color": "#4c9571"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8772,14 +8772,14 @@
           "time": 120.12,
           "duration": 0.08,
           "hand": "left",
-          "color": "#60b186"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 120.12,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#56a67f"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -8792,7 +8792,7 @@
           "time": 120.36,
           "duration": 0.24,
           "hand": "right",
-          "color": "#4d9974"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8805,7 +8805,7 @@
           "time": 120.48,
           "duration": 0.12,
           "hand": "left",
-          "color": "#5ba87f"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -8818,7 +8818,7 @@
           "time": 120.6,
           "duration": 2.56,
           "hand": "right",
-          "color": "#5ea87e"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -8831,21 +8831,21 @@
           "time": 120.84,
           "duration": 0.08,
           "hand": "left",
-          "color": "#59a67d"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 120.8,
           "duration": 0.12,
           "hand": "left",
-          "color": "#4c8d6a"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 120.84,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#4f9d72"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -8858,21 +8858,21 @@
           "time": 121.2,
           "duration": 0.12,
           "hand": "left",
-          "color": "#5ca87f"
+          "color": "#a78bfa"
         },
         {
           "midi": 58,
           "time": 121.2,
           "duration": 0.12,
           "hand": "left",
-          "color": "#4b8d6a"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 121.24,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#4b9670"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -8885,7 +8885,7 @@
           "time": 121.6,
           "duration": 0.12,
           "hand": "left",
-          "color": "#4c926e"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -8898,14 +8898,14 @@
           "time": 121.92,
           "duration": 0.08,
           "hand": "left",
-          "color": "#3b785c"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 121.92,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#55a479"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -8918,14 +8918,14 @@
           "time": 122.36,
           "duration": 0.08,
           "hand": "left",
-          "color": "#3c7c60"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 122.36,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#52a177"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -8938,7 +8938,7 @@
           "time": 122.72,
           "duration": 0.12,
           "hand": "left",
-          "color": "#3b785c"
+          "color": "#a78bfa"
         }
       ]
     },
@@ -8951,14 +8951,14 @@
           "time": 123.08,
           "duration": 0.12,
           "hand": "left",
-          "color": "#4a876a"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 123.12,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#529f79"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -8971,14 +8971,14 @@
           "time": 123.56,
           "duration": 0.08,
           "hand": "left",
-          "color": "#478669"
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 123.56,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#61b488"
+          "hand": "left",
+          "color": "#a78bfa"
         }
       ]
     },
@@ -8991,14 +8991,14 @@
           "time": 124,
           "duration": 0.08,
           "hand": "left",
-          "color": "#519a73"
+          "color": "#a78bfa"
         },
         {
           "midi": 75,
           "time": 123.96,
           "duration": 0.24,
           "hand": "right",
-          "color": "#488b6c"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -9011,14 +9011,14 @@
           "time": 124.24,
           "duration": 0.08,
           "hand": "left",
-          "color": "#559d77"
+          "color": "#a78bfa"
         },
         {
           "midi": 77,
           "time": 124.2,
           "duration": 0.32,
           "hand": "right",
-          "color": "#5aa67c"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -9030,15 +9030,15 @@
           "midi": 60,
           "time": 124.52,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#4b9c74"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 79,
           "time": 124.48,
           "duration": 0.32,
           "hand": "right",
-          "color": "#5ba67c"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -9050,15 +9050,15 @@
           "midi": 62,
           "time": 124.8,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#4b906e"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 81,
           "time": 124.76,
           "duration": 0.44,
           "hand": "right",
-          "color": "#57a47b"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -9071,7 +9071,7 @@
           "time": 125.2,
           "duration": 0.48,
           "hand": "right",
-          "color": "#62a888"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -9083,15 +9083,15 @@
           "midi": 66,
           "time": 125.52,
           "duration": 0.08,
-          "hand": "right",
-          "color": "#448868"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 81,
           "time": 125.6,
           "duration": 0.08,
           "hand": "right",
-          "color": "#4d9772"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -9104,14 +9104,14 @@
           "time": 126.16,
           "duration": 3.6,
           "hand": "right",
-          "color": "#5fb588"
+          "color": "#38bdf8"
         },
         {
           "midi": 70,
           "time": 126.08,
           "duration": 4.24,
           "hand": "right",
-          "color": "#539a78"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -9124,14 +9124,14 @@
           "time": 126.2,
           "duration": 3.56,
           "hand": "right",
-          "color": "#60b187"
+          "color": "#38bdf8"
         },
         {
           "midi": 79,
           "time": 126.28,
           "duration": 3.44,
           "hand": "right",
-          "color": "#60af83"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -9144,49 +9144,49 @@
           "time": 130.84,
           "duration": 1.88,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         },
         {
           "midi": 69,
           "time": 130.8,
           "duration": 1.92,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         },
         {
           "midi": 71,
           "time": 130.76,
           "duration": 1.96,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         },
         {
           "midi": 72,
           "time": 130.76,
           "duration": 1.96,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         },
         {
           "midi": 74,
           "time": 130.84,
           "duration": 1.88,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         },
         {
           "midi": 76,
           "time": 130.84,
           "duration": 1.88,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         },
         {
           "midi": 77,
           "time": 130.8,
           "duration": 1.92,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         }
       ]
     },
@@ -9199,315 +9199,315 @@
           "time": 130.92,
           "duration": 1.8,
           "hand": "left",
-          "color": "#000000"
+          "color": "#a78bfa"
         },
         {
           "midi": 23,
           "time": 130.92,
           "duration": 1.8,
           "hand": "left",
-          "color": "#000000"
+          "color": "#a78bfa"
         },
         {
           "midi": 24,
           "time": 130.92,
           "duration": 1.8,
           "hand": "left",
-          "color": "#000000"
+          "color": "#a78bfa"
         },
         {
           "midi": 26,
           "time": 130.92,
           "duration": 1.8,
           "hand": "left",
-          "color": "#000000"
+          "color": "#a78bfa"
         },
         {
           "midi": 28,
           "time": 130.92,
           "duration": 1.8,
           "hand": "left",
-          "color": "#000000"
+          "color": "#a78bfa"
         },
         {
           "midi": 29,
           "time": 130.92,
           "duration": 1.8,
           "hand": "left",
-          "color": "#000000"
+          "color": "#a78bfa"
         },
         {
           "midi": 31,
           "time": 130.92,
           "duration": 1.8,
           "hand": "left",
-          "color": "#000000"
+          "color": "#a78bfa"
         },
         {
           "midi": 33,
           "time": 130.92,
           "duration": 1.8,
           "hand": "left",
-          "color": "#000000"
+          "color": "#a78bfa"
         },
         {
           "midi": 35,
           "time": 130.92,
           "duration": 1.8,
           "hand": "left",
-          "color": "#000000"
+          "color": "#a78bfa"
         },
         {
           "midi": 36,
           "time": 130.92,
           "duration": 1.8,
           "hand": "left",
-          "color": "#000000"
+          "color": "#a78bfa"
         },
         {
           "midi": 38,
           "time": 130.92,
           "duration": 1.8,
           "hand": "left",
-          "color": "#000000"
+          "color": "#a78bfa"
         },
         {
           "midi": 40,
           "time": 130.92,
           "duration": 1.8,
           "hand": "left",
-          "color": "#000000"
+          "color": "#a78bfa"
         },
         {
           "midi": 41,
           "time": 130.88,
           "duration": 1.84,
           "hand": "left",
-          "color": "#000000"
+          "color": "#a78bfa"
         },
         {
           "midi": 43,
           "time": 130.92,
           "duration": 1.8,
           "hand": "left",
-          "color": "#000000"
+          "color": "#a78bfa"
         },
         {
           "midi": 45,
           "time": 130.92,
           "duration": 1.8,
           "hand": "left",
-          "color": "#000000"
+          "color": "#a78bfa"
         },
         {
           "midi": 47,
           "time": 130.92,
           "duration": 1.8,
           "hand": "left",
-          "color": "#000000"
+          "color": "#a78bfa"
         },
         {
           "midi": 48,
           "time": 130.92,
           "duration": 1.8,
           "hand": "left",
-          "color": "#000000"
+          "color": "#a78bfa"
         },
         {
           "midi": 50,
           "time": 130.92,
           "duration": 1.8,
           "hand": "left",
-          "color": "#000000"
+          "color": "#a78bfa"
         },
         {
           "midi": 52,
           "time": 130.92,
           "duration": 1.8,
           "hand": "left",
-          "color": "#000000"
+          "color": "#a78bfa"
         },
         {
           "midi": 53,
           "time": 130.92,
           "duration": 1.8,
           "hand": "left",
-          "color": "#000000"
+          "color": "#a78bfa"
         },
         {
           "midi": 55,
           "time": 130.92,
           "duration": 1.8,
           "hand": "left",
-          "color": "#000000"
+          "color": "#a78bfa"
         },
         {
           "midi": 57,
           "time": 130.92,
           "duration": 1.8,
           "hand": "left",
-          "color": "#000000"
+          "color": "#a78bfa"
         },
         {
           "midi": 59,
           "time": 130.92,
           "duration": 1.8,
           "hand": "left",
-          "color": "#000000"
+          "color": "#a78bfa"
         },
         {
           "midi": 60,
           "time": 130.88,
           "duration": 1.84,
-          "hand": "right",
-          "color": "#000000"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 62,
           "time": 130.88,
           "duration": 1.84,
-          "hand": "right",
-          "color": "#000000"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 64,
           "time": 130.88,
           "duration": 1.84,
-          "hand": "right",
-          "color": "#000000"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 67,
           "time": 130.96,
           "duration": 1.76,
-          "hand": "right",
-          "color": "#000000"
+          "hand": "left",
+          "color": "#a78bfa"
         },
         {
           "midi": 79,
           "time": 130.96,
           "duration": 1.76,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         },
         {
           "midi": 81,
           "time": 130.88,
           "duration": 1.84,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         },
         {
           "midi": 83,
           "time": 130.88,
           "duration": 1.84,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         },
         {
           "midi": 84,
           "time": 130.92,
           "duration": 1.8,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         },
         {
           "midi": 86,
           "time": 130.92,
           "duration": 1.8,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         },
         {
           "midi": 88,
           "time": 130.92,
           "duration": 1.8,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         },
         {
           "midi": 89,
           "time": 130.92,
           "duration": 1.8,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         },
         {
           "midi": 91,
           "time": 130.92,
           "duration": 1.8,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         },
         {
           "midi": 93,
           "time": 130.92,
           "duration": 1.8,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         },
         {
           "midi": 95,
           "time": 130.92,
           "duration": 1.8,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         },
         {
           "midi": 96,
           "time": 130.92,
           "duration": 1.8,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         },
         {
           "midi": 98,
           "time": 130.92,
           "duration": 1.8,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         },
         {
           "midi": 100,
           "time": 130.92,
           "duration": 1.8,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         },
         {
           "midi": 101,
           "time": 130.92,
           "duration": 1.8,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         },
         {
           "midi": 103,
           "time": 130.92,
           "duration": 1.8,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         },
         {
           "midi": 105,
           "time": 130.92,
           "duration": 1.8,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         },
         {
           "midi": 107,
           "time": 130.92,
           "duration": 1.8,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         },
         {
           "midi": 108,
           "time": 130.92,
           "duration": 1.8,
           "hand": "right",
-          "color": "#000000"
+          "color": "#38bdf8"
         }
       ]
     }
