@@ -6,7 +6,18 @@ interface DemoCanvasPlayerProps {
   song: SongData;
   expectedMidis: Set<number>;
   matchedMidis: Set<number>;
+  heardMidis?: Set<number>;
   handFilter?: HandFilter;
+  onKeyPress?: (midi: number) => void;
+}
+
+interface KeyHitRect {
+  midi: number;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  black: boolean;
 }
 
 function computeAutoFitRange(song: SongData): { startMidi: number; endMidi: number } {
@@ -28,7 +39,6 @@ function computeAutoFitRange(song: SongData): { startMidi: number; endMidi: numb
   let start = Math.max(21, minMidi - 5);
   let end = Math.min(108, maxMidi + 5);
 
-  // Ensure a comfortable minimum span of ~36 semitones (3 octaves) so keys stay well-proportioned.
   const minSpan = 36;
   if (end - start < minSpan) {
     const pad = Math.ceil((minSpan - (end - start)) / 2);
@@ -39,7 +49,6 @@ function computeAutoFitRange(song: SongData): { startMidi: number; endMidi: numb
     }
   }
 
-  // Align to clean white-key boundaries.
   if (isBlackKey(start) && start > 21) start -= 1;
   if (isBlackKey(end) && end < 108) end += 1;
 
@@ -47,13 +56,14 @@ function computeAutoFitRange(song: SongData): { startMidi: number; endMidi: numb
 }
 
 /**
- * Renders a smooth 60fps Synthesia-style falling-note waterfall for both the built-in
- * demo song and any scanned `.json` timeline (e.g. from `public/songs/`), exposing the
- * exact same MediaPlaybackHandle interface as <video>.
+ * Renders a smooth 60fps Synthesia-style falling-note waterfall with a single
+ * unified, interactive piano keyboard (expected/matched/heard highlights, note
+ * labels, and tap-to-hit support) for both the built-in demo and `.json` songs.
  */
 export const DemoCanvasPlayer = React.forwardRef<MediaPlaybackHandle, DemoCanvasPlayerProps>(
-  ({ song, expectedMidis, matchedMidis, handFilter = 'both' }, ref) => {
+  ({ song, expectedMidis, matchedMidis, heardMidis, handFilter = 'both', onKeyPress }, ref) => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
+    const keyHitRectsRef = useRef<KeyHitRect[]>([]);
     const stateRef = useRef({
       currentTime: 0,
       paused: false,
@@ -61,8 +71,18 @@ export const DemoCanvasPlayer = React.forwardRef<MediaPlaybackHandle, DemoCanvas
       muted: true,
       lastFrameMs: performance.now(),
     });
-    const highlightRef = useRef({ expectedMidis, matchedMidis, handFilter });
-    highlightRef.current = { expectedMidis, matchedMidis, handFilter };
+    const highlightRef = useRef({
+      expectedMidis,
+      matchedMidis,
+      heardMidis: heardMidis ?? new Set<number>(),
+      handFilter,
+    });
+    highlightRef.current = {
+      expectedMidis,
+      matchedMidis,
+      heardMidis: heardMidis ?? new Set<number>(),
+      handFilter,
+    };
 
     useImperativeHandle(ref, () => ({
       getCurrentTime: () => stateRef.current.currentTime,
@@ -87,7 +107,6 @@ export const DemoCanvasPlayer = React.forwardRef<MediaPlaybackHandle, DemoCanvas
       },
     }));
 
-    // Cleanly reset playback cursor when switching to a different song
     useEffect(() => {
       stateRef.current.currentTime = 0;
       stateRef.current.paused = false;
@@ -113,7 +132,7 @@ export const DemoCanvasPlayer = React.forwardRef<MediaPlaybackHandle, DemoCanvas
         if (!st.paused) {
           st.currentTime += dt * st.playbackRate;
           if (st.currentTime > song.duration) {
-            st.currentTime = song.duration;
+            stateRef.current.currentTime = song.duration;
             st.paused = true;
           }
         }
@@ -132,18 +151,18 @@ export const DemoCanvasPlayer = React.forwardRef<MediaPlaybackHandle, DemoCanvas
           if (ctx) {
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-            // Background gradient
             const bgGrad = ctx.createLinearGradient(0, 0, 0, ch);
             bgGrad.addColorStop(0, '#070b12');
             bgGrad.addColorStop(1, '#0e1626');
             ctx.fillStyle = bgGrad;
             ctx.fillRect(0, 0, cw, ch);
 
-            const kbHeight = Math.max(54, Math.min(110, ch * 0.27));
+            const kbHeight = Math.max(66, Math.min(128, ch * 0.28));
             const fallBottom = ch - kbHeight;
             const visibleSec = 3.2;
             const pxPerSec = fallBottom / visibleSec;
             const whiteW = cw / Math.max(1, whiteMidis.length);
+            const blackH = kbHeight * 0.62;
 
             const getKeyRect = (midi: number) => {
               let whitesBefore = 0;
@@ -170,14 +189,15 @@ export const DemoCanvasPlayer = React.forwardRef<MediaPlaybackHandle, DemoCanvas
               }
             }
 
-            // Draw falling bars
             const {
               expectedMidis: expSet,
               matchedMidis: matchSet,
+              heardMidis: heardSet,
               handFilter: activeHand,
             } = highlightRef.current;
             const activeOnKeyboard = new Map<number, string>();
 
+            // Falling note bars
             for (const note of allNotes) {
               const dtStart = note.time - st.currentTime;
               const dtEnd = note.time + note.duration - st.currentTime;
@@ -217,7 +237,6 @@ export const DemoCanvasPlayer = React.forwardRef<MediaPlaybackHandle, DemoCanvas
               ctx.roundRect(kr.x + pad, drawY, Math.max(4, kr.w - pad * 2), h, rx);
               ctx.fill();
 
-              // Crisp note label inside wider bars
               if (!isDimmed && h >= 18 && kr.w >= 16) {
                 ctx.shadowBlur = 0;
                 ctx.fillStyle = '#071018';
@@ -237,28 +256,79 @@ export const DemoCanvasPlayer = React.forwardRef<MediaPlaybackHandle, DemoCanvas
             ctx.fillStyle = expSet.size > 0 && st.paused ? '#fbbf24' : '#34d399';
             ctx.fillRect(0, fallBottom - 3, cw, 3);
 
-            // Bottom Piano Keyboard (white keys)
+            // Unified interactive keyboard (store hit rects for pointerdown)
+            const hitRects: KeyHitRect[] = [];
+
+            // White keys
             for (const wm of whiteMidis) {
               const kr = getKeyRect(wm);
-              const lit = activeOnKeyboard.get(wm);
-              ctx.fillStyle = lit ?? '#e2e8f0';
-              ctx.strokeStyle = '#0f172a';
-              ctx.lineWidth = 1;
+              const isMatched = matchSet.has(wm);
+              const isExpected = expSet.has(wm);
+              const isHeard = heardSet.has(wm);
+              const activeColor = activeOnKeyboard.get(wm);
+
+              let fill = '#eef2f7';
+              if (isMatched) fill = '#34d399';
+              else if (isExpected) fill = '#fbbf24';
+              else if (activeColor) fill = activeColor;
+              else if (isHeard) fill = '#bae6fd';
+
+              ctx.fillStyle = fill;
+              ctx.strokeStyle = isHeard ? '#38bdf8' : '#0f172a';
+              ctx.lineWidth = isHeard ? 2 : 1;
               ctx.fillRect(kr.x + 0.5, fallBottom, kr.w - 1, kbHeight);
               ctx.strokeRect(kr.x + 0.5, fallBottom, kr.w - 1, kbHeight);
+
+              const labelSize = Math.max(8, Math.min(12, Math.floor(kr.w * 0.42)));
+              if (isMatched || isExpected) {
+                ctx.fillStyle = '#0b0f17';
+                ctx.font = `800 ${labelSize}px sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'bottom';
+                ctx.fillText(midiToNoteName(wm), kr.x + kr.w / 2, ch - 6);
+              } else if (wm % 12 === 0 && kr.w >= 14) {
+                ctx.fillStyle = '#64748b';
+                ctx.font = `600 ${Math.max(8, labelSize - 1)}px sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'bottom';
+                ctx.fillText(midiToNoteName(wm), kr.x + kr.w / 2, ch - 5);
+              }
+
+              hitRects.push({ midi: wm, x: kr.x, y: fallBottom, w: kr.w, h: kbHeight, black: false });
             }
 
             // Black keys
             for (let m = startMidi; m <= endMidi; m++) {
               if (!isBlackKey(m)) continue;
               const kr = getKeyRect(m);
-              const lit = activeOnKeyboard.get(m);
-              ctx.fillStyle = lit ?? '#0f172a';
-              ctx.strokeStyle = '#334155';
-              ctx.lineWidth = 0.8;
-              ctx.fillRect(kr.x, fallBottom, kr.w, kbHeight * 0.62);
-              ctx.strokeRect(kr.x, fallBottom, kr.w, kbHeight * 0.62);
+              const isMatched = matchSet.has(m);
+              const isExpected = expSet.has(m);
+              const isHeard = heardSet.has(m);
+              const activeColor = activeOnKeyboard.get(m);
+
+              let fill = '#0f172a';
+              if (isMatched) fill = '#34d399';
+              else if (isExpected) fill = '#fbbf24';
+              else if (activeColor) fill = activeColor;
+              else if (isHeard) fill = '#0284c7';
+
+              ctx.fillStyle = fill;
+              ctx.strokeStyle = isHeard ? '#38bdf8' : isExpected || isMatched ? '#0b0f17' : '#334155';
+              ctx.lineWidth = isHeard ? 1.8 : 0.9;
+              ctx.fillRect(kr.x, fallBottom, kr.w, blackH);
+              ctx.strokeRect(kr.x, fallBottom, kr.w, blackH);
+
+              if (isMatched || isExpected) {
+                ctx.fillStyle = '#0b0f17';
+                ctx.beginPath();
+                ctx.arc(kr.x + kr.w / 2, fallBottom + blackH - 10, Math.min(4.5, kr.w * 0.24), 0, Math.PI * 2);
+                ctx.fill();
+              }
+
+              hitRects.push({ midi: m, x: kr.x, y: fallBottom, w: kr.w, h: blackH, black: true });
             }
+
+            keyHitRectsRef.current = hitRects;
           }
         }
 
@@ -269,7 +339,39 @@ export const DemoCanvasPlayer = React.forwardRef<MediaPlaybackHandle, DemoCanvas
       return () => cancelAnimationFrame(rafId);
     }, [song]);
 
-    return <canvas ref={canvasRef} aria-label="Synthesia Noten-Vorschau" />;
+    const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
+      if (!onKeyPress) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const hits = keyHitRectsRef.current;
+      // Check overlapping black keys first
+      for (let i = hits.length - 1; i >= 0; i--) {
+        const k = hits[i];
+        if (!k.black) continue;
+        if (x >= k.x && x <= k.x + k.w && y >= k.y && y <= k.y + k.h) {
+          onKeyPress(k.midi);
+          return;
+        }
+      }
+      for (const k of hits) {
+        if (k.black) continue;
+        if (x >= k.x && x <= k.x + k.w && y >= k.y && y <= k.y + k.h) {
+          onKeyPress(k.midi);
+          return;
+        }
+      }
+    };
+
+    return (
+      <canvas
+        ref={canvasRef}
+        onPointerDown={handlePointerDown}
+        style={{ touchAction: 'manipulation', cursor: onKeyPress ? 'pointer' : 'default' }}
+        aria-label="Interaktive Synthesia Noten-Vorschau"
+      />
+    );
   }
 );
 

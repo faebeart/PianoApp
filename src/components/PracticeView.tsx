@@ -6,6 +6,7 @@ import {
   Mic,
   MicOff,
   Pause,
+  Piano,
   Play,
   Repeat,
   RotateCcw,
@@ -103,6 +104,7 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
   const [micLevel, setMicLevel] = useState(0);
   const [hasNoiseCalib, setHasNoiseCalib] = useState(false);
   const [showMicModal, setShowMicModal] = useState(false);
+  const [showMiniKeyboard, setShowMiniKeyboard] = useState(false);
   const [keyboardZoom, setKeyboardZoom] = useState(true);
   const [loopUi, setLoopUi] = useState<{ aIndex: number | null; bIndex: number | null; active: boolean }>({
     aIndex: null,
@@ -721,7 +723,9 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
             song={song}
             expectedMidis={isWaiting ? expectedMidisSet : new Set()}
             matchedMidis={matchedMidis}
+            heardMidis={heardMidis}
             handFilter={settings.handFilter}
+            onKeyPress={handleManualNoteHit}
           />
         )}
 
@@ -773,17 +777,19 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
         </div>
       </div>
 
-      {/* Interactive Mini Keyboard */}
-      <MiniKeyboard
-        startMidi={song.calibration.startMidi}
-        endMidi={song.calibration.endMidi}
-        expectedMidis={expectedMidisSet}
-        matchedMidis={matchedMidis}
-        heardMidis={heardMidis}
-        zoomed={keyboardZoom}
-        onToggleZoom={() => setKeyboardZoom((z) => !z)}
-        onKeyPress={handleManualNoteHit}
-      />
+      {/* Optional Interactive Mini Keyboard (only for local video mode when toggled on) */}
+      {videoUrl && showMiniKeyboard && (
+        <MiniKeyboard
+          startMidi={song.calibration.startMidi}
+          endMidi={song.calibration.endMidi}
+          expectedMidis={expectedMidisSet}
+          matchedMidis={matchedMidis}
+          heardMidis={heardMidis}
+          zoomed={keyboardZoom}
+          onToggleZoom={() => setKeyboardZoom((z) => !z)}
+          onKeyPress={handleManualNoteHit}
+        />
+      )}
 
       {/* Bottom Touch Control Dock */}
       <footer className="practice-dock">
@@ -847,6 +853,17 @@ export const PracticeView: React.FC<PracticeViewProps> = ({
           <button className="btn btn-sm" onClick={handleCycleSpeed} title="Abspieltempo ändern">
             {settings.playbackRate.toFixed(2).replace(/\.00$/, '')}x
           </button>
+
+          {videoUrl && (
+            <button
+              className={`btn btn-sm${showMiniKeyboard ? ' pill-active' : ''}`}
+              onClick={() => setShowMiniKeyboard((v) => !v)}
+              title="Zusätzliche Mini-Klaviatur ein-/ausblenden"
+            >
+              <Piano size={15} />
+              Tastatur
+            </button>
+          )}
 
           <button
             className={`btn btn-sm${settings.waitModeEnabled ? ' pill-active-amber' : ''}`}
