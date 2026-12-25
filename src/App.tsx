@@ -1,13 +1,13 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import type { LibrarySongEntry, PracticeSettings, SongData } from './types';
 import { fetchLibraryIndex, fetchLibrarySong } from './core/songLibrary';
+import { importSongFile } from './core/songImporter';
 import {
   buildFileFingerprint,
   deleteSong,
   getSong,
   listSongs,
   loadSettings,
-  parseSongJson,
   saveSettings,
   saveSong,
   stripVideoExtension,
@@ -134,8 +134,7 @@ export const App: React.FC = () => {
   const handleImportJson = async (file: File) => {
     setErrorMessage(null);
     try {
-      const text = await file.text();
-      const parsed = parseSongJson(text);
+      const parsed = await importSongFile(file);
       await saveSong(parsed);
       await refreshSavedSongs();
       setActiveSong(parsed);
@@ -144,7 +143,7 @@ export const App: React.FC = () => {
       revokeActiveUrl();
       setScreen('practice');
     } catch (err) {
-      setErrorMessage(err instanceof Error ? err.message : 'JSON-Import fehlgeschlagen.');
+      setErrorMessage(err instanceof Error ? err.message : 'Datei-Import fehlgeschlagen.');
     }
   };
 

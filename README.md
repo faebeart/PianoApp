@@ -6,6 +6,8 @@ Alles läuft **100 % lokal im Browser** (PC, Mac & Android). Deine Videos werden
 
 ## Features
 
+- **Direkter Noten- & MIDI-Import (`.mid`, `.musicxml`, `.mxl`)**: Lädt digitale Noten ohne Video-Scan mit 100 % exakten Tönen, Rhythmen und rechter/linker Hand – sowohl lokal im Browser als auch direkt aus `public/songs/`.
+- **Live-Notenblatt & Hand-Editor**: Zeigt während des Übens ein umschaltbares Notensystem (Violinschlüssel + Bassschlüssel) und erlaubt manuelles Flippen + „Rest neu berechnen“ für linke/rechte Hand.
 - **Lokaler Video-Import (`.mp4` / `.webm`)**: Keine YouTube-Lags, kein Server, frame-genaues Stoppen & Zurückspulen.
 - **Schnelle Tastatur-Kalibrierung & Auto-Scan**: Rahmen über die Klaviatur im Video ziehen → PianoWait erkennt automatisch aufleuchtende Tasten (oder fallende Balken darüber), Akkorde und **linke vs. rechte Hand** anhand der Farbe.
 - **Wait-Mode fürs akustische Klavier (Mikrofon)**:

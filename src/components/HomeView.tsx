@@ -90,7 +90,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
         <button className="btn" onClick={() => jsonInputRef.current?.click()}>
           <FileJson size={18} />
-          Timeline (.json) laden
+          Noten / MIDI laden
         </button>
       </header>
 
@@ -132,8 +132,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 <div className="song-meta">
                   <div className="song-title">{entry.title}</div>
                   <div className="song-sub">
-                    {entry.eventCount} Schritte · {entry.noteCount} Noten ·{' '}
-                    {formatTime(entry.duration)} · 1-Tap Synthesia
+                    {entry.eventCount > 0
+                      ? `${entry.eventCount} Schritte · ${entry.noteCount} Noten · ${formatTime(entry.duration)} · 1-Tap Synthesia`
+                      : `${(entry.format ?? 'sheet').toUpperCase()}-Datei · 1-Tap Synthesia & Noten`}
                   </div>
                 </div>
                 <div className="song-actions">
@@ -264,11 +265,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
       <div className="info-banner">
         <Info size={18} style={{ flexShrink: 0, marginTop: 2 }} />
         <div>
-          <strong>PC-Scan → Handy-App:</strong> Scanne Videos bequem am PC, klicke auf{' '}
-          <em>Export</em> (Download-Symbol), lege die <code>.json</code> in{' '}
-          <code>public/songs/</code> und führe <code>git push</code> aus. Danach erscheint der Song
-          automatisch oben in deiner <strong>Song-Bibliothek</strong> und startet auf Android mit
-          einem Tap – komplett ohne große <code>.mp4</code>-Dateien.
+          <strong>PC-Scan oder Noten/MIDI → Handy-App:</strong> Lade direkt{' '}
+          <code>.mid</code>, <code>.musicxml</code> oder <code>.mxl</code> (z.&nbsp;B. aus MuseScore)
+          — oder scanne ein Video am PC und exportiere die <code>.json</code>. Lege die Datei in{' '}
+          <code>public/songs/</code> und führe <code>git push</code> aus: Danach erscheint der Song
+          automatisch oben in deiner <strong>Song-Bibliothek</strong>.
         </div>
       </div>
 
@@ -286,7 +287,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       <input
         ref={jsonInputRef}
         type="file"
-        accept="application/json,.json"
+        accept=".mid,.midi,.musicxml,.mxl,.xml,.json,audio/midi,application/json"
         hidden
         onChange={(e) => {
           const f = e.target.files?.[0];

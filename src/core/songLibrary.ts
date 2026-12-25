@@ -1,5 +1,9 @@
 import type { LibrarySongEntry, SongData } from '../types';
+import { parseMidiBuffer } from './midiParser';
+import { parseMusicXml, parseMxlBuffer } from './musicXmlParser';
 import { parseSongJson } from './storage';
+
+const VALID_FORMATS = new Set(['json', 'midi', 'musicxml', 'mxl']);
 
 /**
  * Validates and extracts song entries from the parsed `public/songs/index.json` payload.
@@ -18,9 +22,15 @@ export function parseSongLibraryIndex(raw: unknown): LibrarySongEntry[] {
     // Basic path traversal guard
     if (obj.file.includes('..') || obj.file.includes('/') || obj.file.includes('\\')) continue;
 
+    const format =
+      typeof obj.format === 'string' && VALID_FORMATS.has(obj.format)
+        ? (obj.format as LibrarySongEntry['format'])
+        : undefined;
+
     entries.push({
       file: obj.file,
       title: obj.title,
+      ...(format ? { format } : {}),
       duration: typeof obj.duration === 'number' && Number.isFinite(obj.duration) ? obj.duration : 0,
       eventCount: typeof obj.eventCount === 'number' && Number.isFinite(obj.eventCount) ? obj.eventCount : 0,
       noteCount: typeof obj.noteCount === 'number' && Number.isFinite(obj.noteCount) ? obj.noteCount : 0,
@@ -49,11 +59,30 @@ export async function fetchLibrarySong(entry: LibrarySongEntry): Promise<SongDat
   if (!response.ok) {
     throw new Error(`Song „${entry.title}“ konnte nicht geladen werden (${response.status}).`);
   }
+
+  const lower = entry.file.toLowerCase();
+  const fingerprint = `github::${entry.file}`;
+
+  if (entry.format === 'midi' || lower.endsWith('.mid') || lower.endsWith('.midi')) {
+    const buf = await response.arrayBuffer();
+    return parseMidiBuffer(buf, entry.title, fingerprint);
+  }
+
+  if (entry.format === 'mxl' || lower.endsWith('.mxl')) {
+    const buf = await response.arrayBuffer();
+    return parseMxlBuffer(buf, entry.title, fingerprint);
+  }
+
+  if (entry.format === 'musicxml' || lower.endsWith('.musicxml') || lower.endsWith('.xml')) {
+    const text = await response.text();
+    return parseMusicXml(text, entry.title, fingerprint);
+  }
+
   const text = await response.text();
   const parsed = parseSongJson(text);
   return {
     ...parsed,
-    fingerprint: parsed.fingerprint || `github::${entry.file}`,
+    fingerprint: parsed.fingerprint || fingerprint,
     title: parsed.title || entry.title,
   };
 }

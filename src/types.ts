@@ -84,6 +84,7 @@ export interface ScanProgress {
 export interface LibrarySongEntry {
   file: string;
   title: string;
+  format?: 'json' | 'midi' | 'musicxml' | 'mxl';
   duration: number;
   eventCount: number;
   noteCount: number;
