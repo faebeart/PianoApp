@@ -14,3 +14,8 @@ coverage
 *.mov
 *.m4v
 *.mkv
+
+# Local raw PDF/PNG sheet scans and Audiveris working files
+sheet-inbox/*
+!sheet-inbox/.gitkeep
+Edit_Songs/
