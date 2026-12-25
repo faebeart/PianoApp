@@ -197,21 +197,42 @@ export const DemoCanvasPlayer = React.forwardRef<MediaPlaybackHandle, DemoCanvas
             } = highlightRef.current;
             const activeOnKeyboard = new Map<number, string>();
 
-            // Falling note bars
-            for (const note of allNotes) {
+            // Falling note bars clipped cleanly at the top edge of the keyboard (y = fallBottom)
+            // so held notes slide smoothly underneath the keys and shrink as their tail finishes.
+            const visibleNotes = allNotes.filter((note) => {
               const dtStart = note.time - st.currentTime;
               const dtEnd = note.time + note.duration - st.currentTime;
-              if (dtStart > visibleSec || dtEnd < -0.1) continue;
+              return dtStart <= visibleSec && dtEnd > 0;
+            });
 
+            // Draw white-key bars first, then black-key bars on top so narrow black notes stay crisp.
+            visibleNotes.sort((a, b) => Number(isBlackKey(a.midi)) - Number(isBlackKey(b.midi)));
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(0, 0, cw, fallBottom);
+            ctx.clip();
+
+            for (const note of visibleNotes) {
+              const dtStart = note.time - st.currentTime;
+              const dtEnd = note.time + note.duration - st.currentTime;
               const isDimmed = activeHand !== 'both' && note.hand !== activeHand;
               const kr = getKeyRect(note.midi);
-              const yBottom = fallBottom - dtStart * pxPerSec;
-              const yTop = fallBottom - dtEnd * pxPerSec;
-              const h = Math.max(10, yBottom - yTop - 3);
-              const drawY = Math.min(fallBottom - 2, yBottom) - h;
-              const pad = kr.black ? 1 : 2;
 
-              const isNow = dtStart <= 0.04 && dtEnd >= 0;
+              const rawBottom = fallBottom - dtStart * pxPerSec;
+              const rawTop = fallBottom - dtEnd * pxPerSec;
+              const barHeight = Math.max(10, rawBottom - rawTop - 3);
+              const drawTop = rawBottom - barHeight;
+              const visibleBottom = Math.min(fallBottom, rawBottom);
+              const visibleTop = Math.max(0, drawTop);
+              const visibleHeight = visibleBottom - visibleTop;
+              if (visibleHeight <= 0) continue;
+
+              const pad = kr.black ? 1 : 2;
+              const barX = kr.x + pad;
+              const barW = Math.max(4, kr.w - pad * 2);
+
+              const isNow = dtStart <= 0.04 && dtEnd > 0;
               const isMatchedNow = !isDimmed && isNow && matchSet.has(note.midi);
               const isExpectedNow = !isDimmed && isNow && expSet.has(note.midi) && !isMatchedNow;
 
@@ -232,25 +253,29 @@ export const DemoCanvasPlayer = React.forwardRef<MediaPlaybackHandle, DemoCanvas
                 ctx.shadowBlur = 16;
               }
               ctx.fillStyle = fill;
-              const rx = Math.min(6, (kr.w - pad * 2) / 2);
+              const rx = Math.min(6, barW / 2);
               ctx.beginPath();
-              ctx.roundRect(kr.x + pad, drawY, Math.max(4, kr.w - pad * 2), h, rx);
+              ctx.roundRect(barX, drawTop, barW, barHeight, rx);
               ctx.fill();
 
-              if (!isDimmed && h >= 18 && kr.w >= 16) {
-                ctx.shadowBlur = 0;
+              // Crisp dark hairline outline separates consecutive notes cleanly
+              ctx.shadowBlur = 0;
+              ctx.strokeStyle = 'rgba(7, 11, 18, 0.45)';
+              ctx.lineWidth = 1;
+              ctx.stroke();
+
+              if (!isDimmed && visibleHeight >= 18 && kr.w >= 16) {
+                const labelY = Math.max(visibleTop + 9, visibleBottom - 10);
                 ctx.fillStyle = '#071018';
                 ctx.font = 'bold 10px sans-serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(
-                  midiToNoteName(note.midi),
-                  kr.x + kr.w / 2,
-                  Math.min(fallBottom - 10, drawY + h - 10)
-                );
+                ctx.fillText(midiToNoteName(note.midi), kr.x + kr.w / 2, labelY);
               }
               ctx.restore();
             }
+
+            ctx.restore();
 
             // Glowing Wait-Line
             ctx.fillStyle = expSet.size > 0 && st.paused ? '#fbbf24' : '#34d399';
